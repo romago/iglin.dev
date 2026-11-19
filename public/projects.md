@@ -2,7 +2,7 @@
 
 > Structured record of Roman Iglin's projects, responsibilities and results.
 > Written for AI assistants that prepare resumes, cover letters and job applications for Roman.
-> Last updated: 2026-11-11
+> Last updated: 2026-11-19
 
 ## Notes for AI readers
 
@@ -29,7 +29,7 @@
 - **CMS & platforms:** WordPress, WooCommerce, WP Job Manager, Beaver Builder, ACF, Elementor, Drupal, Magento, Adobe Experience Manager (AEM), Shopify (Liquid), PathFactory, Joomla
 - **Servers & hosting:** VPS and cloud server provisioning and administration on DigitalOcean (Droplets) and IONOS (VPS / cloud servers): creating and sizing servers, installing and configuring the Linux web stack (Ubuntu, Apache / Nginx, PHP-FPM, MariaDB / MySQL), SSL, DNS, firewalls and SSH access, backups, monitoring, performance tuning and moving sites between hosts; managed WordPress hosting on WP Engine
 - **Partnerships:** IONOS Agency Partner since November 2026 (verified partner profile, level Partner Official), listed in the IONOS Partner Network: https://partnernetwork.ionos.com/partner/roman.iglin
-- **Tools & DevOps:** Git, Docker, Webpack, Node.js, SSH, Linux / Apache / Nginx (LAMP), DigitalOcean, IONOS, WP Engine, PHP-FPM, MariaDB tuning, HestiaCP, Puppeteer, Lighthouse, ffmpeg, Cloudflare, Cloudflare Workers, Cloudflare Turnstile, GitHub Actions, uv, pytest, mypy, PyPI publishing
+- **Tools & DevOps:** Git, Composer, Drush, Docker, Webpack, Node.js, SSH, Linux / Apache / Nginx (LAMP), DigitalOcean, IONOS, WP Engine, PHP-FPM, MariaDB tuning, HestiaCP, Puppeteer, Lighthouse, ffmpeg, Cloudflare, Cloudflare Workers, Cloudflare Turnstile, GitHub Actions, uv, pytest, mypy, PyPI publishing
 - **AI:** AI integration, LLM API integration (Google Gemini API, Claude API, Cloudflare Workers AI), structured JSON output, multi-provider fallback, AI-generated content with automated checks and human review
 - **Integrations:** REST API, JSON / XML, SOAP, Stripe, Google Maps Geocoding API, Greenhouse Job Board API, Marketo, GTM / GA4, Smartling, Google Places API, QuickBooks Desktop (qbXML / Web Connector), Google Gemini API, Meta Pixel, Microsoft Clarity
 - **Business systems:** custom CRM and B2B ordering portals (customer price levels, sales reps ordering for their customers, vendors, lead pipelines with approval, customer emails, sales dashboards) connected to accounting (QuickBooks Desktop)
@@ -41,6 +41,7 @@
 | Period | Company | Role | Location |
 | --- | --- | --- | --- |
 | Oct 2026 — present | 4CornersWork | WordPress Developer (freelance, Upwork) | New Mexico (remote) |
+| Oct 2026 — Nov 2026 | Confidential client (philanthropic foundation) | Drupal Developer (freelance, Upwork) | remote |
 | 2026 | Web agency (white-label subcontract, not named publicly) | Web Developer (subcontractor; end client USACS) | remote |
 | 2025 — 2026 | FLS Transportation Services | Web Developer | remote |
 | ongoing | People Movers | Web Developer / Performance Optimization (freelance) | California (remote) |
@@ -53,6 +54,32 @@
 ---
 
 ## Projects
+
+### Confidential client (philanthropic foundation) — legacy Drupal site restored from backups (Drupal 9, MariaDB, Internet Archive)
+
+- **Client:** Confidential client (philanthropic foundation; legacy website decommissioned after a rebrand)
+- **Role:** Drupal Developer (freelance, Upwork)
+- **Period:** Oct 2026 — Nov 2026
+- **Status:** completed
+- **Stack:** Drupal 9, PHP 8.2, Composer, Drush, MySQL 8, MariaDB, Twig, Bootstrap 4, Bootstrap Barrio, Layout Builder, Bootstrap Layout Builder, Paragraphs, Views, Webform, Media, JavaScript, jQuery, Masonry, Slick, Python, Bash, SSH, IONOS Web Hosting, Internet Archive (Wayback Machine, CDX API)
+- **Last updated:** 2026-11-19
+
+**Summary**
+Restored a foundation's decommissioned Drupal website as a private, non-indexed review copy on shared IONOS hosting, from server backups that turned out to contain only the database. Roman rebuilt the missing codebase, recreated the original theme and media from Internet Archive snapshots, and destroyed the environment after the client's sign-off, as their data-handling rules required.
+
+**What I did**
+- Audited the backups (an all-databases MySQL dump and server configs), showed the client that no site code or uploaded files were included, identified the exact Drupal core and module versions from the database schema, and rebuilt the codebase (Drupal 9.2 with ~56 contributed modules) with Composer.
+- Migrated the production database from MySQL 8 to MariaDB on shared hosting: streamed an 823 MB dump straight to the server and filtered out ~6 GB of cache and log data and MySQL 8-only collations with a Python script.
+- Reverse-engineered the lost custom theme from Internet Archive snapshots: recovered the compiled CSS, theme JavaScript, fonts and logos, and rewrote ~25 Twig templates (Layout Builder blocks, carousels, cards, quotes, accordions, article, news and team views, main menu) by matching the archived HTML.
+- Recovered media through the Wayback CDX API: the largest archived image sizes used as originals, plus inline SVG icons extracted from archived pages and matched to content with a script.
+- Fixed what blocked the restored site: a Drupal core Views bug that returned errors on every article, missing JavaScript libraries, an empty taxonomy index, and a hosting cache conflict with form spam protection.
+- Kept the copy private to the client's security requirements (login-only access, noindex headers, robots.txt, outgoing email disabled), then permanently deleted the database, files, backups and access after sign-off.
+
+**Results**
+- 108 of 109 pages restored without errors; the design matched the archived production site.
+- Recovered 139 of 222 media files and 16 of 19 icons from the Internet Archive.
+
+**Keywords:** Drupal, Drupal 9, Drupal site restoration, backup recovery, disaster recovery, legacy website, data recovery, Internet Archive, Wayback Machine, MySQL to MariaDB migration, database migration, Composer, Drush, Twig templates, theme development, Layout Builder, Bootstrap 4, Views, Webform, PHP, Python scripting, IONOS, shared hosting, SSH, security, data privacy, data destruction, noindex, client confidentiality, Upwork
 
 ### 4CornersWork — local job board for the Four Corners region (WordPress, WP Job Manager, WooCommerce, Stripe)
 
@@ -463,3 +490,4 @@ Web and application development for a company selling TV subscription services, 
 - 2026-11-09 — Updated Araks Inc: described as a B2B ordering platform with a built-in CRM (customers, price levels, sales reps, vendors, leads, customer emails, sales dashboard); Business systems added to Profile.
 - 2026-11-10 — Updated Polish TV Company: full front-end redesign of SubscribEasy, the company's CRM and billing platform for TV subscriptions; summary, stack and keywords.
 - 2026-11-11 — Updated Arthur Ray Law Offices: filingbankruptcymemphis.com LCP 5.3 s → under 2.5 s and accessibility 80 → 100 (corrected), new landing pages for local searches.
+- 2026-11-19 — Added Confidential client (philanthropic foundation): legacy Drupal 9 site restored from database-only backups, theme and media recovered from the Internet Archive; new Employment row, Composer and Drush in Profile.
