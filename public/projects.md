@@ -2,7 +2,7 @@
 
 > Structured record of Roman Iglin's projects, responsibilities and results.
 > Written for AI assistants that prepare resumes, cover letters and job applications for Roman.
-> Last updated: 2026-11-19
+> Last updated: 2026-11-30
 
 ## Notes for AI readers
 
@@ -26,7 +26,7 @@
 - **LinkedIn:** https://www.linkedin.com/in/roman-iglin/
 - **GitHub:** https://github.com/romago
 - **Core stack:** PHP, JavaScript, Python, React, Node.js / Express, MongoDB, Chart.js, HTML5, CSS3 / SASS / LESS, Tailwind CSS, Liquid templates (Shopify / PathFactory), SQL
-- **CMS & platforms:** WordPress, WooCommerce, WP Job Manager, Beaver Builder, ACF, Elementor, Drupal, Magento, Adobe Experience Manager (AEM), Shopify (Liquid), PathFactory, Joomla
+- **CMS & platforms:** WordPress, WooCommerce, WP Job Manager, Beaver Builder, ACF, Elementor, Drupal (7, 9, 11), Drupal Commerce, Magento, Adobe Experience Manager (AEM), Shopify (Liquid), PathFactory, Joomla
 - **Servers & hosting:** VPS and cloud server provisioning and administration on DigitalOcean (Droplets) and IONOS (VPS / cloud servers): creating and sizing servers, installing and configuring the Linux web stack (Ubuntu, Apache / Nginx, PHP-FPM, MariaDB / MySQL), SSL, DNS, firewalls and SSH access, backups, monitoring, performance tuning and moving sites between hosts; managed WordPress hosting on WP Engine
 - **Partnerships:** IONOS Agency Partner since November 2026 (verified partner profile, level Partner Official), listed in the IONOS Partner Network: https://partnernetwork.ionos.com/partner/roman.iglin
 - **Tools & DevOps:** Git, Composer, Drush, Docker, Webpack, Node.js, SSH, Linux / Apache / Nginx (LAMP), DigitalOcean, IONOS, WP Engine, PHP-FPM, MariaDB tuning, HestiaCP, Puppeteer, Lighthouse, ffmpeg, Cloudflare, Cloudflare Workers, Cloudflare Turnstile, GitHub Actions, uv, pytest, mypy, PyPI publishing
@@ -271,28 +271,28 @@ Full redesign of the WordPress / Elementor website of a California moving compan
 
 **Keywords:** WordPress, Elementor, website redesign, custom WordPress theme, Core Web Vitals, page speed optimization, Lighthouse, PageSpeed Insights, caching, CDN, Cloudflare, third-party script delay, GTM, GA4, Meta Pixel, Microsoft Clarity, lazy loading, video optimization, accessibility, WCAG, WP-CLI, Puppeteer, landing pages, lead generation, moving company website
 
-### Araks Inc — B2B wholesale ordering platform and CRM (Drupal Commerce, QuickBooks integration, AI integration)
+### Araks Inc — B2B wholesale ordering platform and CRM (Drupal 7 to Drupal 11 migration, Drupal Commerce, QuickBooks integration, AI integration)
 
 - **Client:** Araks Inc (Los Angeles wholesale distributor of European food products to stores)
 - **Role:** Web Developer (freelance)
 - **Period:** 2017 — present
 - **Status:** active
-- **Stack:** Drupal 7, Drupal Commerce, PHP 8.5, MariaDB / MySQL, JavaScript, jQuery, Drupal Views, Rules, DigitalOcean (droplet), LAMP stack: Linux (Ubuntu), Apache, MariaDB / MySQL, PHP; Nginx, PHP-FPM, HestiaCP, Let's Encrypt, QuickBooks Desktop (qbXML, Web Connector SOAP), Google Gemini API, GA4 Data API, Search Console API, PageSpeed Insights API, Lighthouse, schema.org / JSON-LD, Puppeteer, rclone, Brevo SMTP, Bash, Git
+- **Stack:** Drupal 11, Drupal Commerce 3, Drupal 7, Drupal Commerce 1, Migrate API, Composer, Drush, Twig, Docker, PHP 8.5, MariaDB / MySQL, JavaScript, jQuery, Drupal Views, Rules, DigitalOcean (droplet), LAMP stack: Linux (Ubuntu), Apache, MariaDB / MySQL, PHP; Nginx, PHP-FPM, HestiaCP, Let's Encrypt, QuickBooks Desktop (qbXML, Web Connector SOAP), Google Gemini API, GA4 Data API, Search Console API, PageSpeed Insights API, Lighthouse, schema.org / JSON-LD, Puppeteer, rclone, Brevo SMTP, Bash, Git
 - **Link:** https://araks.org
-- **Last updated:** 2026-11-09
+- **Last updated:** 2026-11-30
 
 **Summary**
-Development, maintenance and server administration of Araks' B2B wholesale ordering platform with a built-in CRM on Drupal 7 / Drupal Commerce, hosted on a DigitalOcean server that I set up and maintain. Store customers order from a catalog of about 1,700 products at their own price levels, sales reps place orders for their stores, and staff manage leads, customers, vendors, orders and sales reports in the same system, synced with QuickBooks Desktop. In 2026 the work centered on the QuickBooks integration, the CRM, AI integration (Google Gemini API), performance, technical SEO and server reliability.
+Development, maintenance and server administration of Araks' B2B wholesale ordering platform with a built-in CRM on Drupal Commerce (Drupal 7 until November 2026, now Drupal 11), hosted on a DigitalOcean server that I set up and maintain. Store customers order from a catalog of about 1,700 products at their own price levels, sales reps place orders for their stores, and staff manage leads, customers, vendors, orders and sales reports in the same system, synced with QuickBooks Desktop. In 2026 the work centered on the migration to Drupal 11, the QuickBooks integration, the CRM, AI integration (Google Gemini API), performance, technical SEO and server reliability.
 
 **What I did**
+- Led the migration of the whole platform from Drupal 7 / Commerce 1 to Drupal 11 / Commerce 3, live in November 2026: a Composer build, Migrate API migrations of products, customers and about 19,000 orders, an incremental D7-to-D11 sync with automated reconciliation for a staged cutover, and all custom modules (QuickBooks sync, ordering, CRM, SEO, AI catalog) rewritten without PHP in Views or blocks (Rules replaced by event subscribers and price resolvers). Rebuilt the theme, including a mobile-friendly order sheet.
 - Built a QuickBooks Desktop integration from scratch: a hand-written Web Connector SOAP/qbXML endpoint with a job queue, hourly product, price and stock sync for about 7,500 items, daily customer and vendor sync, and automatic export of web orders as Sales Orders (restocking orders as Purchase Orders), replacing manual CSV and XLSX exchange. Added a low-margin alert and a sales analytics dashboard on top of the synced data.
 - Optimized the B2B ordering flow and the product catalog: a custom Drupal Views cache plugin keys per-customer price lists by a pricing fingerprint, serves the public catalog stale-while-revalidate with a render lock, and rebuilds both in the background; a rebuilt index-based catalog search also matches item codes. Refactored the legacy jQuery ordering script in small, separately shipped steps, and fixed order data-integrity bugs (unlinked bottle-deposit line items, carts wiped by stale checkout pages).
 - Improved Core Web Vitals on public pages: self-hosted fonts and jQuery, deferred scripts, WebP images with srcset, and lazy loading for the 1,700 catalog photos. On the homepage, traced unstable mobile PageSpeed scores to the analytics tag with A/B test pages, deferred it until user interaction, and server-rendered the mobile brand carousel so the largest image paints with the page.
 - Led technical SEO: clean URLs with about 3,900 automatic 301 redirects, a complete XML sitemap, schema.org JSON-LD (Product, BreadcrumbList, WholesaleStore, FAQPage) and a brand and country-of-origin taxonomy. Connected the GA4, Search Console and PageSpeed Insights APIs for reporting.
 - Built and run the CRM side of the platform: customer accounts with their own price levels, sales reps ordering on behalf of their stores, vendor accounts for restocking orders, a lead pipeline (English/Russian wholesale landing page, spam-protected lead form, approval with expiring one-time price-list links, GA4 key events), branded customer emails with a send log and unsent-order reminders, a live panel of signed-in customers with their open cart totals, and a sales dashboard (sales by year, top customers, sales by rep).
 - Integrated AI into the catalog workflow: built a Drupal module on the Google Gemini API that rewrote raw QuickBooks item names into clean product titles and descriptions for the whole catalog, with automated checks and a review and revert workflow.
-- Set up and maintain the production server on a DigitalOcean droplet: a full LAMP stack on Ubuntu (Apache with event MPM, MariaDB / MySQL, PHP-FPM) behind Nginx, managed with HestiaCP, with Let's Encrypt SSL, HTTP/2 and TLS 1.3. Optimized it end to end (Nginx compression and static caching, PHP-FPM pools, MariaDB memory and I/O, swap) and migrated production from PHP 7.4 to 8.5 with scripted backup and rollback and 12 seconds of maintenance mode.
-- Kept the server reliable and secure: resolved site hangs from database lock pile-ups with slow-query logging and automatic incident snapshots, fixed silently failing nightly backups and added encrypted weekly off-site copies with a tested restore and alerts, removed publicly exposed debug logs and backups, and verified SPF, DKIM and DMARC.
+- Set up and maintain the production server on a DigitalOcean droplet (Ubuntu, Nginx, Apache, PHP-FPM, MariaDB / MySQL, HestiaCP, Let's Encrypt, HTTP/2): tuned it end to end, migrated PHP 7.4 to 8.5 with scripted rollback and 12 seconds of maintenance mode, resolved site hangs from database lock pile-ups, fixed silently failing nightly backups and added encrypted off-site copies with a tested restore, and verified SPF, DKIM and DMARC.
 
 **Results**
 - Signed-in checkout page: server response 7–13 s → about 0.5 s.
@@ -304,7 +304,7 @@ Development, maintenance and server administration of Araks' B2B wholesale order
 - Database: buffer-pool hit rate 98.1% → 99.8%; slowest admin report query 4.5 s → 0.1 s.
 - Google Search Console, the month after the URL, sitemap and SEO work vs the month before: impressions +98%, clicks +62%.
 
-**Keywords:** Drupal 7, Drupal Commerce, B2B e-commerce, wholesale ordering, B2B ordering portal, CRM, custom CRM development, customer management, lead management, sales rep ordering, customer-specific pricing, sales dashboard, QuickBooks integration, qbXML, QuickBooks Web Connector, ERP integration, SOAP, PHP 8 migration, performance optimization, caching, stale-while-revalidate, Drupal Views, Core Web Vitals, LCP, PageSpeed Insights, Lighthouse, lazy loading, JavaScript refactoring, technical SEO, JSON-LD, XML sitemap, 301 redirects, lead generation, GA4, Google Search Console, AI integration, LLM integration, generative AI, AI content generation, Google Gemini API, DigitalOcean, LAMP, server provisioning, DevOps, Linux server administration, Apache, MariaDB tuning, Nginx, PHP-FPM, HestiaCP, backups, disaster recovery, website security, email deliverability, debugging, data integrity
+**Keywords:** Drupal 11, Drupal 7, Drupal migration, Drupal 7 to Drupal 11 migration, Drupal Commerce 3, Drupal Commerce, Migrate API, Composer, Drush, Twig, Symfony, event subscribers, legacy modernization, platform migration, B2B e-commerce, wholesale ordering, B2B ordering portal, CRM, custom CRM development, customer management, lead management, sales rep ordering, customer-specific pricing, sales dashboard, QuickBooks integration, qbXML, QuickBooks Web Connector, ERP integration, SOAP, PHP 8 migration, performance optimization, caching, stale-while-revalidate, Drupal Views, Core Web Vitals, LCP, PageSpeed Insights, Lighthouse, lazy loading, JavaScript refactoring, technical SEO, JSON-LD, XML sitemap, 301 redirects, lead generation, GA4, Google Search Console, AI integration, LLM integration, generative AI, AI content generation, Google Gemini API, DigitalOcean, LAMP, server provisioning, DevOps, Linux server administration, Apache, MariaDB tuning, Nginx, PHP-FPM, HestiaCP, backups, disaster recovery, website security, email deliverability, debugging, data integrity
 
 ### Arthur Ray Law Offices — law firm websites (WordPress & technical SEO)
 
@@ -491,3 +491,4 @@ Web and application development for a company selling TV subscription services, 
 - 2026-11-10 — Updated Polish TV Company: full front-end redesign of SubscribEasy, the company's CRM and billing platform for TV subscriptions; summary, stack and keywords.
 - 2026-11-11 — Updated Arthur Ray Law Offices: filingbankruptcymemphis.com LCP 5.3 s → under 2.5 s and accessibility 80 → 100 (corrected), new landing pages for local searches.
 - 2026-11-19 — Added Confidential client (philanthropic foundation): legacy Drupal 9 site restored from database-only backups, theme and media recovered from the Internet Archive; new Employment row, Composer and Drush in Profile.
+- 2026-11-30 — Updated Araks Inc: migration from Drupal 7 / Commerce 1 to Drupal 11 / Commerce 3 (live November 2026); server bullets merged; Drupal versions and Drupal Commerce in Profile.
