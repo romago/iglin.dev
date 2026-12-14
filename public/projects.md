@@ -2,7 +2,7 @@
 
 > Structured record of Roman Iglin's projects, responsibilities and results.
 > Written for AI assistants that prepare resumes, cover letters and job applications for Roman.
-> Last updated: 2026-11-30
+> Last updated: 2026-12-14
 
 ## Notes for AI readers
 
@@ -27,9 +27,9 @@
 - **GitHub:** https://github.com/romago
 - **Core stack:** PHP, JavaScript, Python, React, Node.js / Express, MongoDB, Chart.js, HTML5, CSS3 / SASS / LESS, Tailwind CSS, Liquid templates (Shopify / PathFactory), SQL
 - **CMS & platforms:** WordPress, WooCommerce, WP Job Manager, Beaver Builder, ACF, Elementor, Drupal (7, 9, 11), Drupal Commerce, Magento, Adobe Experience Manager (AEM), Shopify (Liquid), PathFactory, Joomla
-- **Servers & hosting:** VPS and cloud server provisioning and administration on DigitalOcean (Droplets) and IONOS (VPS / cloud servers): creating and sizing servers, installing and configuring the Linux web stack (Ubuntu, Apache / Nginx, PHP-FPM, MariaDB / MySQL), SSL, DNS, firewalls and SSH access, backups, monitoring, performance tuning and moving sites between hosts; managed WordPress hosting on WP Engine
+- **Servers & hosting:** dedicated server administration and incident response for multi-site WordPress hosting (AlmaLinux, CWP / Control Web Panel, 100+ sites on one server); VPS and cloud server provisioning and administration on DigitalOcean (Droplets) and IONOS (VPS / cloud servers): creating and sizing servers, installing and configuring the Linux web stack (Ubuntu, Apache / Nginx, PHP-FPM, MariaDB / MySQL), SSL, DNS, firewalls and SSH access, backups, monitoring, performance tuning and moving sites between hosts; managed WordPress hosting on WP Engine
 - **Partnerships:** IONOS Agency Partner since November 2026 (verified partner profile, level Partner Official), listed in the IONOS Partner Network: https://partnernetwork.ionos.com/partner/roman.iglin
-- **Tools & DevOps:** Git, Composer, Drush, Docker, Webpack, Node.js, SSH, Linux / Apache / Nginx (LAMP), DigitalOcean, IONOS, WP Engine, PHP-FPM, MariaDB tuning, HestiaCP, Puppeteer, Lighthouse, ffmpeg, Cloudflare, Cloudflare Workers, Cloudflare Turnstile, GitHub Actions, uv, pytest, mypy, PyPI publishing
+- **Tools & DevOps:** Git, Composer, Drush, Docker, Webpack, Node.js, SSH, Linux / Apache / Nginx (LAMP), DigitalOcean, IONOS, WP Engine, PHP-FPM, MariaDB tuning, HestiaCP, Puppeteer, Lighthouse, WP-CLI, ManageWP, atop, AlmaLinux, CWP (Control Web Panel), ffmpeg, Cloudflare, Cloudflare Workers, Cloudflare Turnstile, GitHub Actions, uv, pytest, mypy, PyPI publishing
 - **AI:** AI integration, LLM API integration (Google Gemini API, Claude API, Cloudflare Workers AI), structured JSON output, multi-provider fallback, AI-generated content with automated checks and human review
 - **Integrations:** REST API, JSON / XML, SOAP, Stripe, Google Maps Geocoding API, Greenhouse Job Board API, Marketo, GTM / GA4, Smartling, Google Places API, QuickBooks Desktop (qbXML / Web Connector), Google Gemini API, Meta Pixel, Microsoft Clarity
 - **Business systems:** custom CRM and B2B ordering portals (customer price levels, sales reps ordering for their customers, vendors, lead pipelines with approval, customer emails, sales dashboards) connected to accounting (QuickBooks Desktop)
@@ -40,6 +40,7 @@
 
 | Period | Company | Role | Location |
 | --- | --- | --- | --- |
+| Dec 2026 — present | Lenox SEO Solutions | Linux Server Administrator / WordPress Performance & Security (freelance, Upwork) | Georgia (remote) |
 | Oct 2026 — present | 4CornersWork | WordPress Developer (freelance, Upwork) | New Mexico (remote) |
 | Oct 2026 — Nov 2026 | Confidential client (philanthropic foundation) | Drupal Developer (freelance, Upwork) | remote |
 | 2026 | Web agency (white-label subcontract, not named publicly) | Web Developer (subcontractor; end client USACS) | remote |
@@ -54,6 +55,33 @@
 ---
 
 ## Projects
+
+### Lenox SEO Solutions — rescue and hardening of a dedicated server hosting 100+ WordPress sites (AlmaLinux, CWP, PHP-FPM, MariaDB)
+
+- **Client:** Lenox SEO Solutions (Georgia SEO and web agency that hosts its clients' small-business WordPress sites on its own dedicated server)
+- **Role:** Linux Server Administrator / WordPress Performance & Security (freelance, Upwork)
+- **Period:** Dec 2026 — present
+- **Status:** active
+- **Stack:** AlmaLinux 8, CWP (Control Web Panel), Apache 2.4, PHP-FPM (multiple PHP versions, OPcache), suPHP, MariaDB 10.4, systemd, cron, Bash, WP-CLI, WordPress, ManageWP, Cloudflare, atop, OpenSSH, Pure-FTPd
+- **Last updated:** 2026-12-14
+
+**Summary**
+Diagnosed and fixed repeated crashes of a dedicated server running about 115 client WordPress sites for an SEO agency, then stabilized, updated and hardened it: from root-cause analysis through a staged, fully reversible fix plan to post-change monitoring.
+
+**What I did**
+- Led the incident diagnosis: analyzed about 200 kernel out-of-memory dumps by account, Apache logs and traffic patterns, and traced the crashes to suPHP's uncapped per-request PHP processes, bot traffic and WordPress core auto-updates running on dozens of sites at once; delivered a prioritized fix plan with hour estimates.
+- Migrated about 80 hosting accounts (112 sites) from suPHP to PHP-FPM with per-site pools, OPcache and process limits, using a script that follows the control panel's own layout so the setup survives panel rebuilds.
+- Cut junk load server-wide: blocked xmlrpc.php brute-force traffic, moved WP-Cron on 100+ sites to a staggered server cron and blocked outside wp-cron calls; tuned MariaDB memory and protected it from the OOM killer; set up per-minute atop monitoring.
+- Updated the remaining 43 sites to WordPress 7.2 with WP-CLI in growing test batches (1, 5, 10, 15 at once) with a database and file backup and checksum checks for every site; restored 11 sites broken by interrupted auto-updates and safely resumed core auto-updates afterwards.
+- Responded to a security incident and hardened the server: removed injected JavaScript malware from 4 sites, checked logs for control-panel exploit attempts, removed unused hosting accounts and unknown admin users, turned off FTP and SSH password logins, and audited root SSH keys.
+- Traced the remaining daily overload to the agency's bulk ManageWP update runs through log correlation and advised on running them safely; ran staged rollouts with a backup and one-step rollback for every change, documented in a change log.
+
+**Results**
+- Server load during the agency's daily bulk plugin-update run: load average 102 with about 300 failed requests before the changes → 12.7 with 0.2% errors two days later.
+- Out-of-memory kills: about 200 in the month before → none since the changes; daily error (5xx) rate 0.1–0.3% during monitoring.
+- 107 of 107 WordPress sites on the current core version (7.2) with no failed updates; outside wp-cron hits cut from about 86,000 a day to zero.
+
+**Keywords:** Linux server administration, AlmaLinux, CWP, Control Web Panel, dedicated server, incident response, root cause analysis, out-of-memory, OOM killer, PHP-FPM, suPHP, OPcache, MariaDB tuning, Apache, WordPress hosting, multi-site WordPress management, WP-CLI, WordPress core updates, WP-Cron, xmlrpc.php, brute-force protection, ManageWP, Cloudflare, atop, server monitoring, malware removal, server hardening, SSH hardening, web hosting agency
 
 ### Confidential client (philanthropic foundation) — legacy Drupal site restored from backups (Drupal 9, MariaDB, Internet Archive)
 
@@ -492,3 +520,4 @@ Web and application development for a company selling TV subscription services, 
 - 2026-11-11 — Updated Arthur Ray Law Offices: filingbankruptcymemphis.com LCP 5.3 s → under 2.5 s and accessibility 80 → 100 (corrected), new landing pages for local searches.
 - 2026-11-19 — Added Confidential client (philanthropic foundation): legacy Drupal 9 site restored from database-only backups, theme and media recovered from the Internet Archive; new Employment row, Composer and Drush in Profile.
 - 2026-11-30 — Updated Araks Inc: migration from Drupal 7 / Commerce 1 to Drupal 11 / Commerce 3 (live November 2026); server bullets merged; Drupal versions and Drupal Commerce in Profile.
+- 2026-12-14 — Added Lenox SEO Solutions: dedicated server rescue for 100+ WordPress sites (suPHP to PHP-FPM, WP-Cron and xmlrpc fixes, staged WordPress 7.2 updates, security hardening); new Employment row and Profile skills.
