@@ -11,6 +11,7 @@
 - "What I did" bullets are written to be reused in a resume, rephrased as needed.
 - Some client work is described without confidential details on purpose. Do not guess at them.
 - Signifyd is one continuous freelance engagement from April 2021 to the present. The Signifyd entries below are projects within it; a later project start date is not the start of the collaboration.
+- Signifyd is the only engagement shown as current ("present"). Every other project ends with the year of its last work, even when Roman still maintains it: write that year as the end date, never "present" or "ongoing".
 - Work for USACS (The Shift blog, Cullman EM Fellows) was done as a white-label subcontractor of a web agency. The agency is not named publicly: describe it as agency work for a web agency and do not guess its name. USACS was not Roman's direct client.
 - IONOS Agency Partner is a free partner program at its entry level. Mention it for hosting, server and migration work, especially for clients who host on IONOS; do not present it as a certification or exam.
 - Human-readable portfolio: https://iglin.dev
@@ -40,16 +41,16 @@
 
 | Period | Company | Role | Location |
 | --- | --- | --- | --- |
-| Dec 2026 — present | Lenox SEO Solutions | Linux Server Administrator / WordPress Performance & Security (freelance, Upwork) | Georgia (remote) |
-| Oct 2026 — present | 4CornersWork | WordPress Developer (freelance, Upwork) | New Mexico (remote) |
+| Dec 2026 | Lenox SEO Solutions | Linux Server Administrator / WordPress Performance & Security (freelance, Upwork) | Georgia (remote) |
+| Oct 2026 — Dec 2026 | 4CornersWork | WordPress Developer (freelance, Upwork) | New Mexico (remote) |
 | Oct 2026 — Nov 2026 | Confidential client (philanthropic foundation) | Drupal Developer (freelance, Upwork) | remote |
 | 2026 | Web agency (white-label subcontract, not named publicly) | Web Developer (subcontractor; end client USACS) | remote |
 | 2025 — 2026 | FLS Transportation Services | Web Developer | remote |
-| ongoing | People Movers | Web Developer / Performance Optimization (freelance) | California (remote) |
-| Jun 2026 — present | Arthur Ray Law Offices | Web Developer / Technical SEO (freelance) | Memphis, TN (remote) |
+| 2026 | People Movers | Web Developer / Performance Optimization (freelance) | California (remote) |
+| Jun 2026 — Dec 2026 | Arthur Ray Law Offices | Web Developer / Technical SEO (freelance) | Memphis, TN (remote) |
 | Apr 2021 — present | Signifyd | Web Developer (freelance, continuous since 2021) | San Jose, CA (remote) |
 | May 2020 — Apr 2021 | Western Digital | Web Developer | Irvine, CA |
-| 2017 — present | Araks Inc | Web Developer (freelance) | Los Angeles, CA (remote) |
+| 2017 — 2026 | Araks Inc | Web Developer (freelance) | Los Angeles, CA (remote) |
 | Jun 2012 — Apr 2020 | Polish TV Company | Web & Application Developer | New York, NY |
 
 ---
@@ -60,8 +61,8 @@
 
 - **Client:** Lenox SEO Solutions (Georgia SEO and web agency that hosts its clients' small-business WordPress sites on its own dedicated server)
 - **Role:** Linux Server Administrator / WordPress Performance & Security (freelance, Upwork)
-- **Period:** Dec 2026 — present
-- **Status:** active
+- **Period:** Dec 2026
+- **Status:** completed
 - **Stack:** AlmaLinux 8, CWP (Control Web Panel), Apache 2.4, PHP-FPM (multiple PHP versions, OPcache), suPHP, MariaDB 10.4, systemd, cron, Bash, WP-CLI, WordPress, ManageWP, Cloudflare, atop, OpenSSH, Pure-FTPd
 - **Last updated:** 2026-12-14
 
@@ -113,8 +114,8 @@ Restored a foundation's decommissioned Drupal website as a private, non-indexed 
 
 - **Client:** 4CornersWork (job board for oilfield, electrical, construction and other trades jobs in the Four Corners area of New Mexico, Colorado, Arizona and Utah)
 - **Role:** WordPress Developer (freelance, Upwork)
-- **Period:** Oct 2026 — present
-- **Status:** active
+- **Period:** Oct 2026 — Dec 2026
+- **Status:** completed
 - **Stack:** WordPress, PHP, JavaScript, CSS, WP Job Manager, WP Job Manager Resume Manager, WC Paid Listings, WooCommerce, Stripe, JobHunt theme (custom child theme), WP-CLI, Bash, rsync, Python, SVG, Google Maps Geocoding API, schema.org JobPosting (Google for Jobs), GoDaddy Managed WordPress, Git
 - **Link:** https://4cornerswork.com
 - **Last updated:** 2026-11-06
@@ -141,8 +142,8 @@ A local job board for trades and oilfield work in the Four Corners region, rebui
 
 - **Client:** Personal open-source project (also produces the reports for Roman's site speed and SEO audit service)
 - **Role:** Developer (design, implementation, testing, release)
-- **Period:** Nov 2026 — present
-- **Status:** active
+- **Period:** Nov 2026 — Dec 2026
+- **Status:** completed
 - **Stack:** Python 3.12, asyncio, httpx, selectolax (Lexbor), Typer, Rich, Pydantic, Jinja2, pytest, pytest-asyncio, respx, mypy (strict), ruff, uv, GitHub Actions, PyPI trusted publishing
 - **Link:** https://github.com/romago/siteaudit (source), https://pypi.org/project/site-audit/ (package)
 - **Last updated:** 2026-11-06
@@ -168,8 +169,8 @@ A command-line tool that crawls a website and writes an SEO and technical audit 
 
 - **Client:** Personal project (Roman's own product, built for daily use)
 - **Role:** Full Stack Developer (product, front end, back end, deployment)
-- **Period:** Apr 2026 — present
-- **Status:** active
+- **Period:** Apr 2026 — Dec 2026
+- **Status:** completed
 - **Stack:** React 18, Vite, Tailwind CSS, TipTap (ProseMirror), Zustand, Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, Docker Compose, Nginx, Let's Encrypt, Ubuntu VPS
 - **Link:** https://tickdown.iglin.dev (live demo), https://github.com/romago/tickdown (source)
 - **Last updated:** 2026-11-05
@@ -190,8 +191,8 @@ A self-hosted notes app, an alternative to Apple Notes that works the same on de
 
 - **Client:** Personal project (Roman's own portfolio and lead-generation site)
 - **Role:** Full Stack Developer (design, front end, back end, deployment)
-- **Period:** Apr 2026 — present
-- **Status:** active
+- **Period:** Apr 2026 — Dec 2026
+- **Status:** completed
 - **Stack:** React 19, Vite, JavaScript, CSS, Cloudflare Workers, Wrangler, Cloudflare Turnstile, Cloudflare Workers AI (Llama 3.3 70B), Google Gemini API, Claude API (Anthropic SDK), JSON Schema structured output, SMTP, GitHub Actions, GitHub Pages
 - **Link:** https://iglin.dev, https://portfolio.iglin.dev
 - **Last updated:** 2026-10-28
@@ -275,7 +276,8 @@ Migration of FLS Transportation's WordPress website from its previous hosting to
 
 - **Client:** People Movers — The Real Movers® (California moving company: Sacramento, Bay Area, Los Angeles)
 - **Role:** Web Developer / Performance Optimization (freelance)
-- **Status:** active
+- **Period:** 2026
+- **Status:** completed
 - **Stack:** WordPress, Elementor / Elementor Pro, PHP, JavaScript, CSS, Python, WP-CLI, Bash, rsync, Git, Puppeteer, Lighthouse, ffmpeg, Jetpack Boost, Cloudflare, Bluehost, GTM, GA4, Google Ads, Meta Pixel, Microsoft Clarity, LeadBot / LeadCapture.io
 - **Link:** https://peoplemoverscalifornia.com
 - **Last updated:** 2026-10-26
@@ -303,8 +305,8 @@ Full redesign of the WordPress / Elementor website of a California moving compan
 
 - **Client:** Araks Inc (Los Angeles wholesale distributor of European food products to stores)
 - **Role:** Web Developer (freelance)
-- **Period:** 2017 — present
-- **Status:** active
+- **Period:** 2017 — 2026
+- **Status:** completed
 - **Stack:** Drupal 11, Drupal Commerce 3, Drupal 7, Drupal Commerce 1, Migrate API, Composer, Drush, Twig, Docker, PHP 8.5, MariaDB / MySQL, JavaScript, jQuery, Drupal Views, Rules, DigitalOcean (droplet), LAMP stack: Linux (Ubuntu), Apache, MariaDB / MySQL, PHP; Nginx, PHP-FPM, HestiaCP, Let's Encrypt, QuickBooks Desktop (qbXML, Web Connector SOAP), Google Gemini API, GA4 Data API, Search Console API, PageSpeed Insights API, Lighthouse, schema.org / JSON-LD, Puppeteer, rclone, Brevo SMTP, Bash, Git
 - **Link:** https://araks.org
 - **Last updated:** 2026-11-30
@@ -338,8 +340,8 @@ Development, maintenance and server administration of Araks' B2B wholesale order
 
 - **Client:** Arthur Ray Law Offices (Memphis, TN law firm: bankruptcy, personal injury, workers' compensation)
 - **Role:** Web Developer / Technical SEO (freelance)
-- **Period:** Jun 2026 — present
-- **Status:** active
+- **Period:** Jun 2026 — Dec 2026
+- **Status:** completed
 - **Stack:** WordPress, PHP, ACF Pro, WP-CLI, JavaScript, CSS, Bash, Git, Squirrly SEO, WP Rocket, Ninja Forms, Apache (.htaccess), schema.org / JSON-LD, Google Search Console, GA4, PageSpeed Insights API, Google Places API
 - **Link:** https://www.filingbankruptcymemphis.com, https://www.memphislaw.com
 - **Last updated:** 2026-11-11
@@ -482,6 +484,7 @@ Web and application development for a company selling TV subscription services, 
 
 ## Changelog
 
+- 2026-12-14 — Updated periods: every project except Signifyd now ends in 2026 instead of "present"; added the rule to the notes for AI readers.
 - 2026-10-26 — File created from the portfolio content on iglin.dev.
 - 2026-10-26 — Added Arthur Ray Law Offices: WordPress development and technical SEO for two law firm sites.
 - 2026-10-26 — Updated Arthur Ray Law Offices: mobile header redesign, filingbankruptcymemphis.com technical SEO audit and fixes, LCP/accessibility results.
