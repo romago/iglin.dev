@@ -5,7 +5,8 @@ import HeroArt from '../components/HeroArt'
 import { CaseStudy, Lightbox } from '../portfolio/CaseStudy'
 import { projects } from '../portfolio/projects'
 import { track } from '../lib/analytics'
-import { findPackage, formatPrice } from './packages'
+import AdsPlan from './AdsPlan'
+import { findPackage, formatPrice, googleAds } from './packages'
 import { findNichePage, nichePages } from './pages'
 import '../components/Hero.css'
 import '../components/Estimate.css'
@@ -24,7 +25,49 @@ function rich(text) {
   })
 }
 
+// The Google Ads page: all three packages side by side. The form above picks one of them.
+function AdsPackages() {
+  return (
+    <>
+      <div className="svc-packages np-packages">
+        {googleAds.packages.map((p) => (
+          <div key={p.id} className={`svc-pkg np-pkg${p.id === 'standard' ? ' svc-pkg--active' : ''}`}>
+            <span className="svc-pkg__head">
+              <span className="svc-pkg__tier">{p.tier}</span>
+            </span>
+            <h3 className="svc-pkg__name">{heading(p.name)}</h3>
+            <span className="svc-pkg__price">{money(p.price)}</span>
+            <p className="svc-pkg__summary">{p.summary}</p>
+            <span className="svc-pkg__terms">
+              <span>⏱ {p.days} days delivery</span>
+              <span>↺ {p.revisions} revision{p.revisions === 1 ? '' : 's'}</span>
+            </span>
+            <ul className="svc-pkg__features">
+              {p.features.map((f) => <li key={f}>{f}</li>)}
+            </ul>
+            <a className="svc-pkg__select" href="#plan">See if it’s a fit →</a>
+          </div>
+        ))}
+      </div>
+      <p className="np-fineprint">
+        One-time prices for setup. Ad spend is separate and goes straight from you to Google. The
+        clock starts once I have access to your account and site. I’m an independent
+        freelancer, not affiliated with Google. Google Ads is a trademark of Google LLC.
+      </p>
+    </>
+  )
+}
+
+// Keeps the last two words of a heading together, so one word is never alone on the last line.
+// Pairs longer than `max` stay breakable: on a phone they would not fit the line.
+function heading(text, max = 19) {
+  const words = text.split(' ')
+  const tail = words.slice(-2).join(' ')
+  return words.length > 2 && tail.length <= max ? [...words.slice(0, -2), tail.replace(' ', '\u00a0')].join(' ') : text
+}
+
 function Offer({ offer }) {
+  if (offer.kind === 'ads') return <AdsPackages />
   if (offer.kind === 'package') {
     const { service, pkg } = findPackage(offer.service, offer.package)
     return (
@@ -75,16 +118,24 @@ export default function NichePage({ slug }) {
             <a href="/">Home</a> <span>/</span> <a href="/services/">Services</a> <span>/</span> <span aria-current="page">{page.crumb}</span>
           </nav>
           <p className="hero__greeting">&bull; {page.eyebrow}</p>
-          <h1 className="svc-hero__title np-hero__title">{page.h1}</h1>
+          <h1 className="svc-hero__title np-hero__title">{heading(page.h1, 16)}</h1>
           <p className="svc-hero__desc">{page.lead}</p>
           <div className="np-hero__actions">
-            <a className="est-btn" href="#pricing">See pricing</a>
-            <a className="est-btn est-btn--ghost" href="#case">See the real project ↓</a>
+            {page.actions ? page.actions.map((a) => (
+              <a key={a.href} className={`est-btn${a.ghost ? ' est-btn--ghost' : ''}`} href={a.href}>{a.label}</a>
+            )) : (
+              <>
+                <a className="est-btn" href="#pricing">See pricing</a>
+                <a className="est-btn est-btn--ghost" href="#case">See the real project ↓</a>
+              </>
+            )}
           </div>
         </section>
 
+        {page.offer.kind === 'ads' && <AdsPlan />}
+
         <section className="section np-section">
-          <h2 className="section-title">{page.headings.problems}</h2>
+          <h2 className="section-title">{heading(page.headings.problems)}</h2>
           <ul className="np-problems">
             {page.problems.map((p) => <li key={p}>{p}</li>)}
           </ul>
@@ -92,12 +143,12 @@ export default function NichePage({ slug }) {
 
         <section className="np-band">
           <div className="section np-section">
-            <h2 className="section-title">{page.headings.steps}</h2>
+            <h2 className="section-title">{heading(page.headings.steps)}</h2>
             <ol className="np-steps">
               {page.steps.map((s, i) => (
                 <li key={s.title}>
                   <span className="np-steps__num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{s.title}</h3>
+                  <h3>{heading(s.title)}</h3>
                   <p>{s.text}</p>
                 </li>
               ))}
@@ -106,7 +157,7 @@ export default function NichePage({ slug }) {
         </section>
 
         <section id="case" className="section np-section">
-          <h2 className="section-title">{page.headings.case}</h2>
+          <h2 className="section-title">{heading(page.headings.case)}</h2>
           <p className="np-intro">{page.caseStudy.intro}</p>
           {/* Projects that are not in the portfolio show a short list of facts and a link instead. */}
           {page.caseStudy.points && (
@@ -145,13 +196,13 @@ export default function NichePage({ slug }) {
 
         <section id="pricing" className="np-band">
           <div className="section np-section">
-            <h2 className="section-title">{page.headings.pricing}</h2>
+            <h2 className="section-title">{heading(page.headings.pricing)}</h2>
             <Offer offer={page.offer} />
           </div>
         </section>
 
         <section className="section np-section">
-          <h2 className="section-title">{page.headings.faq}</h2>
+          <h2 className="section-title">{heading(page.headings.faq)}</h2>
           <div className="np-faq">
             {page.faq.map((f) => (
               <details key={f.q}>

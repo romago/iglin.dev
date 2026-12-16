@@ -15,7 +15,7 @@ export default function Hero() {
           <span className="hero__title">Full Stack Developer</span>
         </h1>
         <p className="hero__desc">
-          {yearsExperience}+ years building websites and web apps end to end: custom WordPress and
+          {yearsExperience}+ years of building websites and web apps from start to finish: custom WordPress and
           Drupal themes and plugins, React interfaces, PHP back ends, API integrations like
           QuickBooks and Marketo, and the servers they run on. I also make sites fast: one landing
           page went from 33 to 98 in Lighthouse. Based in Woodstock, GA.

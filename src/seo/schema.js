@@ -2,6 +2,8 @@
 // The home and services graphs are inlined into the HTML at build time (vite.config.js);
 // the portfolio graph is rendered by Portfolio.jsx because it needs the built image URLs.
 
+import { googleAds } from '../services/packages.js'
+
 const SITE = 'https://iglin.dev/'
 export const PERSON_ID = `${SITE}#roman`
 const BUSINESS_ID = `${SITE}#business`
@@ -21,7 +23,7 @@ export const person = {
   knowsAbout: [
     'WordPress', 'Drupal', 'PHP', 'JavaScript', 'React', 'Node.js', 'MySQL', 'MongoDB',
     'Core Web Vitals', 'Technical SEO', 'Figma to WordPress', 'Website migration',
-    'Linux server administration', 'QuickBooks integration', 'REST APIs', 'LLM integration',
+    'Linux server administration', 'QuickBooks integration', 'REST APIs', 'LLM integration', 'Google Ads',
   ],
   sameAs: [
     'https://www.linkedin.com/in/roman-iglin/',
@@ -161,11 +163,23 @@ export function nicheGraph(page, found) {
       '@type': 'Service',
       '@id': `${pageUrl}#service`,
       name: page.service,
+      serviceType: page.crumb,
       description: page.lead,
       url: pageUrl,
       provider: { '@id': BUSINESS_ID },
       areaServed: 'Worldwide (remote)',
-      offers: found
+      offers: page.offer.kind === 'ads'
+        ? googleAds.packages.map((p) => ({
+            '@type': 'Offer',
+            name: `${p.tier}: ${p.name}`,
+            description: p.summary,
+            price: p.price,
+            priceCurrency: 'USD',
+            url: `${pageUrl}#pricing`,
+            availability: 'https://schema.org/InStock',
+            seller: { '@id': BUSINESS_ID },
+          }))
+        : found
         ? {
             '@type': 'Offer',
             name: `${found.pkg.tier}: ${found.pkg.name}`,

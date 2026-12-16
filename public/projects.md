@@ -182,7 +182,7 @@ A command-line tool that crawls a website and writes an SEO and technical audit 
 **What I did**
 - Built an async crawler on asyncio and httpx: reads robots.txt and XML sitemaps (sitemap indexes, gzip), follows internal links breadth-first with a concurrency limit, and records every redirect hop with loop detection and size and time limits.
 - Wrote a robots.txt matcher that follows RFC 9309 and Google's rules (longest match, `*` and `$` wildcards), because Python's standard robotparser misreads the default WordPress robots.txt.
-- Implemented 49 issue types as small registered check functions with one rule catalogue: titles and meta descriptions, canonical and hreflang targets, noindex, JSON-LD syntax, broken internal links with the pages that link to them, redirect chains, duplicates, and the sitemap compared with the crawl.
+- Implemented 49 issue types as small registered check functions with one rule catalog: titles and meta descriptions, canonical and hreflang targets, noindex, JSON-LD syntax, broken internal links with the pages that link to them, redirect chains, duplicates, and the sitemap compared with the crawl.
 - Built the report layer: Rich terminal summary, JSON, Markdown and a self-contained Jinja2 HTML report with a score, severity filters, light and dark themes and print styles; exit codes for use in CI pipelines.
 - Set the project up to production standards: fully typed code checked by mypy in strict mode, ruff, pytest tests against a mocked site (respx), and GitHub Actions CI on Python 3.12 and 3.13.
 - Released v0.1.0 to PyPI with trusted publishing (OIDC, no API tokens) and package attestations from a GitHub release workflow, after validating it on real sites and fixing false positives.
@@ -204,7 +204,7 @@ A command-line tool that crawls a website and writes an SEO and technical audit 
 - **Last updated:** 2026-11-05
 
 **Summary**
-A self-hosted notes app, an alternative to Apple Notes that works the same on desktop and phone: when a task is ticked it drops below the open ones by itself. Roman designed, built and deployed the whole stack.
+A self-hosted notes app, an alternative to Apple Notes that works the same on desktop and phone: when a task is checked off, it drops below the open ones by itself. Roman designed, built and deployed the whole stack.
 
 **What I did**
 - Built the React front end with a TipTap / ProseMirror rich text editor, Zustand state, debounced autosave, folders with colors, pinned notes and live search, in a mobile-first layout with bottom navigation and sliding panels.
@@ -344,7 +344,7 @@ Development, maintenance and server administration of Araks' B2B wholesale order
 
 **What I did**
 - Led the migration of the whole platform from Drupal 7 / Commerce 1 to Drupal 11 / Commerce 3, live in November 2026: a Composer build, Migrate API migrations of products, customers and about 19,000 orders, an incremental D7-to-D11 sync with automated reconciliation for a staged cutover, and all custom modules (QuickBooks sync, ordering, CRM, SEO, AI catalog) rewritten without PHP in Views or blocks (Rules replaced by event subscribers and price resolvers). Rebuilt the theme, including a mobile-friendly order sheet.
-- Built a QuickBooks Desktop integration from scratch: a hand-written Web Connector SOAP/qbXML endpoint with a job queue, hourly product, price and stock sync for about 7,500 items, daily customer and vendor sync, and automatic export of web orders as Sales Orders (restocking orders as Purchase Orders), replacing manual CSV and XLSX exchange. Added a low-margin alert and a sales analytics dashboard on top of the synced data.
+- Built a QuickBooks Desktop integration from scratch: a hand-written Web Connector SOAP/qbXML endpoint with a job queue, hourly product, price and inventory sync for about 7,500 items, daily customer and vendor sync, and automatic export of web orders as Sales Orders (restocking orders as Purchase Orders), replacing manual CSV and XLSX exchange. Added a low-margin alert and a sales analytics dashboard on top of the synced data.
 - Optimized the B2B ordering flow and the product catalog: a custom Drupal Views cache plugin keys per-customer price lists by a pricing fingerprint, serves the public catalog stale-while-revalidate with a render lock, and rebuilds both in the background; a rebuilt index-based catalog search also matches item codes. Refactored the legacy jQuery ordering script in small, separately shipped steps, and fixed order data-integrity bugs (unlinked bottle-deposit line items, carts wiped by stale checkout pages).
 - Improved Core Web Vitals on public pages: self-hosted fonts and jQuery, deferred scripts, WebP images with srcset, and lazy loading for the 1,700 catalog photos. On the homepage, traced unstable mobile PageSpeed scores to the analytics tag with A/B test pages, deferred it until user interaction, and server-rendered the mobile brand carousel so the largest image paints with the page.
 - Led technical SEO: clean URLs with about 3,900 automatic 301 redirects, a complete XML sitemap, schema.org JSON-LD (Product, BreadcrumbList, WholesaleStore, FAQPage) and a brand and country-of-origin taxonomy. Connected the GA4, Search Console and PageSpeed Insights APIs for reporting.

@@ -21,7 +21,7 @@ const noSubscribe = () => () => {}
 function choiceFromSearch(search) {
   const q = new URLSearchParams(search)
   const found = findPackage(q.get('service'), q.get('package'))
-  if (found) return { serviceId: found.service.id, packageId: found.pkg.id }
+  if (found && services.includes(found.service)) return { serviceId: found.service.id, packageId: found.pkg.id }
   const service = services.find((s) => s.id === q.get('service'))
   return service ? { serviceId: service.id, packageId: 'standard' } : defaultChoice
 }
@@ -71,7 +71,7 @@ function OrderForm({ service, pkg }) {
       <div className="svc-sent" role="status">
         <strong>Request sent! ✓</strong>
         <p>
-          I have your request for <b>{pkg.name}</b> ({money(pkg.price)}). I will read your project details and reply
+          I got your request for <b>{pkg.name}</b> ({money(pkg.price)}). I’ll go over your project details and reply
           by email within one business day with any questions and the next steps.
         </p>
       </div>
@@ -102,7 +102,7 @@ function OrderForm({ service, pkg }) {
           required
           minLength={20}
           maxLength={5000}
-          placeholder="What is the site, what needs to be done, and any deadline or access details I should know about."
+          placeholder="What’s the site, what needs to get done, and is there a deadline or anything else I should know?"
         />
       </label>
       <input name="company" className="est-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -114,7 +114,7 @@ function OrderForm({ service, pkg }) {
       </div>
       {error && <p className="est-error" role="alert">{error}</p>}
       <p className="svc-form__note">
-        No payment now. I review your request and reply by email to confirm the scope before any work starts.
+        You don’t pay anything now. I’ll review your request and confirm the scope by email before any work starts.
       </p>
     </form>
   )
@@ -166,8 +166,8 @@ export default function Services() {
             Pick a package, <span>get it done.</span>
           </h1>
           <p className="svc-hero__desc">
-            The four jobs I do most, with fixed prices and delivery times. Choose a package, tell me about the
-            project, and I reply by email within one business day.
+            The four jobs I do most often, with fixed prices and delivery times. Choose a package, tell me about your
+            project, and I’ll reply by email within one business day.
           </p>
         </section>
 
@@ -241,7 +241,7 @@ export default function Services() {
               <p className="svc-order__service">{service.title} · {pkg.tier}</p>
               <p className="svc-order__price">{money(pkg.price)}</p>
               <ul className="svc-order__terms">
-                <li>{days(pkg.days)} delivery after I get access and materials</li>
+                <li>{days(pkg.days)} delivery once I have access and materials</li>
                 <li>{revisions(pkg.revisions)} included</li>
                 <li>Fixed price for the scope above</li>
               </ul>
@@ -261,7 +261,7 @@ export default function Services() {
           )}
 
           <p className="svc-other">
-            Need something that is not on the list? <a href="/#estimate">Get a quick AI estimate</a> or{' '}
+            Need something that’s not on the list? <a href="/#estimate">Get a quick AI estimate</a> or{' '}
             <a href="/#contact">send me a message</a>.
           </p>
         </section>

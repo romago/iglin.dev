@@ -37,7 +37,7 @@ export const projects = [
     bullets: [
       'Custom WordPress plugins and features with PHP, JavaScript, React and Chart.js; pages in Beaver Builder built from Figma and Sketch designs.',
       'REST API integrations with G2, Greenhouse and Marketo.',
-      'Core Web Vitals optimization of the whole site.',
+      'Core Web Vitals optimization across the whole site.',
       'Manage WP Engine hosting for all installs (production, development, EMEA, Mexico and Brazil): environments, SSH and WP-CLI, deployments, page and object caching.',
       'Google Tag Manager, GA4 and Consent Mode v2.',
       'Localization through Smartling; Marketo forms and HTML email templates.',
@@ -67,7 +67,7 @@ export const projects = [
       'Redesigned the site on WordPress with Elementor Pro and a custom child theme: homepage, city and service landing pages, header, footer and mobile layouts.',
       'Made pages cacheable at the host and CDN, delayed third-party tags until first interaction and removed unused plugins and heavy assets.',
       'Built a lazy video loader (poster images, inline autoplay in Facebook and Instagram in-app browsers) and re-encoded all site videos.',
-      'Fixed accessibility: heading order, contrast, quote form labels and autocomplete, accessible menu controls.',
+      'Fixed accessibility issues: heading order, contrast, quote form labels and autocomplete, accessible menu controls.',
       'Set up a safe workflow: Git mirror of the live site, rsync deploy scripts and a Puppeteer smoke test for layout, video, forms and click-to-call.',
     ],
     metrics: [
@@ -87,14 +87,14 @@ export const projects = [
     id: 'araks',
     title: 'Araks Inc',
     tagline: 'B2B ordering platform and CRM with a QuickBooks integration',
-    client: 'Los Angeles food wholesale distributor',
+    client: 'Los Angeles wholesale food distributor',
     role: 'Development · CRM · Integration · DevOps',
-    period: '2017 — present',
+    period: '2017 — 2026',
     url: 'https://araks.org',
     summary:
       'A B2B ordering platform with a built-in CRM on Drupal Commerce: stores order from a catalog of about 1,700 products at their own prices, sales reps order for their stores, and staff manage leads, customers, vendors and sales in one system. It runs on a DigitalOcean server I set up and maintain. I built the QuickBooks Desktop integration from scratch and made the catalog, the ordering flow and the server fast and reliable.',
     bullets: [
-      'Hand-written QuickBooks Web Connector (SOAP / qbXML) endpoint: hourly price and stock sync for ~7,500 items, customer sync and automatic export of web orders, replacing manual CSV exchange.',
+      'Hand-written QuickBooks Web Connector (SOAP / qbXML) endpoint: hourly price and inventory sync for ~7,500 items, customer sync and automatic export of web orders, replacing manual CSV exchange.',
       'CRM for the sales team: customer accounts with their own price levels, sales reps ordering for their stores, vendor accounts for restocking orders, wholesale leads with approval and one-time price-list links, branded customer emails with a send log, a live panel of signed-in customers with open cart totals, and a sales dashboard (sales by year, top customers, sales by rep).',
       'Catalog: custom Drupal Views cache for per-customer price lists, a stale-while-revalidate public catalog rebuilt in the background with a render lock, and an index-based search that also matches item codes.',
       'Core Web Vitals: deferred the analytics tag until interaction, server-rendered the mobile brand carousel, self-hosted fonts and jQuery, WebP with srcset and lazy loading for 1,700 catalog photos.',
@@ -125,12 +125,12 @@ export const projects = [
     period: '2025 — 2026',
     url: 'https://www.flstransport.com',
     summary:
-      'Moved the WordPress site of a freight brokerage and logistics company to a custom server, rebuilt it from WPBakery on Beaver Builder with an improved design, and added a French (Canada) version.',
+      'Moved the WordPress site of a freight brokerage and logistics company to a custom server, moved it from WPBakery to Beaver Builder with an improved design, and added a French (Canada) version.',
     bullets: [
       'Migrated the WordPress site from its previous hosting to a custom server and set it up for production.',
-      'Rebuilt the whole site from WPBakery Page Builder on Beaver Builder with an improved design, a custom child theme and ACF-driven content.',
+      'Rebuilt the whole site in Beaver Builder instead of WPBakery Page Builder, with an improved design, a custom child theme and ACF-driven content.',
       'Developed custom Beaver Builder modules (PHP, JavaScript, CSS) as reusable, editable components.',
-      'Built my own WordPress localization plugin for the French (Canada) version: /fr/ URLs, a language switcher and hreflang links (en-US, fr-CA, x-default).',
+      'Built a custom WordPress localization plugin for the French (Canada) version: /fr/ URLs, a language switcher and hreflang links (en-US, fr-CA, x-default).',
       'SEO with Yoast: titles and meta descriptions, schema.org JSON-LD and multilingual SEO for the bilingual site.',
     ],
     metrics: [
@@ -150,10 +150,10 @@ export const projects = [
     tagline: 'Law firm websites: custom theme redesign and technical SEO',
     client: 'Memphis law firm, two websites',
     role: 'Redesign · Technical SEO · Core Web Vitals',
-    period: '2026 — present',
+    period: '2026',
     url: 'https://www.memphislaw.com',
     summary:
-      'Redesigned memphislaw.com with a new custom WordPress theme and run technical SEO, performance and security for both of the firm’s sites.',
+      'Redesigned memphislaw.com with a new custom WordPress theme and handled technical SEO, performance and security for both of the firm’s sites.',
     bullets: [
       'New responsive theme built on ACF flexible-content sections: homepage, service and attorney pages, call-to-action footer.',
       'Rebuilt navigation from Search Console data and added a sticky mobile header with an always-visible click-to-call button.',
@@ -180,7 +180,7 @@ export const projects = [
     tagline: 'Local job board for trades and oilfield work, rebuilt on WordPress',
     client: 'Job board for the Four Corners region (NM, CO, AZ, UT)',
     role: 'Design · Development · Payments',
-    period: '2026 — present',
+    period: '2026',
     summary:
       'A local job board for oilfield, electrical, construction and other trades jobs in the Four Corners area of New Mexico, Colorado, Arizona and Utah. I audited the old site and rebuilt it from a stock job board theme into a custom job site on WP Job Manager: search, job pages, applying, the employer side and paid job posting.',
     bullets: [
@@ -204,7 +204,7 @@ export const projects = [
     id: 'tickdown',
     title: 'Tickdown',
     tagline: 'Full-stack notes app with checklists that sort themselves',
-    client: 'Own product, built for daily use',
+    client: 'My own product, built for daily use',
     role: 'Product · Full-stack development · DevOps',
     period: '2026',
     links: [
@@ -212,12 +212,12 @@ export const projects = [
       { label: 'Source on GitHub', url: 'https://github.com/romago/tickdown' },
     ],
     summary:
-      'A self-hosted alternative to Apple Notes that works the same on desktop and phone. When you tick a task, it drops below the open ones by itself, so what is left to do always stays on top. I designed, built and deployed the whole stack: React front end, Node.js API, MongoDB and the Docker setup on my own server.',
+      'A self-hosted alternative to Apple Notes that works the same on desktop and phone. When you check off a task, it drops below the open ones, so whatever’s left to do always stays on top. I designed, built and deployed the whole stack: React front end, Node.js API, MongoDB and the Docker setup on my own server.',
     bullets: [
       'React 18 + Vite + Tailwind front end with a TipTap (ProseMirror) rich text editor, Zustand state and debounced autosave.',
       'Custom ProseMirror plugin that moves checked items below open ones, plus touch handling so checkboxes work reliably on phones.',
       'Node.js + Express REST API on MongoDB (Mongoose): notes, folders with colors, pinning and live search.',
-      'Accounts with JWT and bcrypt-hashed passwords, per-user data scoping and a public demo mode with closed sign-up and a locked demo account.',
+      'Accounts with JWT and bcrypt-hashed passwords, per-user data scoping and a public demo mode with sign-ups turned off and a locked demo account.',
       'Mobile-first layout: bottom navigation, sliding panels and a scrollable toolbar.',
       'Deployed with Docker Compose behind Nginx on an Ubuntu VPS with Let’s Encrypt: isolated Docker network, localhost-only ports, memory limits and a nightly cron that resets the demo.',
     ],
@@ -241,7 +241,7 @@ export const projects = [
       { label: 'The Shift blog', url: 'https://theshift.usacs.com' },
     ],
     summary:
-      'For a web agency I redesigned two WordPress sites of their client USACS, an emergency medicine physician group, in its new 2026 brand: the company blog The Shift and the site of its emergency medicine fellowship in Cullman, Alabama. The agency provided the designs in Figma; I implemented them in code.',
+      'For a web agency I redesigned two WordPress sites for its client USACS, an emergency medicine physician group, to match the new 2026 brand: the company blog The Shift and the site of its emergency medicine fellowship in Cullman, Alabama. The agency provided the designs in Figma; I implemented them in code.',
     bullets: [
       'Cullman EM Fellows: the previous theme’s source files had been lost, so I rebuilt the theme from scratch as a WordPress block theme (Full Site Editing, theme.json), implementing the agency’s Figma design in the new brand palette and typography.',
       'Custom ACF blocks (home hero, content and image, two-column cards, form), each with its own JavaScript and CSS built with @wordpress/scripts, so editors assemble pages from branded components.',
@@ -300,7 +300,7 @@ export const projects = [
     role: 'UI redesign · Front-end',
     period: '2012 — 2020',
     summary:
-      'SubscribEasy is the CRM and billing platform behind the company’s TV subscription services. Staff and dealers use it to sign up customers and manage their subscriptions, set-top boxes, orders, payments, calls and support tickets. I redesigned its whole visual side: layout, navigation, screens and the mobile version.',
+      'SubscribEasy is the CRM and billing platform behind the company’s TV subscription services. Staff and dealers use it to sign up customers and manage their subscriptions, set-top boxes, orders, payments, calls and support tickets. I redesigned the entire user interface: layout, navigation, screens and the mobile version.',
     bullets: [
       'A new layout and navigation for every section: customers, subscriptions, set-top boxes, leads, sales, dealers, products, shipping, missed calls and notifications.',
       'Support desk screens: ticket lists with queues, assignees, watchers, filters and grading, and ticket forms with public replies and internal notes.',
@@ -324,7 +324,7 @@ export const projects = [
     role: 'Front-end & WordPress',
     period: '2021 — present',
     summary:
-      'Responsive regional website with a modern design, API integrations and attention to performance and conversion.',
+      'A responsive regional website with a modern design, API integrations and a focus on speed and conversions.',
     bullets: [
       'Built the responsive website with a modern design on React, WordPress and SCSS.',
       'Integrated APIs and optimized the site for speed and conversion.',
@@ -343,7 +343,7 @@ export const earlier = [
     title: 'Western Digital',
     role: 'Web Developer',
     period: '2020 — 2021',
-    text: 'Cross-browser page layouts in Adobe Experience Manager, bug fixing and content updates through SAP Hybris.',
+    text: 'Cross-browser page layouts in Adobe Experience Manager, bug fixes and content updates in SAP Hybris.',
     stack: ['AEM', 'HTML', 'CSS', 'JavaScript', 'SAP Hybris'],
   },
   {

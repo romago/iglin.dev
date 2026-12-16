@@ -15,4 +15,5 @@ export const nicheNav = [
   { slug: 'custom-crm-development', label: 'Custom CRM' },
   { slug: 'wordpress-job-board-developer', label: 'Job board websites' },
   { slug: 'ai-automation', label: 'AI automation' },
+  { slug: 'google-ads-setup', label: 'Google Ads setup' },
 ]

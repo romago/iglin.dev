@@ -11,35 +11,34 @@ export default function About() {
         <div className="about__grid">
           <div className="about__text">
             <p>
-              I'm a web developer with <strong>{yearsExperience}+ years of hands-on experience</strong> building
-              websites and web applications from scratch, on CMS platforms, and brand-specific solutions.
-              My core strengths are PHP, JavaScript, React, HTML, CSS, and SQL.
+              I’m a web developer with <strong>{yearsExperience}+ years of hands-on experience</strong> building
+              websites and web apps, both from scratch and on CMS platforms.
+              My core strengths are PHP, JavaScript, React, HTML, CSS and SQL.
             </p>
             <p>
-              Over the years I've worn many hats — frontend developer, backend engineer, DevOps, performance
-              optimizer, and tech lead. I enjoy the full picture: from architecting server infrastructure to
-              fine-tuning animations and Core Web Vitals scores.
+              Over the years I’ve worn a lot of hats: front-end developer, back-end engineer, DevOps,
+              performance specialist and tech lead. I like working on the whole thing, from setting up
+              servers to fine-tuning animations and Core Web Vitals.
             </p>
             <p>
-              Currently working as a <strong>Freelance Web Developer</strong> for{' '}
-              <strong>Signifyd</strong> (San Jose, CA), and always open to interesting projects and
-              collaborations.
+              I currently <strong>freelance</strong> for <strong>Signifyd</strong> (San Jose, CA), and
+              I’m always open to interesting projects and collaborations.
             </p>
             <ul className="about__highlights">
               <li>
                 <span>→</span> WordPress, Drupal, Magento, AEM, Shopify
               </li>
               <li>
-                <span>→</span> REST API integrations (G2, GreenHouse, Marketo)
+                <span>→</span> REST API integrations (G2, Greenhouse, Marketo)
               </li>
               <li>
                 <span>→</span> DevOps: Linux / Apache / Nginx / MySQL server setup
               </li>
               <li>
-                <span>→</span> Performance: boosted CWV from 30 → 90 points
+                <span>→</span> Performance: raised a Core Web Vitals score from 30 to 90
               </li>
               <li>
-                <span>→</span> GTM, GA4, Smartling localization
+                <span>→</span> GTM, GA4 and localization with Smartling
               </li>
               <li>
                 <span>→</span>

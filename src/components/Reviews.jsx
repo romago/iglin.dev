@@ -128,11 +128,11 @@ export default function Reviews() {
       <div className="section">
         <h2 className="section-title">Reviews</h2>
         <p className="rev__intro">
-          What managers and clients wrote after working with me. Every quote is copied as is, with a link to where it was posted.
+          What managers and clients say about working with me. Every quote is word for word, with a link to the original.
         </p>
 
         <ul className="rev__stats">
-          <li><strong>5.0 ★</strong><span>every rated job on Upwork</span></li>
+          <li><strong>5.0 ★</strong><span>on every rated Upwork job</span></li>
           <li><strong>100%</strong><span>Upwork Job Success</span></li>
           <li><strong>Top Rated</strong><span>Upwork badge</span></li>
         </ul>

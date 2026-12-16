@@ -3,7 +3,7 @@ import './Skills.css'
 const skillGroups = [
   {
     category: 'Languages',
-    items: ['PHP', 'JavaScript', 'React JS', 'HTML5', 'CSS3 / SASS / LESS', 'SQL'],
+    items: ['PHP', 'JavaScript', 'React', 'HTML5', 'CSS3 / Sass / Less', 'SQL'],
   },
   {
     category: 'CMS & Platforms',
@@ -19,11 +19,11 @@ const skillGroups = [
   },
   {
     category: 'Design',
-    items: ['Figma', 'Sketch', 'Adobe Photoshop', 'Adobe Illustrator', 'UI/UX Mockups', 'CorelDraw'],
+    items: ['Figma', 'Sketch', 'Adobe Photoshop', 'Adobe Illustrator', 'UI/UX Mockups', 'CorelDRAW'],
   },
   {
     category: 'Services',
-    items: ['JIRA', 'AWS', 'DigitalOcean', 'MailChimp', 'Wrike', 'Redmine'],
+    items: ['Jira', 'AWS', 'DigitalOcean', 'Mailchimp', 'Wrike', 'Redmine'],
   },
 ]
 

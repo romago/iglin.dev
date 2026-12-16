@@ -1,6 +1,6 @@
 # Quick Estimate API
 
-Cloudflare Worker behind the "Quick Estimate" section on iglin.dev. It checks Cloudflare Turnstile,
+Cloudflare Worker behind the "Quick Estimate" section on iglin.dev. It also runs the Google Ads setup form (`/ads-plan`, `/ads-order`, see `src/ads.js`). It checks Cloudflare Turnstile,
 asks an AI model for an hours breakdown, turns hours into a price with `HOURLY_RATE`, and emails
 roman@iglin.dev through that PrivateEmail mailbox's own SMTP server: once when someone runs an
 estimate, and again with their name and email when they press "Send to Roman". Everything here fits the free plans.
