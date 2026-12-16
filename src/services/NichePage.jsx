@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import HeroArt from '../components/HeroArt'
@@ -34,34 +34,95 @@ function rich(text) {
 }
 
 // All packages of a service side by side. A button opens a short request for that package.
-// A page that sells two services (moving a site and setting up a server) titles each group.
-function PackageCards({ service, title, onRequest }) {
-  const Name = title ? 'h4' : 'h3'
+function PackageCards({ service, onRequest }) {
   const hasRevisions = service.packages.some((p) => p.revisions)
   return (
-    <div id={service.id} className="np-group">
-      {title && <h3 className="np-group__title">{heading(title)}</h3>}
-      <div className="svc-packages np-packages">
-        {service.packages.map((p) => (
-          <div key={p.id} className={`svc-pkg np-pkg${p.id === 'standard' ? ' svc-pkg--active' : ''}`}>
-            <span className="svc-pkg__tier">{p.tier}</span>
-            <Name className="svc-pkg__name">{heading(p.name)}</Name>
-            <span className="svc-pkg__price">{money(p.price)}</span>
-            <p className="svc-pkg__summary">{p.summary}</p>
-            <span className="svc-pkg__terms">
-              <span>⏱ {p.days} day{p.days === 1 ? '' : 's'} delivery</span>
-              {hasRevisions && <span>↺ {p.revisions || 'No'} revision{p.revisions === 1 ? '' : 's'}</span>}
-            </span>
-            <ul className="svc-pkg__features">
-              {p.features.map((f) => <li key={f}>{f}</li>)}
-            </ul>
-            <button type="button" className="svc-pkg__select" onClick={() => onRequest(packageRequest(service, p))} aria-haspopup="dialog" aria-label={`Get started with ${p.name}`}>
-              Get started →
-            </button>
-          </div>
+    <div className="svc-packages np-packages">
+      {service.packages.map((p) => (
+        <div key={p.id} className={`svc-pkg np-pkg${p.id === 'standard' ? ' svc-pkg--active' : ''}`}>
+          <span className="svc-pkg__tier">{p.tier}</span>
+          <h3 className="svc-pkg__name">{heading(p.name)}</h3>
+          <span className="svc-pkg__price">{money(p.price)}</span>
+          <p className="svc-pkg__summary">{p.summary}</p>
+          <span className="svc-pkg__terms">
+            <span>⏱ {p.days} day{p.days === 1 ? '' : 's'} delivery</span>
+            {hasRevisions && <span>↺ {p.revisions || 'No'} revision{p.revisions === 1 ? '' : 's'}</span>}
+          </span>
+          <ul className="svc-pkg__features">
+            {p.features.map((f) => <li key={f}>{f}</li>)}
+          </ul>
+          <button type="button" className="svc-pkg__select" onClick={() => onRequest(packageRequest(service, p))} aria-haspopup="dialog" aria-label={`Get started with ${p.name}`}>
+            Get started →
+          </button>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// Packages of a page. When it sells two services (moving a site and setting up a server), a switch shows
+// one at a time; both stay in the HTML, and a link like #vps opens its service.
+function Packages({ groups, onRequest }) {
+  const [active, setActive] = useState(groups[0].service)
+
+  useEffect(() => {
+    if (groups.length === 1) return
+    const openLinked = () => {
+      const id = window.location.hash.slice(1)
+      if (!groups.some((g) => g.service === id)) return
+      setActive(id)
+      document.getElementById('pricing').scrollIntoView()
+    }
+    const timer = setTimeout(openLinked)
+    window.addEventListener('hashchange', openLinked)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('hashchange', openLinked)
+    }
+  }, [groups])
+
+  if (groups.length === 1) {
+    return <div id={active} className="np-group"><PackageCards service={findService(active)} onRequest={onRequest} /></div>
+  }
+
+  const pick = (id) => {
+    setActive(id)
+    track('select_service', { service: id })
+  }
+  // Arrow keys move between the two, as in any tab list.
+  const onKeyDown = (ev) => {
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return
+    const step = ev.key === 'ArrowRight' ? 1 : -1
+    const next = groups[(groups.findIndex((g) => g.service === active) + step + groups.length) % groups.length].service
+    pick(next)
+    document.getElementById(`tab-${next}`).focus()
+  }
+
+  return (
+    <>
+      <div className="np-switch" role="tablist" aria-label="Service" onKeyDown={onKeyDown}>
+        {groups.map((g) => (
+          <button
+            key={g.service}
+            id={`tab-${g.service}`}
+            type="button"
+            role="tab"
+            aria-selected={g.service === active}
+            aria-controls={`packages-${g.service}`}
+            tabIndex={g.service === active ? 0 : -1}
+            className="np-switch__btn"
+            onClick={() => pick(g.service)}
+          >
+            {g.title}
+          </button>
         ))}
       </div>
-    </div>
+      {groups.map((g) => (
+        <div key={g.service} id={`packages-${g.service}`} role="tabpanel" aria-labelledby={`tab-${g.service}`} hidden={g.service !== active}>
+          <PackageCards service={findService(g.service)} onRequest={onRequest} />
+        </div>
+      ))}
+    </>
   )
 }
 
@@ -70,9 +131,7 @@ function Offer({ page, onRequest }) {
   if (offer.kind === 'packages') {
     return (
       <>
-        {offer.groups.map((g) => (
-          <PackageCards key={g.service} service={findService(g.service)} title={g.title} onRequest={onRequest} />
-        ))}
+        <Packages groups={offer.groups} onRequest={onRequest} />
         {offer.notes.map((n) => <p key={n} className="np-fineprint">{rich(n)}</p>)}
       </>
     )
@@ -149,7 +208,7 @@ export default function NichePage({ slug }) {
         {/* Prices come right after the hero: that is what visitors look for first. */}
         <section id="pricing" className="np-band">
           <div className="section np-section">
-            <h2 className="section-title">{heading(page.headings.pricing)}</h2>
+            <h2 className={`section-title${page.offer.kind === 'packages' ? ' np-title--center' : ''}`}>{heading(page.headings.pricing)}</h2>
             <Offer page={page} onRequest={openRequest} />
           </div>
         </section>
