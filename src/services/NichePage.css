@@ -118,6 +118,7 @@
 .np-offer__text { text-wrap: pretty; }
 .np-offer__compare { display: inline-block; margin-top: 16px; }
 .np-offer__alt { color: var(--text-secondary); font-size: 0.9rem; }
+.np-offer__cta .np-offer__alt { margin-top: 12px; }
 .np-offer__alt:hover { color: var(--accent); opacity: 1; }
 
 /* FAQ */
