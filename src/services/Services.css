@@ -4,14 +4,10 @@
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 168px 24px 40px;
+  overflow-y: clip; /* the orbit at its largest can be taller than the hero */
 }
 
 .svc-hero > :not(.hero-art) { position: relative; z-index: 1; }
-.svc-hero .hero-art { top: 60px; transform: none; }
-
-@media (max-width: 1160px) {
-  .svc-hero { overflow-x: clip; }
-}
 
 .svc-hero__title {
   font-size: clamp(2.4rem, 6.5vw, 4.6rem);
