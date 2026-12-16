@@ -3,6 +3,8 @@
 // The build (scripts/prerender.mjs) fails if this list and the published pages in pages.js differ.
 export const nicheNav = [
   { slug: 'landing-page-speed-optimization', label: 'WordPress speed optimization' },
+  { slug: 'figma-to-wordpress', label: 'Figma to WordPress' },
+  { slug: 'wordpress-migration-service', label: 'WordPress migration' },
   { slug: 'quickbooks-website-integration', label: 'QuickBooks integration' },
   { slug: 'drupal-7-migration', label: 'Drupal 7 migration' },
   { slug: 'wpbakery-to-beaver-builder-migration', label: 'WPBakery migration' },

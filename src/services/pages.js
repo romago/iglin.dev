@@ -71,7 +71,7 @@ export const nichePages = [
     metaTitle: 'WordPress Speed Optimization for Landing Pages | Roman Iglin',
     metaDescription:
       'WordPress speed optimization service for slow landing pages, Elementor included: fast on phones, with GA4, Google Ads and Meta Pixel tracking intact.',
-    service: 'WordPress landing page speed optimization',
+    service: 'WordPress speed optimization',
     eyebrow: 'Landing page speed',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Landing page speed',
@@ -81,7 +81,7 @@ export const nichePages = [
       problems: 'Why your WordPress landing page is slow on phones',
       steps: 'How my WordPress speed optimization service works',
       case: 'Landing page speed case study: a moving company',
-      pricing: 'Landing page speed optimization pricing',
+      pricing: 'WordPress speed optimization pricing',
       faq: 'Landing page speed FAQ',
     },
     lead:
@@ -102,17 +102,179 @@ export const nichePages = [
       projectId: 'people-movers',
       intro: 'A California moving company sent its paid traffic to a Sacramento landing page that weighed 17.7 MB and scored 33 for mobile performance in Lighthouse.',
     },
-    offer: { kind: 'package', service: 'speed', package: 'standard' },
+    offer: {
+      kind: 'packages',
+      groups: [{ service: 'speed' }],
+      notes: [
+        'Fixed, one-time prices. Not sure which one you need? Start with the free audit: you get a written report and can stop there.',
+      ],
+    },
     faq: [
       { q: 'Why is my Elementor landing page so slow on mobile?', a: 'Usually because of heavy images and background videos, plugins and assets the page never uses, and third-party tags (chat widgets, pixels, heatmaps) that load before the page itself. The [People Movers page](#case) weighed 17.7 MB before the work.' },
       { q: 'Does Elementor slow down a WordPress site?', a: 'It adds its own CSS, scripts and markup, but it’s rarely the main problem. The [People Movers page](#case) stayed on Elementor and still went from 33 to 96–98 for mobile performance in Lighthouse.' },
       { q: 'Will speeding up the page break my Google Ads or Meta Pixel tracking?', a: 'It should not, and I check it. In the project above, GA4, Google Ads, Meta Pixel and Clarity sent identical hits before and after the tags were delayed until the first interaction. If conversions aren’t tracked yet, that’s part of my [Google Ads setup](/services/google-ads-setup/).' },
-      { q: 'Do I need a new theme or a full rebuild to get a fast landing page?', a: 'Usually not. The People Movers page kept its Elementor design; the speed came from caching, lighter media and loading third-party tags later.' },
+      { q: 'Do I need a new theme or a full rebuild to get a fast landing page?', a: 'Usually not. The People Movers page kept its Elementor design; the speed came from caching, lighter media and loading third-party tags later. If the server itself is slow, a [move to a better host](/services/wordpress-migration-service/) can be part of the fix.' },
       { q: 'How fast can a WordPress landing page load on a phone?', a: 'The landing page in the case study went to 96–98 for Lighthouse mobile performance and about 0.9 MB, with desktop at 98–99.' },
-      { q: 'How much does WordPress speed optimization cost?', a: 'Fixing one key page, like your homepage or an ad landing page, is a fixed-price package for $450 with before and after numbers. [See the speed packages](/services/?service=speed&package=standard). The whole site is $900.' },
-      { q: 'Can you audit my site first?', a: 'Yes, for free. You get an audit of the whole site with a written report and a prioritized fix list, with no obligation to order the fixes. [Order the free audit](/services/?service=speed&package=starter).' },
+      { q: 'How much does WordPress speed optimization cost?', a: 'Fixing one key page, like your homepage or an ad landing page, is a fixed-price package for $450 with before and after numbers. Speeding up the whole site is $900, and the [audit](#pricing) is free.' },
+      { q: 'Can you audit my site first?', a: 'Yes, for free. You get an audit of the whole site with a written report and a prioritized fix list, with no obligation to order the fixes. [Order the free audit](#pricing).' },
     ],
-    related: ['google-ads-setup', 'law-firm-website-developer', 'white-label-wordpress-developer', 'wpbakery-to-beaver-builder-migration'],
+    related: ['google-ads-setup', 'wordpress-migration-service', 'figma-to-wordpress', 'law-firm-website-developer'],
+  },
+  {
+    slug: 'figma-to-wordpress',
+    draft: false,
+    metaTitle: 'Figma to WordPress Conversion Service | Roman Iglin',
+    metaDescription:
+      'Figma to WordPress conversion by a senior developer: a fast, responsive site that matches your design and is easy to edit. Fixed prices from $450.',
+    service: 'Figma to WordPress conversion',
+    eyebrow: 'Design to website',
+    // Last breadcrumb, on the page and in the BreadcrumbList.
+    crumb: 'Figma to WordPress',
+    h1: 'Figma to WordPress conversion service',
+    // Section headings (H2), written as searches.
+    headings: {
+      problems: 'When you need a Figma to WordPress developer',
+      compare: 'Figma to WordPress: block theme, Elementor or plugin?',
+      steps: 'How I convert a Figma design to WordPress',
+      case: 'Figma to WordPress examples: two healthcare sites',
+      pricing: 'Figma to WordPress cost',
+      faq: 'Figma to WordPress FAQ',
+    },
+    lead:
+      'Got a design that needs to go live? I turn Figma files into fast WordPress sites that look like the mockup and that your team can update without calling a developer. Every Figma to WordPress package has a fixed price and a delivery time.',
+    problems: [
+      'The design is finished and approved, but it’s been sitting in Figma because there’s nobody to build it.',
+      'You tried a Figma to WordPress converter, and the page falls apart on a phone.',
+      'Your last site came out “close enough”: wrong fonts, uneven spacing, buttons that don’t match.',
+      'Changing one line of text means paying a developer, because the pages weren’t built to be edited.',
+    ],
+    compare: {
+      intro: 'There are three common ways to get from a mockup to a working site. I’ll recommend one after I’ve seen your file and know who’s going to edit the pages.',
+      items: [
+        { title: 'Custom block theme', fit: 'Best for a site you plan to keep for years', text: 'Your design becomes a set of blocks in the standard WordPress editor. Pages load only the code they need, there’s no page builder license to renew, and editors can’t break the layout by accident.' },
+        { title: 'Elementor', fit: 'Best if your team already uses it', text: 'Editors get drag-and-drop control over every section. The pages carry more code, so images and scripts need extra care to keep them fast.' },
+        { title: 'Converter plugin', fit: 'Best for a quick draft', text: 'Plugins and AI tools can copy a frame into WordPress in minutes. Expect to fix the mobile layout, headings, forms and repeated styles by hand before it’s ready for customers.' },
+      ],
+    },
+    steps: [
+      { title: 'Send me the Figma file', text: 'I go through every frame and list what’s missing, like mobile layouts, hover states or form messages. Then I confirm the scope and the price by email.' },
+      { title: 'Turn the design into blocks', text: 'Fonts, colors and spacing go into the theme first. Sections that repeat become blocks with simple fields for text, images and links.' },
+      { title: 'Build the pages', text: 'I put the pages together, connect the forms and check them on phones, tablets and desktops. You get a private link to review before launch.' },
+      { title: 'Launch on your hosting', text: 'The site goes live with page titles, descriptions and image sizes taken care of. If you don’t have hosting yet, I’ll help you pick it.' },
+    ],
+    caseStudy: {
+      projectId: 'usacs',
+      intro: 'A physician group rolled out a new brand in 2026, and its agency had the designs for two WordPress sites ready in Figma. I built both: a fellowship program site on a brand-new block theme, and a redesign of the company blog.',
+    },
+    review: {
+      text: 'Fantastic experience working with Roman. He is knowledgeable, articulate, and very detail oriented. We plan to continue working with him on future projects.',
+      author: 'Upwork client',
+      role: 'WordPress theme update for design changes · Apr 2026',
+      source: { label: 'Upwork', url: 'https://www.upwork.com/freelancers/~01804b6061bf805cfd' },
+    },
+    offer: {
+      kind: 'packages',
+      groups: [{ service: 'figma-wordpress' }],
+      notes: [
+        'Fixed, one-time prices. The clock starts once I have the final design, your content and access to your hosting.',
+        'More than 10 pages, a store or something custom? [Get an instant AI estimate](/#estimate).',
+      ],
+    },
+    // Questions from Google's autocomplete and "People also ask" for US searches, checked 2026-12-16.
+    faq: [
+      { q: 'How much does it cost to convert a Figma design to WordPress?', a: 'A landing page is $450, a site of up to 5 pages is $1,500, and up to 10 pages on a custom block theme is $3,000. For anything bigger, the price mostly depends on how many unique layouts there are, not on how many pages share them.' },
+      { q: 'Can you import a Figma design straight into WordPress?', a: 'Not with WordPress alone. Plugins can copy a frame over, but Figma only describes how the page looks. Which parts are editable, how the menu works on a phone and what happens when someone submits a form still have to be built.' },
+      { q: 'Can you convert Figma to Elementor?', a: 'Yes, if that’s what your team likes to edit in. I use Elementor Pro with templates for the header, the footer and repeating sections. One Elementor site I redesigned also has a landing page that scores 96–98 on phones, so it [doesn’t have to be slow](/services/landing-page-speed-optimization/).' },
+      { q: 'Will the WordPress site look exactly like my Figma design?', a: 'That’s the goal: the same fonts, colors, spacing and images. A mockup shows only a couple of screen sizes, so I fill in what happens in between and ask you when there’s more than one reasonable answer. You review everything before launch.' },
+      { q: 'What do you need from my Figma file?', a: 'Every unique page for desktop and mobile, the fonts you’re licensed to use, and the final text and images. Named styles and components speed things up, but a messy file is fine too. If mobile designs are missing, I can work the layout out from the desktop version.' },
+      { q: 'How long does a Figma to WordPress project take?', a: 'Three days for a landing page, 7 for a small site and 14 for a custom block theme. Most delays come from missing text and photos, so it helps to have those ready.' },
+      { q: 'Can I edit the pages myself after launch?', a: 'Yes. You change text, images and links in the regular WordPress editor and build new pages from the same blocks. The styling stays in the theme, so a new page matches the rest of the site.' },
+      { q: 'Is WordPress still worth it in 2026?', a: 'If you update your site regularly, yes. It’s free and open source, you can move it to any host, and it’s easy to find someone who knows it. If it’s a single page that never changes, you may not need WordPress at all, and I’ll tell you so.' },
+      { q: 'Do you work with agencies?', a: 'Yes, under your brand and without contacting your client. See [white-label WordPress development](/services/white-label-wordpress-developer/).' },
+    ],
+    related: ['wordpress-migration-service', 'landing-page-speed-optimization', 'white-label-wordpress-developer', 'law-firm-website-developer'],
+  },
+  {
+    slug: 'wordpress-migration-service',
+    draft: false,
+    metaTitle: 'WordPress Migration Service, Hosting & VPS | Roman Iglin',
+    metaDescription:
+      'WordPress migration service from $120. I move your site to a new host or your own VPS, help you choose the hosting, and take care of DNS and SSL.',
+    service: 'WordPress migration, hosting and VPS setup',
+    eyebrow: 'Migration and hosting',
+    // Last breadcrumb, on the page and in the BreadcrumbList.
+    crumb: 'WordPress migration',
+    h1: 'WordPress migration service, hosting and VPS setup',
+    // Section headings (H2), written as searches.
+    headings: {
+      problems: 'Signs it’s time to move your WordPress site',
+      compare: 'Shared hosting vs. managed WordPress hosting vs. VPS',
+      steps: 'How I migrate WordPress to a new host',
+      case: 'WordPress migration case study: a freight company',
+      pricing: 'WordPress migration cost',
+      faq: 'WordPress migration and hosting FAQ',
+    },
+    lead:
+      'Moving a site usually starts with another question: where should it live? My WordPress migration service covers the move and the hosting. I help you choose between shared hosting, managed hosting and a VPS, set it up, and move your site while the old one keeps running.',
+    problems: [
+      'The renewal price keeps going up, and support takes days to get back to you.',
+      'Your site slows down or goes offline whenever traffic picks up.',
+      'The host’s free transfer tool failed, or you’d rather not test it on your live site.',
+      'You can’t tell whether you need a better plan, managed WordPress hosting or your own server.',
+    ],
+    compare: {
+      intro: 'Plenty of sites do fine without the most expensive option. Here’s how I choose, and I’ll tell you which one fits your site before you buy a plan.',
+      items: [
+        { title: 'Shared hosting', fit: 'Best for small sites with light traffic', text: 'The cheapest option, and the host runs the server for you. You share it with other customers, so speed can vary, and there’s not much you can change in its settings.' },
+        { title: 'Managed WordPress hosting', fit: 'Best if you never want to think about servers', text: 'Backups, caching and WordPress updates are usually included, with support that knows WordPress. You pay more for it, and some hosts limit plugins or charge by the number of visits.' },
+        { title: 'VPS (your own server)', fit: 'Best for stores, custom code or several sites', text: 'You get your own share of memory and processor and full control over the settings, often for less than a managed plan. Somebody has to handle updates, backups and security, so I set those up from the start.' },
+      ],
+    },
+    steps: [
+      { title: 'Check the site, pick the host', text: 'I look at your site’s size, traffic, PHP version, email and DNS, then recommend a plan. The hosting account is in your name, and you pay the host directly.' },
+      { title: 'Copy everything over', text: 'Files and the database go to the new host or server while your current site stays online. From the Full move package up, I also test the copy there before the switch.' },
+      { title: 'Switch the domain', text: 'I point your domain to the new host and turn on SSL. The old copy stays where it is, so there’s a way back if anything looks off.' },
+      { title: 'Check it live', text: 'I go through the pages, forms and SSL on the live site. Keep your old plan until I give you the all-clear to cancel it.' },
+    ],
+    caseStudy: {
+      projectId: 'fls',
+      intro: 'FLS Transportation’s WordPress site was on outdated hosting. I moved it to a custom server and got that server ready for production, then rebuilt the site and added a French version. Two other servers I’ve worked on:',
+      points: [
+        'A DigitalOcean server for a wholesale store. I set it up, look after it, and upgraded it from PHP 7.4 to 8.5 with 12 seconds of maintenance mode.',
+        'An agency’s dedicated server with about 115 WordPress sites that kept crashing. In one month it had to kill processes about 200 times because it ran out of memory. In the week I monitored it after the fixes, that didn’t happen once.',
+      ],
+    },
+    review: {
+      text: 'I’m so grateful to have found this freelancer. They finished the project in a quicker timeframe than I’d anticipated. They are forward thinking and provided fast and efficient work.',
+      author: 'Upwork client',
+      role: 'WordPress admin · Apr 2026',
+      source: { label: 'Upwork', url: 'https://www.upwork.com/freelancers/~01804b6061bf805cfd' },
+    },
+    offer: {
+      kind: 'packages',
+      groups: [
+        { service: 'migration', title: 'Move WordPress to a new host' },
+        { service: 'vps', title: 'VPS setup for WordPress' },
+      ],
+      notes: [
+        'Fixed, one-time prices for my work. Help choosing a host is included; the hosting plan itself is billed to you by the host.',
+        'Moving from Wix, Squarespace or Shopify to WordPress is a rebuild, not a transfer. [Get an instant AI estimate](/#estimate) for that.',
+      ],
+    },
+    // Questions from Google's autocomplete and "People also ask" for US searches, checked 2026-12-16.
+    faq: [
+      { q: 'How much does it cost to migrate a WordPress site?', a: 'Moving one site from host to host is $120. With testing on the new host, email records, redirects and caching it’s $220, and a store or a large site is $400. If you want your own server, setting one up and moving a site to it is $550.' },
+      { q: 'Is there a free way to migrate my WordPress site?', a: 'Yes. Many hosts will move a simple site for free, and there are plugins that do it. For a small site with no store, try that first. Hire me when there’s email, a store, an old PHP version or a site that’s too big for the plugin.' },
+      { q: 'What’s the best hosting for WordPress?', a: 'It depends on your traffic, your budget and who’s going to look after it. I work with Bluehost, GoDaddy, SiteGround, Hostinger, WP Engine, Kinsta, DigitalOcean, Hetzner and others. I’m also an IONOS Agency Partner, but if another host suits you better, that’s the one I’ll recommend.' },
+      { q: 'Do I need a VPS for WordPress?', a: 'Most small sites don’t. It starts to make sense when you run a store, several sites or custom code, or when you keep hitting the limits of a shared plan. If there’s nobody to maintain a server, managed hosting is the safer choice.' },
+      { q: 'Will my site go down during the migration?', a: 'Usually not. The old site stays online until the domain points to the new one. DNS changes can take up to a day or two to reach everyone, and until then some visitors still see the old copy. For a store, I plan a short maintenance window so no order ends up in the old database.' },
+      { q: 'Does changing hosts affect SEO?', a: 'Not if your URLs stay the same and the site stays online. If you change the domain too, I redirect every old address to its new one with a 301, so visitors and Google end up in the right place.' },
+      { q: 'What happens to my email when I change hosts?', a: 'That’s the part people forget. If your mailboxes are with the old host, they need a new home before you cancel the plan. If they’re with Google or Microsoft, the DNS records have to move along with the site. The Full move package includes those records.' },
+      { q: 'Will my site be faster on a new host?', a: 'Only if the old server was the problem. Huge images and heavy plugins move along with the site. If you’re not sure, start with my [free speed audit](/services/landing-page-speed-optimization/#speed) before you pay for a new plan.' },
+      { q: 'Can you update PHP during the move?', a: 'Yes, and it’s a good time to do it. It’s included in the Store or large site package and in the top VPS package. If old plugins or custom code don’t run on a current version, that’s a separate [PHP 8 upgrade](/services/legacy-php-upgrade/).' },
+      { q: 'Who looks after the VPS once it’s set up?', a: 'You own it, with the logins and setup notes in your hands. The top package comes with off-site backups, monitoring and 30 days of support. After that you can take over or [ask me](/#contact) to keep an eye on it.' },
+    ],
+    related: ['landing-page-speed-optimization', 'legacy-php-upgrade', 'figma-to-wordpress', 'wpbakery-to-beaver-builder-migration'],
   },
   {
     slug: 'wpbakery-to-beaver-builder-migration',
@@ -165,10 +327,10 @@ export const nichePages = [
       { q: 'What happens to WPBakery shortcodes when I deactivate it?', a: 'They show up as raw text like [vc_row] in your pages. Rebuilding the pages in another editor removes them from the content for good.' },
       { q: 'Will I lose my SEO when switching page builders?', a: 'Not if URLs, titles and meta descriptions carry over. On the FLS rebuild I also improved titles, meta descriptions and schema.org JSON-LD with Yoast SEO.' },
       { q: 'Can you add a second language at the same time?', a: 'Yes. For FLS I built a custom localization plugin and added a French (Canada) version with /fr/ URLs, a language switcher and hreflang links (en-US, fr-CA, x-default).' },
-      { q: 'Can you move the site to a new server too?', a: 'Yes. FLS moved from its previous hosting to a custom server as part of the same project. [See the migration packages](/services/?service=migration).' },
+      { q: 'Can you move the site to a new server too?', a: 'Yes. FLS moved from its previous hosting to a custom server as part of the same project. Prices for a move on its own are on the [WordPress migration](/services/wordpress-migration-service/) page.' },
       { q: 'How much does a WPBakery migration cost?', a: 'It depends on the number of pages and unique layouts, not on the editor you move to. [Get a quick estimate](/#estimate) and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['white-label-wordpress-developer', 'landing-page-speed-optimization', 'legacy-php-upgrade'],
+    related: ['figma-to-wordpress', 'wordpress-migration-service', 'white-label-wordpress-developer', 'landing-page-speed-optimization'],
   },
   {
     slug: 'white-label-wordpress-developer',
@@ -220,10 +382,10 @@ export const nichePages = [
       { q: 'Can you build a WordPress block theme from our Figma design?', a: 'Yes. For the [healthcare project above](#case) I built a block theme with theme.json, Full Site Editing templates and custom ACF blocks built with @wordpress/scripts, from the agency’s Figma design.' },
       { q: 'Do you work with Beaver Builder, Elementor and ACF?', a: 'Yes: Beaver Builder with custom modules, Elementor Pro, and ACF blocks. I build with what your team already maintains.' },
       { q: 'Can you take over a site with lost theme files or an old page builder?', a: 'Yes. On the healthcare project the original theme’s source files were lost, so I rebuilt the theme from scratch. I’ve also moved a site from [WPBakery to Beaver Builder](/services/wpbakery-to-beaver-builder-migration/).' },
-      { q: 'How much does white-label WordPress development cost?', a: 'A fixed price per project after I review the Figma file and the scope, or the [Figma to WordPress packages](/services/?service=figma-wordpress) from $450 for a landing page. [Get a quick estimate](/#estimate) for anything else.' },
+      { q: 'How much does white-label WordPress development cost?', a: 'A fixed price per project after I review the Figma file and the scope, or the [Figma to WordPress packages](/services/figma-to-wordpress/) from $450 for a landing page. [Get a quick estimate](/#estimate) for anything else.' },
       { q: 'How do we communicate?', a: 'In writing, by email or in your project tool. I reply within one business day with questions, progress and staging links.' },
     ],
-    related: ['wpbakery-to-beaver-builder-migration', 'landing-page-speed-optimization', 'legacy-php-upgrade', 'wordpress-job-board-developer'],
+    related: ['figma-to-wordpress', 'wordpress-migration-service', 'wpbakery-to-beaver-builder-migration', 'wordpress-job-board-developer'],
   },
   {
     slug: 'drupal-7-migration',
@@ -281,7 +443,7 @@ export const nichePages = [
       { q: 'Will I lose my SEO when I migrate from Drupal 7?', a: 'Not if every old URL keeps working. I map old paths to new ones with 301 redirects and carry over titles and metadata. On the [Drupal site above](#case) about 3,900 old URLs redirect automatically.' },
       { q: 'How long does a Drupal 7 to Drupal 11 migration take?', a: 'A brochure site with a few content types takes a few weeks. Sites with many custom modules, a store or a lot of user data take longer. The audit in the first step gives you a timeline before the main work starts.' },
       { q: 'Can I keep Drupal 7 a bit longer?', a: 'For a limited time, if it’s kept patched and you [upgrade PHP](/services/legacy-php-upgrade/) to a supported version. I moved the [Drupal 7 site above](#case) from PHP 7.4 to 8.5 with backups, a rollback plan and 12 seconds of maintenance mode. It buys time; it doesn’t replace the migration.' },
-      { q: 'Should I move from Drupal 7 to WordPress instead?', a: 'If the site is mostly pages, news and forms, WordPress is often cheaper to run and easier for editors. For complex data, permissions or custom workflows, Drupal 11 is the better fit. The audit will show which one suits your site. [See my WordPress migration packages](/services/?service=migration).' },
+      { q: 'Should I move from Drupal 7 to WordPress instead?', a: 'If the site is mostly pages, news and forms, WordPress is often cheaper to run and easier for editors. For complex data, permissions or custom workflows, Drupal 11 is the better fit. The audit will show which one suits your site. If you already have a new design, see my [Figma to WordPress](/services/figma-to-wordpress/) prices.' },
       { q: 'How much does a Drupal 7 migration cost?', a: 'It depends on content types, custom modules and the number of unique page layouts. [Get a quick estimate](/#estimate) in about 20 seconds, and I’ll follow up with an exact quote by email.' },
     ],
     related: ['legacy-php-upgrade', 'b2b-wholesale-ordering-portal', 'quickbooks-website-integration'],
@@ -330,7 +492,7 @@ export const nichePages = [
     },
     faq: [
       { q: 'What should a law firm website include?', a: 'A separate page for each practice area, attorney profiles, client reviews, answers to common questions, and a phone number and form that are easy to reach on a phone. Fast, stable pages matter just as much.' },
-      { q: 'Is WordPress a good choice for a law firm website?', a: 'Yes. Your staff can update pages without a developer, you own the site and can change hosts, and a custom theme doesn’t tie you to one vendor. Both [Memphis law firm sites](#case) run on WordPress.' },
+      { q: 'Is WordPress a good choice for a law firm website?', a: 'Yes. Your staff can update pages without a developer, you own the site and can [move it to another host](/services/wordpress-migration-service/), and a custom theme doesn’t tie you to one vendor. Both [Memphis law firm sites](#case) run on WordPress.' },
       { q: 'What schema markup should a law firm website have?', a: 'LegalService (or Attorney) for the firm, Person for each attorney, Service for practice areas, plus FAQPage and BreadcrumbList where they fit. That’s the set I added to the [Memphis law firm sites](#case).' },
       { q: 'Why does my law firm website rank for the wrong practice area?', a: 'Usually because several pages target the same searches and split the signals between them. In the project above I rebuilt the menus from Search Console data: an 18–19 item menu became 5 header items and grouped footer menus.' },
       { q: 'How do I show Google reviews on my law firm website?', a: 'I built a small WordPress plugin that pulls the firm’s Google rating from the Places API every week and a shortcode that renders it in the page HTML, so visitors and search engines both see it. It replaced a third-party review slider.' },
@@ -340,7 +502,7 @@ export const nichePages = [
       { q: 'Do I need a new website, or can you fix the one I have?', a: 'Often a fix is enough: structure, speed and markup. A rebuild makes sense when the theme fights every change. I tell you which one after the audit. [Describe your site](/#estimate) to get a ballpark price.' },
       { q: 'How much does a law firm website cost?', a: 'It depends on the number of practice areas, pages and locations, and on whether the theme is rebuilt. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['landing-page-speed-optimization', 'google-ads-setup', 'multilingual-wordpress-sites'],
+    related: ['landing-page-speed-optimization', 'google-ads-setup', 'figma-to-wordpress', 'multilingual-wordpress-sites'],
   },
   {
     slug: 'legacy-php-upgrade',
@@ -391,7 +553,7 @@ export const nichePages = [
       text: 'A small WordPress site with current plugins takes far less work than a custom PHP application. Describe the site and its hosting for a ballpark price, or email me the host’s notice and I’ll tell you what it means for you.',
     },
     faq: [
-      { q: 'What happens if I don’t upgrade PHP?', a: 'The site keeps working until your host removes the old version, which often happens on a fixed date. Until then it runs on a PHP release with no security fixes: PHP 7.4, for example, lost security support in November 2022.' },
+      { q: 'What happens if I don’t upgrade PHP?', a: 'The site keeps working until your host removes the old version, which often happens on a fixed date. Until then it runs on a PHP release with no security fixes: PHP 7.4, for example, lost security support in November 2022. If the host itself is the problem, I can [move the site to a new one](/services/wordpress-migration-service/).' },
       { q: 'Which PHP 8 version should I upgrade to?', a: 'For most sites, PHP 8.4 or 8.5. PHP 8.1 is already out of support, and security fixes for PHP 8.2 end on December 31, 2026. PHP 8.4 gets them through 2028 and PHP 8.5 through 2029. PHP 8.6 came out in November 2026, so some plugins and modules may need time to catch up.' },
       { q: 'Can you upgrade a site from PHP 5 to PHP 8?', a: 'Yes. It takes more code changes than a move from PHP 7.4, because older functions such as mysql_query() are gone. Automated converters handle part of it; the rest is fixed by hand and tested on a staging copy.' },
       { q: 'Will upgrading to PHP 8 break my WordPress site?', a: 'Current WordPress core runs on PHP 8, so problems usually come from old plugins, themes or custom code. That’s why the fixes happen on a staging copy first.' },
@@ -401,7 +563,7 @@ export const nichePages = [
       { q: 'Can you upgrade a custom PHP application, not just a CMS?', a: 'Yes. The steps are the same: find what PHP 8 changed in your code, fix it on a copy, rehearse and switch. [Describe the application](/#estimate) and get a ballpark price.' },
       { q: 'How much does a PHP upgrade cost?', a: 'It depends on the amount of custom code and how many add-ons need fixes or replacements. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['drupal-7-migration', 'wpbakery-to-beaver-builder-migration', 'landing-page-speed-optimization'],
+    related: ['wordpress-migration-service', 'drupal-7-migration', 'wpbakery-to-beaver-builder-migration', 'landing-page-speed-optimization'],
   },
   {
     slug: 'greenhouse-wordpress-integration',
@@ -691,7 +853,7 @@ export const nichePages = [
       { q: 'Can you connect jobs from an applicant tracking system instead?', a: 'Yes, for company careers pages. I built a plugin that syncs a careers site with Greenhouse: [Greenhouse jobs in WordPress](/services/greenhouse-wordpress-integration/).' },
       { q: 'How much does a WordPress job board cost?', a: 'It depends on paid postings, resumes, the employer dashboard and design. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['greenhouse-wordpress-integration', 'white-label-wordpress-developer', 'landing-page-speed-optimization'],
+    related: ['greenhouse-wordpress-integration', 'figma-to-wordpress', 'white-label-wordpress-developer', 'landing-page-speed-optimization'],
   },
   {
     slug: 'ai-automation',
@@ -776,7 +938,7 @@ export const nichePages = [
       'Ads or keywords were disapproved in policy review, and nobody went back to fix them.',
     ],
     steps: [
-      { title: 'Tell me what you sell', text: 'Fill out the form above. Right away you’ll see the package that fits, its price and a draft of your ad groups.' },
+      { title: 'Tell me what you sell', text: 'Fill out the form below. Right away you’ll see the package that fits, its price and a draft of your ad groups.' },
       { title: 'I check the fit', text: 'I go over your site, your market and Google’s ad policies myself. If ads aren’t a good fit for you, I’ll tell you and you pay nothing.' },
       { title: 'Give access, not a password', text: 'You accept a link request in your own Google Ads account. If you don’t have one yet, I’ll walk you through the account setup. The account and billing stay yours.' },
       { title: 'Review and launch', text: 'I build the Search campaign and test the conversion tracking with everything paused, then send you a written walkthrough. Nothing goes live until you approve it.' },
@@ -790,7 +952,16 @@ export const nichePages = [
         'Google had rejected 19 of the 35 keywords under its restricted-product policy. After policy review, all 35 were cleared to run.',
       ],
     },
-    offer: { kind: 'ads' },
+    // The form with a draft plan and price under the hero.
+    adsPlan: true,
+    offer: {
+      kind: 'packages',
+      groups: [{ service: 'google-ads' }],
+      notes: [
+        'One-time setup prices. You pay Google directly for clicks, and the clock starts once I have access to your account and site.',
+        'I’m an independent freelancer, not affiliated with Google. Google Ads is a trademark of Google LLC.',
+      ],
+    },
     // Questions from Google's "People also ask" and autocomplete for US searches, checked 2026-12-16.
     faq: [
       { q: 'How much does it cost to set up Google Ads?', a: 'My setup is a one-time fee: $250 for conversion tracking, $450 for a Search campaign with tracking, and $900 for a campaign with a landing page. Creating a Google Ads account is free. What you spend on clicks is separate, and you pay it directly to Google.' },

@@ -48,11 +48,11 @@ function useCountUp(target, ms = 900) {
   return value
 }
 
-// Service tags for the footer marquee. The free audit and "all packages" are highlighted.
+// Service tags for the footer marquee. The free audit and "all services" are highlighted.
 const tags = [
-  { href: '/services/?service=speed&package=starter', label: 'Free speed audit', hot: true },
+  { href: '/services/landing-page-speed-optimization/#speed', label: 'Free speed audit', hot: true },
   ...nicheNav.map((p) => ({ href: `/services/${p.slug}/`, label: p.label })),
-  { href: '/services/', label: 'All packages →', hot: true },
+  { href: '/services/', label: 'All services →', hot: true },
 ]
 
 // One set of tags. Copies (hidden) only fill the loop: screen readers and the Tab key see the first set.

@@ -1,18 +1,45 @@
-// Fixed-price packages for iglin.dev/services. The same four services and prices as Roman's Upwork
-// Project Catalog, except the speed audit, which is free here (price 0 shows as "Free"). The estimate worker imports this file too, so the price in the order email
-// always comes from here, not from the browser.
+// Fixed-price packages. Each service is sold on its own page, /services/<page>/; /services/ is the catalog.
+// Speed, Figma, migration and VPS match Roman's Upwork Project Catalog, except the speed audit, which is
+// free here (price 0 shows as "Free"). The estimate worker imports this file too, so the price in the order
+// email always comes from here, not from the browser.
 
 // A package price for display: 0 is a free package.
 export const formatPrice = (v) => (v === 0 ? 'Free' : `$${v.toLocaleString('en-US')}`)
 
+export const googleAds = {
+  id: 'google-ads',
+  page: 'google-ads-setup',
+  title: 'Google Ads setup',
+  short: 'Google Ads setup',
+  pitch:
+    'Want customers from Google without a monthly contract? I set up the account, the Search campaign and the conversion tracking for a one-time fee, and you approve everything before launch.',
+  packages: [
+    {
+      id: 'starter', tier: 'Starter', name: 'Conversion tracking setup', price: 250, days: 2, revisions: 1,
+      summary: 'See which clicks turn into calls, forms and orders, so you know what your ad money brings in.',
+      features: ['Review of your current tracking', 'Form, call or purchase conversions', 'Google tag or Tag Manager', 'GA4 linked to Google Ads', 'Test conversion before I finish'],
+    },
+    {
+      id: 'standard', tier: 'Standard', name: 'Search campaign setup', price: 450, days: 5, revisions: 1,
+      summary: 'A new Search campaign with conversion tracking, reviewed by you before it goes live.',
+      features: ['Everything in Starter', 'Up to 4 ad groups', 'Up to 40 researched keywords', 'Negative keyword list', 'Ad copy, sitelinks and callouts', 'Follow-up check 7 days after launch'],
+    },
+    {
+      id: 'advanced', tier: 'Advanced', name: 'Campaign + landing page', price: 900, days: 10, revisions: 2,
+      summary: 'The campaign plus a fast page built for it, with one clear action for the visitor.',
+      features: ['Everything in Standard', '1 landing page for your ads', 'Quote form or click-to-call', 'Loads fast on phones', 'Works with your current site'],
+    },
+  ],
+}
+
 export const services = [
   {
     id: 'speed',
+    page: 'landing-page-speed-optimization',
     title: 'Faster WordPress site',
     short: 'Speed & Core Web Vitals',
     pitch:
       'Is a slow WordPress site costing you visitors and ad spend? I find what’s actually slowing it down and fix it at the source, without breaking your forms or tracking.',
-    proof: 'An ad landing page for a California moving company went from Lighthouse mobile 33 to 98 and from 17.7 MB to 0.9 MB, with GA4, Google Ads and Meta Pixel tracking unchanged.',
     packages: [
       {
         id: 'starter', tier: 'Starter', name: 'Speed audit', price: 0, days: 1, revisions: 0,
@@ -33,11 +60,11 @@ export const services = [
   },
   {
     id: 'figma-wordpress',
+    page: 'figma-to-wordpress',
     title: 'WordPress site from your Figma design',
     short: 'Figma → WordPress',
     pitch:
       'Have a Figma design and need it built as a fast WordPress site your team can actually edit? I turn designs into custom themes and blocks, so editors build pages from branded components without breaking the layout.',
-    proof: 'A WordPress block theme with custom ACF blocks for a physician group, built white-label from an agency’s Figma design; a custom ACF theme for a Memphis law firm.',
     packages: [
       {
         id: 'starter', tier: 'Starter', name: 'Landing page', price: 450, days: 3, revisions: 0,
@@ -58,11 +85,11 @@ export const services = [
   },
   {
     id: 'migration',
+    page: 'wordpress-migration-service',
     title: 'WordPress site moved to a new host',
     short: 'Hosting migration',
     pitch:
-      'Moving your WordPress site to a new host? Bluehost, GoDaddy, SiteGround, Hostinger, WP Engine, Kinsta or any other: I plan the move, test the site on the new host first and switch over with minimal downtime and a rollback ready.',
-    proof: 'Moved a logistics company’s site off its old hosting to a new server; upgraded a B2B store from PHP 7.4 to 8.5 with 12 seconds of maintenance mode.',
+      'Not sure where your site should live? I help you choose a host or set up your own server, then move the site over while the old one keeps running.',
     packages: [
       {
         id: 'starter', tier: 'Starter', name: 'Basic move', price: 120, days: 1, revisions: 0,
@@ -83,11 +110,11 @@ export const services = [
   },
   {
     id: 'vps',
+    page: 'wordpress-migration-service',
     title: 'Secure Linux VPS set up from scratch',
     short: 'VPS server setup',
     pitch:
       'Want your own server instead of shared hosting? I set up a Linux VPS from scratch on DigitalOcean, IONOS, Hetzner or similar: Ubuntu, Nginx or Apache, PHP-FPM, MariaDB, free SSL, a firewall, automatic backups and monitoring.',
-    proof: 'Set up and tuned a DigitalOcean LAMP server for a B2B store and later upgraded it from PHP 7.4 to 8.5 with 12 seconds of maintenance mode.',
     packages: [
       {
         id: 'starter', tier: 'Starter', name: 'VPS setup', price: 350, days: 2, revisions: 0,
@@ -106,34 +133,13 @@ export const services = [
       },
     ],
   },
+  googleAds,
 ]
 
-// Packages sold only on their own page (/services/google-ads-setup/), not in the /services tabs.
-export const googleAds = {
-  id: 'google-ads',
-  title: 'Google Ads setup',
-  short: 'Google Ads setup',
-  packages: [
-    {
-      id: 'starter', tier: 'Starter', name: 'Conversion tracking setup', price: 250, days: 2, revisions: 1,
-      summary: 'See which clicks turn into calls, forms and orders, so you know what your ad money brings in.',
-      features: ['Review of your current tracking', 'Form, call or purchase conversions', 'Google tag or Tag Manager', 'GA4 linked to Google Ads', 'Test conversion before I finish'],
-    },
-    {
-      id: 'standard', tier: 'Standard', name: 'Search campaign setup', price: 450, days: 5, revisions: 1,
-      summary: 'A new Search campaign with conversion tracking, reviewed by you before it goes live.',
-      features: ['Everything in Starter', 'Up to 4 ad groups', 'Up to 40 researched keywords', 'Negative keyword list', 'Ad copy, sitelinks and callouts', 'Follow-up check 7 days after launch'],
-    },
-    {
-      id: 'advanced', tier: 'Advanced', name: 'Campaign + landing page', price: 900, days: 10, revisions: 2,
-      summary: 'The campaign plus a fast page built for it, with one clear action for the visitor.',
-      features: ['Everything in Standard', '1 landing page for your ads', 'Quote form or click-to-call', 'Loads fast on phones', 'Works with your current site'],
-    },
-  ],
-}
+export const findService = (id) => services.find((s) => s.id === id)
 
 export function findPackage(serviceId, packageId) {
-  const service = [...services, googleAds].find((s) => s.id === serviceId)
+  const service = findService(serviceId)
   const pkg = service?.packages.find((p) => p.id === packageId)
   return service && pkg ? { service, pkg } : null
 }

@@ -7,7 +7,6 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
-import { findPackage } from '../src/services/packages.js'
 
 const root = resolve(import.meta.dirname, '..')
 const target = process.argv[2]
@@ -61,7 +60,6 @@ if (target === 'portfolio') {
   const template = await readFile(templateFile, 'utf8')
   for (const page of ssr.nichePages) {
     const url = `https://iglin.dev/services/${page.slug}/`
-    const offer = page.offer.kind === 'package' ? findPackage(page.offer.service, page.offer.package) : null
     const head = [
       `<title>${esc(page.metaTitle)}</title>`,
       `<meta name="description" content="${esc(page.metaDescription)}" />`,
@@ -70,7 +68,7 @@ if (target === 'portfolio') {
       `<meta property="og:url" content="${url}" />`,
       `<link rel="canonical" href="${url}" />`,
       page.draft ? '<meta name="robots" content="noindex" />' : '',
-      `<script type="application/ld+json">${ssr.toJsonLd(ssr.nicheGraph(page, offer))}</script>`,
+      `<script type="application/ld+json">${ssr.toJsonLd(ssr.nicheGraph(page))}</script>`,
     ].filter(Boolean).join('\n    ')
     const html = template
       .replace(/\s*<!-- Template[\s\S]*?-->/, '')
@@ -103,7 +101,7 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).joi
   const llms = await readFile(resolve(root, 'public/llms.txt'), 'utf8')
   if (!llms.includes('## Contact')) throw new Error('public/llms.txt: no "## Contact" section to put the services before')
   const serviceList = [
-    '- [Fixed-price packages](https://iglin.dev/services/): WordPress speed optimization, Figma to WordPress, hosting migration and Linux VPS setup, with prices and delivery times.',
+    '- [All services](https://iglin.dev/services/): fixed-price WordPress speed, Figma to WordPress, migration, VPS and Google Ads packages, and custom projects.',
     ...ssr.nichePages.filter((p) => !p.draft).map((p) => `- [${p.service}](https://iglin.dev/services/${p.slug}/): ${p.metaDescription}`),
   ].join('\n')
   await writeFile(resolve(root, 'dist/llms.txt'), llms.replace('## Contact', `## Services\n\n${serviceList}\n\n## Contact`))

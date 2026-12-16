@@ -2,7 +2,7 @@
 // The home and services graphs are inlined into the HTML at build time (vite.config.js);
 // the portfolio graph is rendered by Portfolio.jsx because it needs the built image URLs.
 
-import { googleAds } from '../services/packages.js'
+import { findPackage, findService } from '../services/packages.js'
 
 const SITE = 'https://iglin.dev/'
 export const PERSON_ID = `${SITE}#roman`
@@ -82,6 +82,18 @@ export function homeGraph() {
   ])
 }
 
+const packageOffer = (service, p) => ({
+  '@type': 'Offer',
+  name: `${p.tier}: ${p.name}`,
+  description: p.summary,
+  price: p.price,
+  priceCurrency: 'USD',
+  url: `${SITE}services/${service.page}/#${service.id}`,
+  availability: 'https://schema.org/InStock',
+  deliveryLeadTime: { '@type': 'QuantitativeValue', value: p.days, unitCode: 'DAY' },
+  seller: { '@id': BUSINESS_ID },
+})
+
 export function servicesGraph(services) {
   const pageUrl = `${SITE}services/`
   return graph([
@@ -92,8 +104,8 @@ export function servicesGraph(services) {
       '@type': 'WebPage',
       '@id': `${pageUrl}#page`,
       url: pageUrl,
-      name: 'WordPress Speed, Migration & Figma Services | Roman Iglin',
-      description: 'WordPress speed optimization, Figma to WordPress, hosting migration and Linux VPS setup with fixed prices and delivery times.',
+      name: 'WordPress & Web Development Services | Roman Iglin',
+      description: 'WordPress and web development services: speed, Figma to WordPress, migration, VPS and Google Ads setup at fixed prices, plus custom projects.',
       isPartOf: { '@id': WEBSITE_ID },
       breadcrumb: {
         '@type': 'BreadcrumbList',
@@ -114,28 +126,32 @@ export function servicesGraph(services) {
         name: s.title,
         serviceType: s.short,
         description: s.pitch,
-        url: `${pageUrl}?service=${s.id}`,
+        url: `${pageUrl}${s.page}/`,
         provider: { '@id': BUSINESS_ID },
         areaServed: 'Worldwide (remote)',
-        offers: s.packages.map((p) => ({
-          '@type': 'Offer',
-          name: `${p.tier}: ${p.name}`,
-          description: p.summary,
-          price: p.price,
-          priceCurrency: 'USD',
-          url: `${pageUrl}?service=${s.id}&package=${p.id}`,
-          availability: 'https://schema.org/InStock',
-          deliveryLeadTime: { '@type': 'QuantitativeValue', value: p.days, unitCode: 'DAY' },
-          seller: { '@id': BUSINESS_ID },
-        })),
+        offers: s.packages.map((p) => packageOffer(s, p)),
       })),
     },
   ])
 }
 
-// A niche service page: the service with its price (a fixed package or a custom quote), breadcrumbs and FAQ.
-// `found` is findPackage() for package offers.
-export function nicheGraph(page, found) {
+// Prices of a service page: all packages it shows, one package, or a custom quote.
+function offersOf(offer) {
+  if (offer.kind === 'packages') {
+    return offer.groups.flatMap((g) => {
+      const service = findService(g.service)
+      return service.packages.map((p) => packageOffer(service, p))
+    })
+  }
+  if (offer.kind === 'package') {
+    const { service, pkg } = findPackage(offer.service, offer.package)
+    return packageOffer(service, pkg)
+  }
+  return { '@type': 'Offer', description: 'Custom quote after reviewing the project', priceCurrency: 'USD', seller: { '@id': BUSINESS_ID } }
+}
+
+// A niche service page: the service with its prices, breadcrumbs and FAQ.
+export function nicheGraph(page) {
   const pageUrl = `${SITE}services/${page.slug}/`
   return graph([
     person,
@@ -168,29 +184,7 @@ export function nicheGraph(page, found) {
       url: pageUrl,
       provider: { '@id': BUSINESS_ID },
       areaServed: 'Worldwide (remote)',
-      offers: page.offer.kind === 'ads'
-        ? googleAds.packages.map((p) => ({
-            '@type': 'Offer',
-            name: `${p.tier}: ${p.name}`,
-            description: p.summary,
-            price: p.price,
-            priceCurrency: 'USD',
-            url: `${pageUrl}#pricing`,
-            availability: 'https://schema.org/InStock',
-            seller: { '@id': BUSINESS_ID },
-          }))
-        : found
-        ? {
-            '@type': 'Offer',
-            name: `${found.pkg.tier}: ${found.pkg.name}`,
-            description: found.pkg.summary,
-            price: found.pkg.price,
-            priceCurrency: 'USD',
-            url: `${SITE}services/?service=${found.service.id}&package=${found.pkg.id}`,
-            availability: 'https://schema.org/InStock',
-            seller: { '@id': BUSINESS_ID },
-          }
-        : { '@type': 'Offer', description: 'Custom quote after reviewing the project', priceCurrency: 'USD', seller: { '@id': BUSINESS_ID } },
+      offers: offersOf(page.offer),
     },
     {
       '@type': 'FAQPage',

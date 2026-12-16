@@ -7,7 +7,8 @@ import { projects } from '../portfolio/projects'
 import { track } from '../lib/analytics'
 import AdsPlan from './AdsPlan'
 import RequestDialog from './RequestDialog'
-import { findPackage, formatPrice, googleAds } from './packages'
+import { heading } from './heading'
+import { findPackage, findService, formatPrice } from './packages'
 import { findNichePage, nichePages } from './pages'
 import '../components/Hero.css'
 import '../components/Estimate.css'
@@ -31,53 +32,50 @@ function rich(text) {
   })
 }
 
-// The Google Ads page: all three packages side by side. A button opens a short request for that package.
-function AdsPackages({ onRequest }) {
+// All packages of a service side by side. A button opens a short request for that package.
+// A page that sells two services (moving a site and setting up a server) titles each group.
+function PackageCards({ service, title, onRequest }) {
+  const Name = title ? 'h4' : 'h3'
+  const hasRevisions = service.packages.some((p) => p.revisions)
   return (
-    <>
+    <div id={service.id} className="np-group">
+      {title && <h3 className="np-group__title">{heading(title)}</h3>}
       <div className="svc-packages np-packages">
-        {googleAds.packages.map((p) => (
+        {service.packages.map((p) => (
           <div key={p.id} className={`svc-pkg np-pkg${p.id === 'standard' ? ' svc-pkg--active' : ''}`}>
-            <span className="svc-pkg__head">
-              <span className="svc-pkg__tier">{p.tier}</span>
-            </span>
-            <h3 className="svc-pkg__name">{heading(p.name)}</h3>
+            <span className="svc-pkg__tier">{p.tier}</span>
+            <Name className="svc-pkg__name">{heading(p.name)}</Name>
             <span className="svc-pkg__price">{money(p.price)}</span>
             <p className="svc-pkg__summary">{p.summary}</p>
             <span className="svc-pkg__terms">
-              <span>⏱ {p.days} days delivery</span>
-              <span>↺ {p.revisions} revision{p.revisions === 1 ? '' : 's'}</span>
+              <span>⏱ {p.days} day{p.days === 1 ? '' : 's'} delivery</span>
+              {hasRevisions && <span>↺ {p.revisions || 'No'} revision{p.revisions === 1 ? '' : 's'}</span>}
             </span>
             <ul className="svc-pkg__features">
               {p.features.map((f) => <li key={f}>{f}</li>)}
             </ul>
-            <button type="button" className="svc-pkg__select" onClick={() => onRequest(packageRequest(googleAds, p))} aria-haspopup="dialog" aria-label={`Get started with ${p.name}`}>
+            <button type="button" className="svc-pkg__select" onClick={() => onRequest(packageRequest(service, p))} aria-haspopup="dialog" aria-label={`Get started with ${p.name}`}>
               Get started →
             </button>
           </div>
         ))}
       </div>
-      <p className="np-fineprint">
-        One-time setup prices. You pay Google directly for clicks, and the clock starts once I have access
-        to your account and site.
-        <br />
-        I’m an independent freelancer, not affiliated with Google. Google Ads is a trademark of Google LLC.
-      </p>
-    </>
+    </div>
   )
-}
-
-// Keeps the last two words of a heading together, so one word is never alone on the last line.
-// Pairs longer than `max` stay breakable: on a phone they would not fit the line.
-function heading(text, max = 19) {
-  const words = text.split(' ')
-  const tail = words.slice(-2).join(' ')
-  return words.length > 2 && tail.length <= max ? [...words.slice(0, -2), tail.replace(' ', '\u00a0')].join(' ') : text
 }
 
 function Offer({ page, onRequest }) {
   const { offer } = page
-  if (offer.kind === 'ads') return <AdsPackages onRequest={onRequest} />
+  if (offer.kind === 'packages') {
+    return (
+      <>
+        {offer.groups.map((g) => (
+          <PackageCards key={g.service} service={findService(g.service)} title={g.title} onRequest={onRequest} />
+        ))}
+        {offer.notes.map((n) => <p key={n} className="np-fineprint">{rich(n)}</p>)}
+      </>
+    )
+  }
   if (offer.kind === 'package') {
     const { service, pkg } = findPackage(offer.service, offer.package)
     return (
@@ -147,7 +145,13 @@ export default function NichePage({ slug }) {
           </div>
         </section>
 
-        {page.offer.kind === 'ads' && <AdsPlan />}
+        {/* Prices come right after the hero: that is what visitors look for first. */}
+        <section id="pricing" className="np-band">
+          <div className="section np-section">
+            <h2 className="section-title">{heading(page.headings.pricing)}</h2>
+            <Offer page={page} onRequest={openRequest} />
+          </div>
+        </section>
 
         <section className="section np-section">
           <h2 className="section-title">{heading(page.headings.problems)}</h2>
@@ -155,6 +159,22 @@ export default function NichePage({ slug }) {
             {page.problems.map((p) => <li key={p}>{p}</li>)}
           </ul>
         </section>
+
+        {page.compare && (
+          <section className="section np-section np-section--tight">
+            <h2 className="section-title">{heading(page.headings.compare)}</h2>
+            <p className="np-intro">{page.compare.intro}</p>
+            <ul className="np-steps np-compare">
+              {page.compare.items.map((c) => (
+                <li key={c.title}>
+                  <h3>{heading(c.title)}</h3>
+                  <p className="np-compare__fit">{c.fit}</p>
+                  <p>{c.text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="np-band">
           <div className="section np-section">
@@ -209,12 +229,7 @@ export default function NichePage({ slug }) {
           </section>
         )}
 
-        <section id="pricing" className="np-band">
-          <div className="section np-section">
-            <h2 className="section-title">{heading(page.headings.pricing)}</h2>
-            <Offer page={page} onRequest={openRequest} />
-          </div>
-        </section>
+        {page.adsPlan && <AdsPlan />}
 
         <section className="section np-section">
           <h2 className="section-title">{heading(page.headings.faq)}</h2>
@@ -234,7 +249,7 @@ export default function NichePage({ slug }) {
             {others.map((p) => (
               <li key={p.slug}><a href={`/services/${p.slug}/`}>{p.service} →</a></li>
             ))}
-            <li><a href="/services/">All fixed-price packages →</a></li>
+            <li><a href="/services/">All services →</a></li>
             <li><a href="https://portfolio.iglin.dev">Full portfolio →</a></li>
           </ul>
         </section>

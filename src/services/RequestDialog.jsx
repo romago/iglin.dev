@@ -25,7 +25,7 @@ function RequestForm({ request, onClose }) {
     }
     setState('sending')
     setError('')
-    const common = { quick: true, email, company: f.get('company'), turnstileToken: token }
+    const common = { email, company: f.get('company'), turnstileToken: token }
     try {
       if (isPackage) {
         const { service, pkg } = request
