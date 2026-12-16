@@ -588,7 +588,7 @@ export const nichePages = [
     draft: false,
     metaTitle: 'Custom CRM Development Services | Roman Iglin',
     metaDescription:
-      'Custom CRM development for small businesses: customers, leads, sales reps, orders and reports in one web-based system, connected to your site and QuickBooks.',
+      'Custom CRM development: customers, leads, sales reps, orders and reports in one web-based system built for your team, connected to your site and QuickBooks.',
     service: 'Custom CRM development services',
     eyebrow: 'Custom CRM',
     // Last breadcrumb, on the page and in the BreadcrumbList.
@@ -602,7 +602,7 @@ export const nichePages = [
       faq: 'Custom CRM FAQ',
     },
     lead:
-      'When your customers, orders and leads live in three tools that never quite agree, a CRM built around your business pulls them into one place. I do custom CRM development for small and medium-sized businesses: web-based systems your staff will actually use, connected to your website and accounting software.',
+      'When your customers, orders and leads live in three tools that never quite agree, a CRM built around your business pulls them into one place. I do custom CRM development: web-based systems your staff will actually use, connected to your website and accounting software.',
     problems: [
       'Customer data sits in a CRM, orders in the online store and invoices in QuickBooks, and they never match.',
       'Your team pays per seat for features it doesn’t use and still keeps its own spreadsheets on the side.',
@@ -696,9 +696,9 @@ export const nichePages = [
   {
     slug: 'ai-automation',
     draft: false,
-    metaTitle: 'AI Automation Services for Small Business | Roman Iglin',
+    metaTitle: 'AI Automation Services for Websites & Stores | Roman Iglin',
     metaDescription:
-      'AI automation services for small businesses: product descriptions, article drafts, SEO meta, translation and lead handling, checked before anything goes live.',
+      'AI automation services for websites and online stores: product descriptions, article drafts, SEO meta, translation and lead handling, checked before anything goes live.',
     service: 'AI automation services',
     eyebrow: 'AI automation',
     // Last breadcrumb, on the page and in the BreadcrumbList.
@@ -706,13 +706,13 @@ export const nichePages = [
     h1: 'AI automation services for your website and online store',
     headings: {
       problems: 'Website work AI can take off your hands',
-      steps: 'How AI automation works for a small business',
+      steps: 'How AI automation works on your website',
       case: 'AI automation case study: 1,700 products',
       pricing: 'AI automation cost',
       faq: 'AI automation FAQ',
     },
     lead:
-      'Writing product descriptions, translating pages and answering the same inquiries take hours every week. I offer AI automation services for small businesses: AI built into your own website and data, so that work gets done in minutes and still gets checked before it goes live.',
+      'Writing product descriptions, translating pages and answering the same inquiries take hours every week. I offer AI automation services that run inside your own website and data, so it all gets done in minutes and still gets checked before it goes live.',
     problems: [
       'Hundreds of products have cryptic names from your accounting system and no descriptions.',
       'Blog posts and SEO titles sit on the to-do list for months because nobody has time to write them.',
