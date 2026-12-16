@@ -96,7 +96,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 40px;
-  align-items: center;
+  align-items: start;
   padding: 40px;
   border: 1px solid rgba(168, 255, 62, 0.35);
   border-radius: 20px;
@@ -114,7 +114,9 @@
   gap: 14px;
 }
 
-.np-offer__cta .svc-order__price { margin: 0; }
+.np-offer__cta .svc-order__price { margin: 0; line-height: 1; }
+.np-offer__text { text-wrap: pretty; }
+.np-offer__compare { display: inline-block; margin-top: 16px; }
 .np-offer__alt { color: var(--text-secondary); font-size: 0.9rem; }
 .np-offer__alt:hover { color: var(--accent); opacity: 1; }
 
