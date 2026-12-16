@@ -158,7 +158,7 @@ function Plan({ plan, ticket, onRestart }) {
   )
 }
 
-// Google Ads page: a short form -> the worker's AI picks one of the fixed packages and drafts ad groups -> request.
+// Google Ads page: a short form -> the worker picks one of the fixed packages and AI drafts ad groups -> request.
 export default function AdsPlan() {
   const turnstile = useTurnstile('ads')
   const [need, setNeed] = useState(needs[0])

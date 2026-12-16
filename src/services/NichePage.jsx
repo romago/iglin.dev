@@ -6,6 +6,7 @@ import { CaseStudy, Lightbox } from '../portfolio/CaseStudy'
 import { projects } from '../portfolio/projects'
 import { track } from '../lib/analytics'
 import AdsPlan from './AdsPlan'
+import RequestDialog from './RequestDialog'
 import { findPackage, formatPrice, googleAds } from './packages'
 import { findNichePage, nichePages } from './pages'
 import '../components/Hero.css'
@@ -16,6 +17,11 @@ import './NichePage.css'
 
 const money = formatPrice
 
+// What the dialog asks for: a fixed-price package (email is enough) or a project on a service page
+// (a message is required, because there is no price or scope to answer about yet).
+const packageRequest = (service, pkg) => ({ kind: 'package', title: pkg.name, service, pkg })
+const projectRequest = (page) => ({ kind: 'project', title: page.service, slug: page.slug })
+
 // Turns [label](url) in page copy into links.
 function rich(text) {
   const parts = text.split(/\[([^\]]+)\]\(([^)]+)\)/)
@@ -25,8 +31,8 @@ function rich(text) {
   })
 }
 
-// The Google Ads page: all three packages side by side. The form above picks one of them.
-function AdsPackages() {
+// The Google Ads page: all three packages side by side. A button opens a short request for that package.
+function AdsPackages({ onRequest }) {
   return (
     <>
       <div className="svc-packages np-packages">
@@ -45,7 +51,9 @@ function AdsPackages() {
             <ul className="svc-pkg__features">
               {p.features.map((f) => <li key={f}>{f}</li>)}
             </ul>
-            <a className="svc-pkg__select" href="#plan">See if it’s a fit →</a>
+            <button type="button" className="svc-pkg__select" onClick={() => onRequest(packageRequest(googleAds, p))} aria-haspopup="dialog" aria-label={`Get started with ${p.name}`}>
+              Get started →
+            </button>
           </div>
         ))}
       </div>
@@ -67,8 +75,9 @@ function heading(text, max = 19) {
   return words.length > 2 && tail.length <= max ? [...words.slice(0, -2), tail.replace(' ', '\u00a0')].join(' ') : text
 }
 
-function Offer({ offer }) {
-  if (offer.kind === 'ads') return <AdsPackages />
+function Offer({ page, onRequest }) {
+  const { offer } = page
+  if (offer.kind === 'ads') return <AdsPackages onRequest={onRequest} />
   if (offer.kind === 'package') {
     const { service, pkg } = findPackage(offer.service, offer.package)
     return (
@@ -81,8 +90,9 @@ function Offer({ offer }) {
         </div>
         <div className="np-offer__cta">
           <p className="svc-order__price">{money(pkg.price)}</p>
-          <a className="est-btn" href={`/services/?service=${service.id}&package=${pkg.id}#order`}>Order this package →</a>
-          <a className="np-offer__alt" href="/#estimate">Need something else? Get a quick estimate</a>
+          <button type="button" className="est-btn" onClick={() => onRequest(packageRequest(service, pkg))} aria-haspopup="dialog">Get started →</button>
+          <a className="np-offer__alt" href={`/services/?service=${service.id}`}>Compare all {service.packages.length} packages</a>
+          <a className="np-offer__alt" href="/#estimate">Need something else? Get an instant AI estimate</a>
         </div>
       </div>
     )
@@ -95,8 +105,8 @@ function Offer({ offer }) {
         <p className="np-offer__text">{offer.text}</p>
       </div>
       <div className="np-offer__cta">
-        <a className="est-btn" href="/#estimate" onClick={() => track('np_cta', { cta: 'estimate' })}>Get a quick estimate →</a>
-        <a className="np-offer__alt" href="/#contact">or send me a message</a>
+        <button type="button" className="est-btn" onClick={() => onRequest(projectRequest(page))} aria-haspopup="dialog">Tell me about your project →</button>
+        <a className="np-offer__alt" href="/#estimate" onClick={() => track('np_cta', { cta: 'estimate' })}>or get an instant AI estimate</a>
       </div>
     </div>
   )
@@ -105,7 +115,12 @@ function Offer({ offer }) {
 export default function NichePage({ slug }) {
   const page = findNichePage(slug)
   const [openShot, setOpenShot] = useState(null)
+  const [request, setRequest] = useState(null)
   const project = projects.find((p) => p.id === page.caseStudy.projectId)
+  const openRequest = (r) => {
+    setRequest(r)
+    track('open_request', { service: r.service?.id || r.slug, package: r.pkg?.id })
+  }
   const related = page.related.map(findNichePage).filter(Boolean)
   const others = related.length ? related : nichePages.filter((p) => p.slug !== slug).slice(0, 3)
 
@@ -198,7 +213,7 @@ export default function NichePage({ slug }) {
         <section id="pricing" className="np-band">
           <div className="section np-section">
             <h2 className="section-title">{heading(page.headings.pricing)}</h2>
-            <Offer offer={page.offer} />
+            <Offer page={page} onRequest={openRequest} />
           </div>
         </section>
 
@@ -226,6 +241,7 @@ export default function NichePage({ slug }) {
         </section>
       </main>
       <Footer home="/" />
+      <RequestDialog request={request} onClose={() => setRequest(null)} />
       <Lightbox shot={openShot} onClose={() => setOpenShot(null)} />
     </>
   )

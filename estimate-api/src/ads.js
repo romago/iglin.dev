@@ -1,25 +1,23 @@
-// Google Ads setup requests from /services/google-ads-setup/: the AI picks one of the fixed packages and
-// drafts ad groups. It never sets a price; prices come from src/services/packages.js.
+// Google Ads setup requests from /services/google-ads-setup/: the answers pick one of the fixed packages
+// and the AI explains it and drafts ad groups. It never sets a price; prices come from src/services/packages.js.
 
 // Same options as in src/services/AdsPlan.jsx.
 const NEEDS = ['New campaign', 'Fix or restart my ads', 'Just conversion tracking']
 const ACCOUNTS = ['No account yet', 'Have one, ads paused', 'Ads running now']
 const PAGES = ['Ready', 'Not sure', 'No page yet']
 const BUDGETS = ['Under $500', '$500–1,500', '$1,500–5,000', 'Over $5,000']
-const PACKAGES = ['starter', 'standard', 'advanced']
 
 export const ADS_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['is_request', 'business', 'package', 'reason', 'ad_groups', 'heads_up', 'questions'],
+  required: ['is_request', 'business', 'reason', 'ad_groups', 'heads_up', 'questions'],
   properties: {
     is_request: { type: 'boolean', description: 'false if the text does not describe a real business, product or service to advertise (spam, jokes, unrelated questions)' },
     business: { type: 'string', description: 'What is advertised and where, up to 8 words' },
-    package: { type: 'string', enum: PACKAGES },
-    reason: { type: 'string', description: 'Two or three sentences to the client: why this package fits and what will be done first' },
+    reason: { type: 'string', description: 'Two or three sentences to the client: why the chosen package fits and what will be done first' },
     ad_groups: {
       type: 'array',
-      description: '2 to 4 ad groups for a Search campaign; empty for the starter package',
+      description: '2 to 4 ad groups for a Search campaign; empty for Conversion tracking setup',
       items: {
         type: 'object',
         additionalProperties: false,
@@ -36,17 +34,18 @@ export const ADS_SCHEMA = {
 }
 
 export const ADS_PROMPT = `You prepare a first draft for people who want Roman Iglin, a freelance web developer, to set up Google Ads for them.
-Choose exactly one package:
-- starter "Conversion tracking setup": only tracking of forms, calls or purchases. For people whose campaigns stay as they are.
-- standard "Search campaign setup": a new Search campaign (up to 4 ad groups, up to 40 keywords, negative keywords, ad copy) with conversion tracking. The default when they have a usable page to send visitors to.
-- advanced "Campaign + landing page": the same plus one landing page. When they have no page for the ads, or describe their site as old, slow or hard to use.
+The package is already chosen from their answers and given in the request:
+- Conversion tracking setup: only tracking of forms, calls or purchases. Their campaigns stay as they are.
+- Search campaign setup: a new Search campaign (up to 4 ad groups, up to 40 keywords, negative keywords, ad copy) with conversion tracking.
+- Campaign + landing page: the same plus one landing page built for the ads.
 
 Rules:
-- Write to the client in plain, friendly language, as "you". Short sentences. No marketing phrases. Call a package by its name, like Search campaign setup, never starter, standard or advanced. Never use quotation marks inside text.
+- Write to the client in plain, friendly language, as "you". Short sentences. No marketing phrases. Never use quotation marks inside text.
 - Never mention prices, hourly rates, cost per click, expected clicks, leads, sales, positions or timelines. Never promise results or that Google will approve the ads.
 - Keywords are real phrases a buyer would type, with the place name when the business is local. No competitor brand names.
-- reason: 2-3 full sentences written to the client. Say why the package fits their answers and what Roman does first.
-- ad_groups: for standard and advanced always 2 to 4 groups, one per service or product, each with 3 to 5 keywords. Example for a roofer in Denver: {"name":"Roof repair","keywords":["roof repair denver","roof leak repair near me","emergency roof repair denver"]}. For starter, an empty list.
+- reason: 2-3 full sentences written to the client. Say why the chosen package fits their answers and what Roman does first. Do not suggest another package here.
+- ad_groups: always 2 to 4 groups, one per service or product, each with 3 to 5 keywords. Example for a roofer in Denver: {"name":"Roof repair","keywords":["roof repair denver","roof leak repair near me","emergency roof repair denver"]}. For Conversion tracking setup, an empty list.
+- heads_up: if they are not sure about their landing page, say that Roman will check it and tell them whether a new page is worth it.
 - heads_up: separate notes, one sentence of up to 25 words each. Only real risks or limits, never praise. Do not state exact legal or policy rules; say that Roman checks the current Google policy first. Mention if the product or service may fall under Google Ads restricted or prohibited categories (for example health, medicines, adult products, alcohol, gambling, financial services, legal services, weapons, locksmiths and similar urgent services that need verification); if the budget looks small for a wide area, suggest starting with one service or one area; if there is no account, say that Google may ask to verify the business. Only include what applies; an empty list is fine.
 - If the product is clearly prohibited on Google Ads, say so in heads_up first.
 - The client creates the Google Ads account in their own name and pays Google directly; Roman guides them.
@@ -68,8 +67,15 @@ export function adsInput(body) {
   }
 }
 
-export function adsUserPrompt(input) {
+// Only someone who says they have no page gets the dearer package; "Not sure" never upsells.
+export function pickAdsPackage(input) {
+  if (input.need === 'Just conversion tracking') return 'starter'
+  return input.page === 'No page yet' ? 'advanced' : 'standard'
+}
+
+export function adsUserPrompt(input, packageName) {
   return [
+    `Chosen package: ${packageName}`,
     `Needs: ${input.need}`,
     `Google Ads account: ${input.account}`,
     `Page for the ads: ${input.page}`,
@@ -82,7 +88,7 @@ export function adsUserPrompt(input) {
   ].filter(Boolean).join('\n')
 }
 
-// Two answers decide the package on their own; the model decides the rest.
+// Clamps whatever the model returned.
 export function normalizeAds(raw, input) {
   // Long text is cut after the last full sentence that fits, or after the last full word.
   const cut = (x, len) => {
@@ -93,10 +99,7 @@ export function normalizeAds(raw, input) {
     return end > 0 ? part.slice(0, end + 1) : `${part.slice(0, part.lastIndexOf(' '))}…`
   }
   const strs = (a, n, len) => (Array.isArray(a) ? a.map((x) => cut(x, len)).filter(Boolean).slice(0, n) : [])
-  let pkg = oneOf(PACKAGES, raw.package, 'standard')
-  if (input.need === 'Just conversion tracking') pkg = 'starter'
-  else if (input.page === 'No page yet') pkg = 'advanced'
-  else if (pkg === 'starter') pkg = 'standard'
+  const pkg = pickAdsPackage(input)
   return {
     is_request: raw.is_request !== false,
     business: String(raw.business || 'Google Ads').slice(0, 80),
@@ -115,7 +118,6 @@ export function mockAds() {
   return {
     is_request: true,
     business: 'Emergency plumbing in Atlanta',
-    package: 'standard',
     reason: 'Mock plan for local development. You have a site to send visitors to, so a Search campaign with call tracking is the right start. First I set up the tracking, then the ads.',
     ad_groups: [
       { name: 'Emergency plumber', keywords: ['emergency plumber atlanta', '24 hour plumber near me', 'plumber open now atlanta'] },

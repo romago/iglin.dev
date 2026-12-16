@@ -205,6 +205,9 @@
 .np-pkg { cursor: default; }
 .np-pkg:hover { transform: none; }
 .np-pkg .svc-pkg__summary, .np-pkg .svc-pkg__features li { text-wrap: pretty; }
+.np-pkg .svc-pkg__select { font-family: inherit; background: none; cursor: pointer; }
+.np-pkg.svc-pkg--active .svc-pkg__select { background: var(--accent); }
+.np-pkg .svc-pkg__select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .np-pkg .svc-pkg__select:hover { background: var(--accent); color: #0a0a0a; opacity: 1; }
 .np-fineprint { max-width: 820px; margin: 0 auto; text-align: center; text-wrap: balance; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; }
 
@@ -227,4 +230,44 @@
 
 @media (max-width: 768px) {
   .ads-pick { grid-template-columns: 1fr; }
+}
+
+/* Short request in a dialog: a package or a project */
+.req {
+  margin: auto;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba(168, 255, 62, 0.08), transparent 60%),
+    var(--bg-card);
+  color: var(--text-primary);
+  overflow-y: auto;
+}
+.req:focus { outline: none; }
+.req::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); }
+html:has(.req[open]) { overflow: hidden; }
+.req__body { display: flex; flex-direction: column; gap: 20px; padding: 32px; }
+.req__title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; padding-right: 32px; }
+.req__price { margin-top: 8px; color: var(--accent); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
+.req__price span { color: var(--text-secondary); font-size: 0.88rem; font-weight: 400; letter-spacing: 0; }
+.req__text { color: var(--text-secondary); line-height: 1.65; }
+.req__note { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; text-align: center; text-wrap: balance; margin-top: -6px; }
+.req__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.req__close:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 600px) {
+  .req__body { padding: 24px 20px; }
 }
