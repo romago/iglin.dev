@@ -221,7 +221,7 @@ async function handleContact(body, env, ctx, ip, request) {
     summary: (service ? `${service}: ` : '') + message.replace(/\s+/g, ' ').slice(0, 140),
     details: { message, ...(service && { page: body.page }) },
   }, {
-    subject: service ? `Project request: ${service} from ${name || email}` : `Message from ${name} via iglin.dev`,
+    subject: service ? `Project request via iglin.dev: ${service} from ${name || email}` : `Message from ${name} via iglin.dev`,
     replyTo: email,
     html: `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#111">
 <p style="color:#555">${esc(name || email)} wrote ${service ? `from the ${esc(service)} page` : 'through the contact form'} on iglin.dev. Reply to this email to answer them.</p>
@@ -288,7 +288,7 @@ async function handleAdsPlan(body, env, ctx, ip, request) {
     summary: `${plan.business}: ${title}`,
     details: { input, plan },
   }, {
-    subject: `Google Ads plan: ${plan.business}`,
+    subject: `Google Ads plan via iglin.dev: ${plan.business}`,
     html: adsLeadHtml({ input, plan, esc, title, note: `Someone ran the Google Ads form on iglin.dev${country ? ` from ${country}` : ''}. They have not sent their contact details yet.` }),
   }, { background: true })
 
@@ -315,7 +315,7 @@ async function handleAdsOrder(body, env, ctx, request) {
     summary: `Google Ads: ${title} · ${plan.business}`,
     details: { package: found.pkg.id, message, input, plan },
   }, {
-    subject: `Google Ads order: ${title} from ${name}`,
+    subject: `Google Ads order via iglin.dev: ${title} from ${name}`,
     replyTo: email,
     html: adsLeadHtml({ input, plan, esc, title, contact: { name, email, message }, note: `${name} requested a Google Ads setup on iglin.dev and has not paid yet. Reply to this email to answer them.` }),
   })
@@ -515,6 +515,8 @@ function normalize(raw, rate) {
 // ── Email (SMTP of the roman@iglin.dev mailbox) ──
 
 // ── Leads ──
+// Subjects keep "via iglin.dev", "Quick estimate", "New project from" or "Package order": the Gmail filter
+// that keeps leads out of spam matches these words.
 // Every submission is saved in D1 before the email goes out, so an email that fails or lands in spam
 // never loses a lead. If the email fails but the lead is saved, the visitor still gets a success reply.
 async function deliverLead(env, ctx, request, lead, mail, { background = false } = {}) {
