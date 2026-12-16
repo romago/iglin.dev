@@ -92,7 +92,7 @@ export function servicesGraph(services) {
       '@type': 'WebPage',
       '@id': `${pageUrl}#page`,
       url: pageUrl,
-      name: 'Fixed-Price Packages | Roman Iglin',
+      name: 'WordPress Speed, Migration & Figma Services | Roman Iglin',
       description: 'WordPress speed optimization, Figma to WordPress, hosting migration and Linux VPS setup with fixed prices and delivery times.',
       isPartOf: { '@id': WEBSITE_ID },
       breadcrumb: {
