@@ -1,11 +1,12 @@
-// Decorative orbit on the right side of the hero: faint rings with a few slowly orbiting dots.
+// Decorative orbit on the right side of the hero: faint rings with a few orbiting dots.
+// `dur` is seconds per lap. Every dot has its own, so they keep passing each other and the pattern never repeats.
 
 const dots = [
-  { r: 90, dur: 38, angle: 20, size: 4 },
-  { r: 150, dur: 60, angle: 200, size: 5 },
-  { r: 150, dur: 60, angle: 320, size: 3 },
-  { r: 210, dur: 90, angle: 110, size: 4 },
-  { r: 210, dur: 90, angle: 260, size: 3 },
+  { r: 90, dur: 17, angle: 20, size: 4 },
+  { r: 150, dur: 43, angle: 200, size: 5 },
+  { r: 150, dur: 25, angle: 320, size: 3 },
+  { r: 210, dur: 34, angle: 110, size: 4 },
+  { r: 210, dur: 61, angle: 260, size: 3 },
 ]
 
 export default function HeroArt() {
