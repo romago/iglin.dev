@@ -10,7 +10,6 @@ const navLinks = [
   { href: '#projects', label: 'Projects' },
   { href: '#estimate', label: 'Estimate' },
   { href: '/services/', label: 'Services', page: true },
-  { href: '#contact', label: 'Contact', page: true },
 ]
 
 // `home` is '/' on pages other than the home page, so the section links lead back to it.
@@ -40,13 +39,7 @@ export default function Header({ home = '' }) {
               {label}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="header__btn"
-            onClick={handleNav}
-          >
-            Hire Me
-          </a>
+          <a href="#contact" className="header__btn" onClick={handleNav}>Contact</a>
         </nav>
 
         <button
