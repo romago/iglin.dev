@@ -122,12 +122,12 @@ export const googleAds = {
     {
       id: 'standard', tier: 'Standard', name: 'Search campaign setup', price: 450, days: 5, revisions: 1,
       summary: 'A new Search campaign with conversion tracking, reviewed by you before it goes live.',
-      features: ['Conversion tracking setup', '1 Search campaign, up to 4 ad groups', 'Keyword research, up to 40 keywords', 'Negative keyword list', 'Ad copy, sitelinks and callouts', 'Follow-up check 7 days after launch'],
+      features: ['Everything in Starter', 'Up to 4 ad groups', 'Up to 40 researched keywords', 'Negative keyword list', 'Ad copy, sitelinks and callouts', 'Follow-up check 7 days after launch'],
     },
     {
       id: 'advanced', tier: 'Advanced', name: 'Campaign + landing page', price: 900, days: 10, revisions: 2,
       summary: 'The campaign plus a fast page built for it, with one clear action for the visitor.',
-      features: ['Everything in Search campaign setup', '1 landing page for your ads', 'Quote form or click-to-call', 'Loads fast on phones', 'Works with your current site'],
+      features: ['Everything in Standard', '1 landing page for your ads', 'Quote form or click-to-call', 'Loads fast on phones', 'Works with your current site'],
     },
   ],
 }
