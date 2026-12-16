@@ -698,7 +698,7 @@ export const nichePages = [
     draft: false,
     metaTitle: 'AI Automation Services for Websites & Stores | Roman Iglin',
     metaDescription:
-      'AI automation services for websites and online stores: product descriptions, article drafts, SEO meta, translation and lead handling, checked before anything goes live.',
+      'AI automation services for websites and online stores: product descriptions, article drafts, SEO meta, translation and lead handling, all checked by you.',
     service: 'AI automation services',
     eyebrow: 'AI automation',
     // Last breadcrumb, on the page and in the BreadcrumbList.
