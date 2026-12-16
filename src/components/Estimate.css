@@ -350,6 +350,9 @@
   color: var(--accent);
 }
 
+.est-alt { margin-top: 24px; color: var(--text-secondary); text-align: center; }
+.est-alt a { font-weight: 600; }
+
 .est-disclaimer {
   font-size: 0.85rem;
   color: var(--text-secondary);

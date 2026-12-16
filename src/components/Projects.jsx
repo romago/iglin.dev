@@ -7,6 +7,24 @@ import './Projects.css'
 const featuredIds = ['signifyd', 'people-movers', 'araks']
 const featured = featuredIds.map((id) => projects.find((p) => p.id === id))
 
+// Service pages that come from each project. Only the main site shows them; the portfolio has no links to it.
+const projectServices = {
+  signifyd: [
+    { slug: 'greenhouse-wordpress-integration', label: 'Greenhouse integration' },
+    { slug: 'multilingual-wordpress-sites', label: 'Multilingual WordPress' },
+  ],
+  'people-movers': [
+    { slug: 'landing-page-speed-optimization', label: 'WordPress speed optimization' },
+    { slug: 'google-ads-setup', label: 'Google Ads setup' },
+  ],
+  araks: [
+    { slug: 'quickbooks-website-integration', label: 'QuickBooks Desktop integration' },
+    { slug: 'b2b-wholesale-ordering-portal', label: 'B2B ordering portal' },
+    { slug: 'custom-crm-development', label: 'Custom CRM' },
+    { slug: 'legacy-php-upgrade', label: 'PHP 8 upgrade' },
+  ],
+}
+
 export default function Projects() {
   const [openShot, setOpenShot] = useState(null)
 
@@ -17,7 +35,7 @@ export default function Projects() {
 
         <div className="pf-projects">
           {featured.map((p, i) => (
-            <CaseStudy key={p.id} project={p} index={i} onOpen={setOpenShot} />
+            <CaseStudy key={p.id} project={p} index={i} onOpen={setOpenShot} services={projectServices[p.id]} />
           ))}
         </div>
 

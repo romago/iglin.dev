@@ -8,7 +8,7 @@ export const nichePages = [
     draft: false,
     metaTitle: 'QuickBooks Desktop Website Integration | Roman Iglin',
     metaDescription:
-      'Connect your website or online store to QuickBooks Desktop: products, prices, inventory, customers and orders sync on a schedule through the Web Connector.',
+      'QuickBooks Desktop integration for your website or WooCommerce store: products, prices, inventory, customers and orders sync through the Web Connector.',
     service: 'QuickBooks Desktop website integration',
     eyebrow: 'QuickBooks Desktop integration',
     // Last breadcrumb, on the page and in the BreadcrumbList.
@@ -23,7 +23,7 @@ export const nichePages = [
       faq: 'QuickBooks Desktop integration FAQ',
     },
     lead:
-      'Stop retyping orders and price lists between your website and QuickBooks. I connect the two through the QuickBooks Web Connector, so products, prices, inventory, customers and orders stay in sync on a schedule.',
+      'Stop retyping orders and price lists between your website and QuickBooks. I build QuickBooks Desktop integrations on the Web Connector, so products, prices, inventory, customers and orders stay in sync on a schedule.',
     problems: [
       'Orders from the website are typed into QuickBooks by hand, every day.',
       'Prices and inventory on the site lag behind QuickBooks because someone exports them by hand or only once a week.',
@@ -55,35 +55,37 @@ export const nichePages = [
     faq: [
       { q: 'How do I connect my website to QuickBooks Desktop?', a: 'Through the QuickBooks Web Connector, the free Intuit app that runs next to QuickBooks Desktop. Your website gets a SOAP endpoint that speaks qbXML; the Web Connector calls it on a schedule and passes requests to QuickBooks and the answers back. That’s how the [Araks integration](#case) works.' },
       { q: 'Can I sync inventory and prices from QuickBooks Desktop to my online store?', a: 'Yes. In the project above, product names, prices and inventory for about 7,500 items sync from QuickBooks to the website every hour, and customers and vendors once a day.' },
-      { q: 'Can website orders go into QuickBooks Desktop automatically?', a: 'Yes. Web orders are created in QuickBooks as Sales Orders, and restocking orders as Purchase Orders, with no CSV or Excel files in between.' },
+      { q: 'Can website orders go into QuickBooks Desktop automatically?', a: 'Yes. Web orders are created in QuickBooks as Sales Orders, and restocking orders as Purchase Orders, with no CSV or Excel files in between. If you don’t take orders online yet, start with a [B2B ordering portal](/services/b2b-wholesale-ordering-portal/).' },
       { q: 'Does it work with WooCommerce or WordPress?', a: 'Yes. The endpoint runs on any site with a server and a database: WordPress and WooCommerce, Drupal Commerce or custom PHP. The project above runs on Drupal Commerce. [Describe your setup](/#estimate) and get a ballpark price.' },
-      { q: 'Can this be done with QuickBooks Online instead?', a: 'QuickBooks Online has its own REST API and doesn’t use the Web Connector, so it’s a different integration. [Send me a message](/#contact) with your setup and I’ll tell you what it takes.' },
+      { q: 'Can you connect QuickBooks Desktop to Shopify?', a: 'Yes, with one extra piece. Shopify doesn’t let you run your own code on its servers, so the Web Connector endpoint lives on a small separate server that reads products and orders through the Shopify API. [Tell me what you need to sync](#contact).' },
+      { q: 'Is there a QuickBooks Desktop API?', a: 'Not a web API like the one QuickBooks Online has. QuickBooks Desktop works through its SDK, which exchanges qbXML messages, and the Web Connector is how a website can use it. That’s what I build on.' },
+      { q: 'Can this be done with QuickBooks Online instead?', a: 'QuickBooks Online has its own REST API and doesn’t use the Web Connector, so it’s a different integration. [Send me a message](#contact) with your setup and I’ll tell you what it takes.' },
       { q: 'How much does a custom QuickBooks Desktop integration cost?', a: 'It depends on what syncs and in which direction: a one-way price and inventory sync is a smaller job than syncing orders and customers both ways. [Get a quick estimate](/#estimate) in about 20 seconds, and I’ll follow up with an exact quote by email.' },
       { q: 'Do I have to open a port on the QuickBooks computer?', a: 'No. The Web Connector on the QuickBooks computer connects out to your website, so nothing on that computer is exposed to the internet. Syncs run while the computer and QuickBooks are available, and queued jobs catch up once they’re back.' },
     ],
-    related: ['b2b-wholesale-ordering-portal', 'custom-crm-development', 'landing-page-speed-optimization'],
+    related: ['b2b-wholesale-ordering-portal', 'custom-crm-development', 'drupal-7-migration'],
   },
   {
     slug: 'landing-page-speed-optimization',
     draft: false,
-    metaTitle: 'WordPress Landing Page Speed Optimization | Roman Iglin',
+    metaTitle: 'WordPress Speed Optimization for Landing Pages | Roman Iglin',
     metaDescription:
-      'Slow WordPress or Elementor landing page wasting ad spend? I make it fast on phones without breaking GA4, Google Ads or Meta Pixel tracking.',
-    service: 'WordPress landing page speed optimization',
+      'WordPress speed optimization service for slow landing pages, Elementor included: fast on phones, with GA4, Google Ads and Meta Pixel tracking intact.',
+    service: 'WordPress speed optimization',
     eyebrow: 'Landing page speed',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Landing page speed',
-    h1: 'Make your WordPress ad landing page load fast on phones',
+    h1: 'WordPress speed optimization for ad landing pages',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Why your WordPress landing page is slow on phones',
-      steps: 'How I speed up a WordPress landing page',
+      steps: 'How my WordPress speed optimization service works',
       case: 'Landing page speed case study: a moving company',
-      pricing: 'Landing page speed optimization pricing',
+      pricing: 'WordPress speed optimization pricing',
       faq: 'Landing page speed FAQ',
     },
     lead:
-      'You pay for every click, so every extra second of load time costs you leads. I find what’s actually slowing your landing page down and fix it at the source, without breaking your forms or ad tracking.',
+      'You pay for every click, so every extra second of load time costs you leads. I do WordPress speed optimization for landing pages: I find what’s actually slowing yours down and fix it at the source, without breaking your forms or ad tracking.',
     problems: [
       'Your Google Ads or Meta landing page takes several seconds to show anything on a phone.',
       'PageSpeed Insights shows a red score and failing Core Web Vitals.',
@@ -100,28 +102,191 @@ export const nichePages = [
       projectId: 'people-movers',
       intro: 'A California moving company sent its paid traffic to a Sacramento landing page that weighed 17.7 MB and scored 33 for mobile performance in Lighthouse.',
     },
-    offer: { kind: 'package', service: 'speed', package: 'standard' },
+    offer: {
+      kind: 'packages',
+      groups: [{ service: 'speed' }],
+      notes: [
+        'Fixed, one-time prices. Not sure which one you need? Start with the free audit: you get a written report and can stop there.',
+      ],
+    },
     faq: [
       { q: 'Why is my Elementor landing page so slow on mobile?', a: 'Usually because of heavy images and background videos, plugins and assets the page never uses, and third-party tags (chat widgets, pixels, heatmaps) that load before the page itself. The [People Movers page](#case) weighed 17.7 MB before the work.' },
-      { q: 'Will speeding up the page break my Google Ads or Meta Pixel tracking?', a: 'It should not, and I check it. In the project above, GA4, Google Ads, Meta Pixel and Clarity sent identical hits before and after the tags were delayed until the first interaction.' },
-      { q: 'Do I need a new theme or a full rebuild to get a fast landing page?', a: 'Usually not. The People Movers page kept its Elementor design; the speed came from caching, lighter media and loading third-party tags later.' },
+      { q: 'Does Elementor slow down a WordPress site?', a: 'It adds its own CSS, scripts and markup, but it’s rarely the main problem. The [People Movers page](#case) stayed on Elementor and still went from 33 to 96–98 for mobile performance in Lighthouse.' },
+      { q: 'Will speeding up the page break my Google Ads or Meta Pixel tracking?', a: 'It should not, and I check it. In the project above, GA4, Google Ads, Meta Pixel and Clarity sent identical hits before and after the tags were delayed until the first interaction. If conversions aren’t tracked yet, that’s part of my [Google Ads setup](/services/google-ads-setup/).' },
+      { q: 'Do I need a new theme or a full rebuild to get a fast landing page?', a: 'Usually not. The People Movers page kept its Elementor design; the speed came from caching, lighter media and loading third-party tags later. If the server itself is slow, a [move to a better host](/services/wordpress-migration-service/) can be part of the fix.' },
       { q: 'How fast can a WordPress landing page load on a phone?', a: 'The landing page in the case study went to 96–98 for Lighthouse mobile performance and about 0.9 MB, with desktop at 98–99.' },
-      { q: 'How much does landing page speed optimization cost?', a: 'Fixing one key page, like your homepage or an ad landing page, is a fixed-price package for $450 with before and after numbers. [See the speed packages](/services/?service=speed&package=standard). The whole site is $900.' },
-      { q: 'Can you audit my site first?', a: 'Yes, for free. You get an audit of the whole site with a written report and a prioritized fix list, with no obligation to order the fixes. [Order the free audit](/services/?service=speed&package=starter).' },
+      { q: 'How much does WordPress speed optimization cost?', a: 'Fixing one key page, like your homepage or an ad landing page, is a fixed-price package for $450 with before and after numbers. Speeding up the whole site is $900, and the [audit](#pricing) is free.' },
+      { q: 'Can you audit my site first?', a: 'Yes, for free. You get an audit of the whole site with a written report and a prioritized fix list, with no obligation to order the fixes. [Order the free audit](#pricing).' },
     ],
-    related: ['google-ads-setup', 'law-firm-website-developer', 'white-label-wordpress-developer', 'wpbakery-to-beaver-builder-migration'],
+    related: ['google-ads-setup', 'wordpress-migration-service', 'figma-to-wordpress', 'law-firm-website-developer'],
+  },
+  {
+    slug: 'figma-to-wordpress',
+    draft: false,
+    metaTitle: 'Figma to WordPress Conversion Service | Roman Iglin',
+    metaDescription:
+      'Figma to WordPress conversion by a senior developer: a fast, responsive site that matches your design and is easy to edit. Fixed prices from $450.',
+    service: 'Figma to WordPress conversion',
+    eyebrow: 'Design to website',
+    // Last breadcrumb, on the page and in the BreadcrumbList.
+    crumb: 'Figma to WordPress',
+    h1: 'Figma to WordPress conversion service',
+    // Section headings (H2), written as searches.
+    headings: {
+      problems: 'When you need a Figma to WordPress developer',
+      compare: 'Figma to WordPress: block theme, Elementor or plugin?',
+      steps: 'How I convert a Figma design to WordPress',
+      case: 'Figma to WordPress examples: two healthcare sites',
+      pricing: 'Figma to WordPress cost',
+      faq: 'Figma to WordPress FAQ',
+    },
+    lead:
+      'Got a design that needs to go live? I turn Figma files into fast WordPress sites that look like the mockup and that your team can update without calling a developer. Every Figma to WordPress package has a fixed price and a delivery time.',
+    problems: [
+      'The design is finished and approved, but it’s been sitting in Figma because there’s nobody to build it.',
+      'You tried a Figma to WordPress converter, and the page falls apart on a phone.',
+      'Your last site came out “close enough”: wrong fonts, uneven spacing, buttons that don’t match.',
+      'Changing one line of text means paying a developer, because the pages weren’t built to be edited.',
+    ],
+    compare: {
+      intro: 'There are three common ways to get from a mockup to a working site. I’ll recommend one after I’ve seen your file and know who’s going to edit the pages.',
+      items: [
+        { title: 'Custom block theme', fit: 'Best for a site you plan to keep for years', text: 'Your design becomes a set of blocks in the standard WordPress editor. Pages load only the code they need, there’s no page builder license to renew, and editors can’t break the layout by accident.' },
+        { title: 'Elementor', fit: 'Best if your team already uses it', text: 'Editors get drag-and-drop control over every section. The pages carry more code, so images and scripts need extra care to keep them fast.' },
+        { title: 'Converter plugin', fit: 'Best for a quick draft', text: 'Plugins and AI tools can copy a frame into WordPress in minutes. Expect to fix the mobile layout, headings, forms and repeated styles by hand before it’s ready for customers.' },
+      ],
+    },
+    steps: [
+      { title: 'Send me the Figma file', text: 'I go through every frame and list what’s missing, like mobile layouts, hover states or form messages. Then I confirm the scope and the price by email.' },
+      { title: 'Turn the design into blocks', text: 'Fonts, colors and spacing go into the theme first. Sections that repeat become blocks with simple fields for text, images and links.' },
+      { title: 'Build the pages', text: 'I put the pages together, connect the forms and check them on phones, tablets and desktops. You get a private link to review before launch.' },
+      { title: 'Launch on your hosting', text: 'The site goes live with page titles, descriptions and image sizes taken care of. If you don’t have hosting yet, I’ll help you pick it.' },
+    ],
+    caseStudy: {
+      projectId: 'usacs',
+      intro: 'A physician group rolled out a new brand in 2026, and its agency had the designs for two WordPress sites ready in Figma. I built both: a fellowship program site on a brand-new block theme, and a redesign of the company blog.',
+    },
+    review: {
+      text: 'Fantastic experience working with Roman. He is knowledgeable, articulate, and very detail oriented. We plan to continue working with him on future projects.',
+      author: 'Upwork client',
+      role: 'WordPress theme update for design changes · Apr 2026',
+      source: { label: 'Upwork', url: 'https://www.upwork.com/freelancers/~01804b6061bf805cfd' },
+    },
+    offer: {
+      kind: 'packages',
+      groups: [{ service: 'figma-wordpress' }],
+      notes: [
+        'Fixed, one-time prices. The clock starts once I have the final design, your content and access to your hosting.',
+        'More than 10 pages, a store or something custom? [Get an instant AI estimate](/#estimate).',
+      ],
+    },
+    // Questions from Google's autocomplete and "People also ask" for US searches, checked 2026-12-16.
+    faq: [
+      { q: 'How much does it cost to convert a Figma design to WordPress?', a: 'A landing page is $450, a site of up to 5 pages is $1,500, and up to 10 pages on a custom block theme is $3,000. For anything bigger, the price mostly depends on how many unique layouts there are, not on how many pages share them.' },
+      { q: 'Can you import a Figma design straight into WordPress?', a: 'Not with WordPress alone. Plugins can copy a frame over, but Figma only describes how the page looks. Which parts are editable, how the menu works on a phone and what happens when someone submits a form still have to be built.' },
+      { q: 'Can you convert Figma to Elementor?', a: 'Yes, if that’s what your team likes to edit in. I use Elementor Pro with templates for the header, the footer and repeating sections. One Elementor site I redesigned also has a landing page that scores 96–98 on phones, so it [doesn’t have to be slow](/services/landing-page-speed-optimization/).' },
+      { q: 'Will the WordPress site look exactly like my Figma design?', a: 'That’s the goal: the same fonts, colors, spacing and images. A mockup shows only a couple of screen sizes, so I fill in what happens in between and ask you when there’s more than one reasonable answer. You review everything before launch.' },
+      { q: 'What do you need from my Figma file?', a: 'Every unique page for desktop and mobile, the fonts you’re licensed to use, and the final text and images. Named styles and components speed things up, but a messy file is fine too. If mobile designs are missing, I can work the layout out from the desktop version.' },
+      { q: 'How long does a Figma to WordPress project take?', a: 'Three days for a landing page, 7 for a small site and 14 for a custom block theme. Most delays come from missing text and photos, so it helps to have those ready.' },
+      { q: 'Can I edit the pages myself after launch?', a: 'Yes. You change text, images and links in the regular WordPress editor and build new pages from the same blocks. The styling stays in the theme, so a new page matches the rest of the site.' },
+      { q: 'Is WordPress still worth it in 2026?', a: 'If you update your site regularly, yes. It’s free and open source, you can move it to any host, and it’s easy to find someone who knows it. If it’s a single page that never changes, you may not need WordPress at all, and I’ll tell you so.' },
+      { q: 'Do you work with agencies?', a: 'Yes, under your brand and without contacting your client. See [white-label WordPress development](/services/white-label-wordpress-developer/).' },
+    ],
+    related: ['wordpress-migration-service', 'landing-page-speed-optimization', 'white-label-wordpress-developer', 'law-firm-website-developer'],
+  },
+  {
+    slug: 'wordpress-migration-service',
+    draft: false,
+    metaTitle: 'WordPress Migration Service, Hosting & VPS | Roman Iglin',
+    metaDescription:
+      'WordPress migration service from $120. I move your site to a new host or your own VPS, help you choose the hosting, and take care of DNS and SSL.',
+    service: 'WordPress migration, hosting and VPS setup',
+    eyebrow: 'Migration and hosting',
+    // Last breadcrumb, on the page and in the BreadcrumbList.
+    crumb: 'WordPress migration',
+    h1: 'WordPress migration service, hosting and VPS setup',
+    // Section headings (H2), written as searches.
+    headings: {
+      problems: 'Signs it’s time to move your WordPress site',
+      compare: 'Shared hosting vs. managed WordPress hosting vs. VPS',
+      steps: 'How I migrate WordPress to a new host',
+      case: 'WordPress migration case study: a freight company',
+      pricing: 'WordPress migration cost',
+      faq: 'WordPress migration and hosting FAQ',
+    },
+    lead:
+      'Moving a site usually starts with another question: where should it live? My WordPress migration service covers the move and the hosting. I help you choose between shared hosting, managed hosting and a VPS, set it up, and move your site while the old one keeps running.',
+    problems: [
+      'The renewal price keeps going up, and support takes days to get back to you.',
+      'Your site slows down or goes offline whenever traffic picks up.',
+      'The host’s free transfer tool failed, or you’d rather not test it on your live site.',
+      'You can’t tell whether you need a better plan, managed WordPress hosting or your own server.',
+    ],
+    compare: {
+      intro: 'Plenty of sites do fine without the most expensive option. Here’s how I choose, and I’ll tell you which one fits your site before you buy a plan.',
+      items: [
+        { title: 'Shared hosting', fit: 'Best for small sites with light traffic', text: 'The cheapest option, and the host runs the server for you. You share it with other customers, so speed can vary, and there’s not much you can change in its settings.' },
+        { title: 'Managed WordPress hosting', fit: 'Best if you never want to think about servers', text: 'Backups, caching and WordPress updates are usually included, with support that knows WordPress. You pay more for it, and some hosts limit plugins or charge by the number of visits.' },
+        { title: 'VPS (your own server)', fit: 'Best for stores, custom code or several sites', text: 'You get your own share of memory and processor and full control over the settings, often for less than a managed plan. Somebody has to handle updates, backups and security, so I set those up from the start.' },
+      ],
+    },
+    steps: [
+      { title: 'Check the site, pick the host', text: 'I look at your site’s size, traffic, PHP version, email and DNS, then recommend a plan. The hosting account is in your name, and you pay the host directly.' },
+      { title: 'Copy everything over', text: 'Files and the database go to the new host or server while your current site stays online. From the Full move package up, I also test the copy there before the switch.' },
+      { title: 'Switch the domain', text: 'I point your domain to the new host and turn on SSL. The old copy stays where it is, so there’s a way back if anything looks off.' },
+      { title: 'Check it live', text: 'I go through the pages, forms and SSL on the live site. Keep your old plan until I give you the all-clear to cancel it.' },
+    ],
+    caseStudy: {
+      projectId: 'fls',
+      intro: 'FLS Transportation’s WordPress site was on outdated hosting. I moved it to a custom server and got that server ready for production, then rebuilt the site and added a French version. Two other servers I’ve worked on:',
+      points: [
+        'A DigitalOcean server for a wholesale store. I set it up, look after it, and upgraded it from PHP 7.4 to 8.5 with 12 seconds of maintenance mode.',
+        'An agency’s dedicated server with about 115 WordPress sites that kept crashing. In one month it had to kill processes about 200 times because it ran out of memory. In the week I monitored it after the fixes, that didn’t happen once.',
+      ],
+    },
+    review: {
+      text: 'I’m so grateful to have found this freelancer. They finished the project in a quicker timeframe than I’d anticipated. They are forward thinking and provided fast and efficient work.',
+      author: 'Upwork client',
+      role: 'WordPress admin · Apr 2026',
+      source: { label: 'Upwork', url: 'https://www.upwork.com/freelancers/~01804b6061bf805cfd' },
+    },
+    offer: {
+      kind: 'packages',
+      groups: [
+        { service: 'migration', title: 'Move WordPress to a new host' },
+        { service: 'vps', title: 'VPS setup for WordPress' },
+      ],
+      notes: [
+        'Fixed, one-time prices for my work. Help choosing a host is included; the hosting plan itself is billed to you by the host.',
+        'Moving from Wix, Squarespace or Shopify to WordPress is a rebuild, not a transfer. [Get an instant AI estimate](/#estimate) for that.',
+      ],
+    },
+    // Questions from Google's autocomplete and "People also ask" for US searches, checked 2026-12-16.
+    faq: [
+      { q: 'How much does it cost to migrate a WordPress site?', a: 'Moving one site from host to host is $120. With testing on the new host, email records, redirects and caching it’s $220, and a store or a large site is $400. If you want your own server, setting one up and moving a site to it is $550.' },
+      { q: 'Is there a free way to migrate my WordPress site?', a: 'Yes. Many hosts will move a simple site for free, and there are plugins that do it. For a small site with no store, try that first. Hire me when there’s email, a store, an old PHP version or a site that’s too big for the plugin.' },
+      { q: 'What’s the best hosting for WordPress?', a: 'It depends on your traffic, your budget and who’s going to look after it. I work with Bluehost, GoDaddy, SiteGround, Hostinger, WP Engine, Kinsta, DigitalOcean, Hetzner and others. I’m also an IONOS Agency Partner, but if another host suits you better, that’s the one I’ll recommend.' },
+      { q: 'Do I need a VPS for WordPress?', a: 'Most small sites don’t. It starts to make sense when you run a store, several sites or custom code, or when you keep hitting the limits of a shared plan. If there’s nobody to maintain a server, managed hosting is the safer choice.' },
+      { q: 'Will my site go down during the migration?', a: 'Usually not. The old site stays online until the domain points to the new one. DNS changes can take up to a day or two to reach everyone, and until then some visitors still see the old copy. For a store, I plan a short maintenance window so no order ends up in the old database.' },
+      { q: 'Does changing hosts affect SEO?', a: 'Not if your URLs stay the same and the site stays online. If you change the domain too, I redirect every old address to its new one with a 301, so visitors and Google end up in the right place.' },
+      { q: 'What happens to my email when I change hosts?', a: 'That’s the part people forget. If your mailboxes are with the old host, they need a new home before you cancel the plan. If they’re with Google or Microsoft, the DNS records have to move along with the site. The Full move package includes those records.' },
+      { q: 'Will my site be faster on a new host?', a: 'Only if the old server was the problem. Huge images and heavy plugins move along with the site. If you’re not sure, start with my [free speed audit](/services/landing-page-speed-optimization/#speed) before you pay for a new plan.' },
+      { q: 'Can you update PHP during the move?', a: 'Yes, and it’s a good time to do it. It’s included in the Store or large site package and in the top VPS package. If old plugins or custom code don’t run on a current version, that’s a separate [PHP 8 upgrade](/services/legacy-php-upgrade/).' },
+      { q: 'Who looks after the VPS once it’s set up?', a: 'You own it, with the logins and setup notes in your hands. The top package comes with off-site backups, monitoring and 30 days of support. After that you can take over or [ask me](#contact) to keep an eye on it.' },
+    ],
+    related: ['landing-page-speed-optimization', 'legacy-php-upgrade', 'figma-to-wordpress', 'wpbakery-to-beaver-builder-migration'],
   },
   {
     slug: 'wpbakery-to-beaver-builder-migration',
     draft: false,
-    metaTitle: 'WPBakery to Gutenberg / Beaver Builder | Roman Iglin',
+    metaTitle: 'WPBakery Migration to Gutenberg or Elementor | Roman Iglin',
     metaDescription:
-      'Move your WordPress site off WPBakery to the Gutenberg block editor or Beaver Builder: pages rebuilt cleanly, blocks your team can edit, no shortcodes left.',
-    service: 'WPBakery to Gutenberg or Beaver Builder migration',
+      'WPBakery migration service: your pages rebuilt in Gutenberg, Elementor or Beaver Builder, easy for your team to edit, with no shortcodes left behind.',
+    service: 'WPBakery migration to Gutenberg, Elementor or Beaver Builder',
     eyebrow: 'Page builder migration',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'WPBakery migration',
-    h1: 'WPBakery to Gutenberg or Beaver Builder migration',
+    h1: 'WPBakery migration to Gutenberg or Elementor',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Why move off WPBakery Page Builder',
@@ -131,7 +296,7 @@ export const nichePages = [
       faq: 'WPBakery migration FAQ',
     },
     lead:
-      'WPBakery pages are hard to edit and leave shortcodes everywhere. I rebuild your site on the WordPress block editor (Gutenberg) with custom blocks, or in Beaver Builder with custom modules, so your team can edit pages without breaking the layout.',
+      'WPBakery pages are hard to edit and leave shortcodes everywhere. A WPBakery migration fixes both: I rebuild your site on the WordPress block editor (Gutenberg) with custom blocks, or in Elementor or Beaver Builder if you prefer drag and drop, so your team can edit pages without breaking the layout.',
     problems: [
       'Editing a page in WPBakery breaks the layout, so even small changes have to wait for a developer.',
       'Turning WPBakery off would leave shortcodes like [vc_row] all over your content.',
@@ -139,8 +304,8 @@ export const nichePages = [
       'You also need a second language or a server move and don’t want three separate projects.',
     ],
     steps: [
-      { title: 'Audit and pick the editor', text: 'I list every page, template and WPBakery element in use, then we choose: Gutenberg for a lighter site with no page builder to pay for, or Beaver Builder if your team wants drag-and-drop layouts.' },
-      { title: 'Build the theme and blocks', text: 'Gutenberg: a block theme with theme.json and custom ACF blocks. Beaver Builder: a child theme and custom modules. Either way, repeating sections become components that editors fill in.' },
+      { title: 'Audit and pick the editor', text: 'I list every page, template and WPBakery element in use, then we choose: Gutenberg for a lighter site with no page builder to pay for, or Elementor or Beaver Builder if your team wants drag-and-drop layouts.' },
+      { title: 'Build the theme and blocks', text: 'Gutenberg: a block theme with theme.json and custom ACF blocks. Elementor: a child theme with header, footer and page templates. Beaver Builder: a child theme and custom modules. Whichever you pick, repeating sections become components that editors fill in.' },
       { title: 'Rebuild the pages', text: 'Each page is rebuilt with the improved design on the new editor, and the old WPBakery shortcodes are gone from the content.' },
       { title: 'SEO and launch', text: 'Titles, meta descriptions and structured data are carried over and improved with Yoast SEO, then the new pages go live.' },
     ],
@@ -155,37 +320,39 @@ export const nichePages = [
     },
     faq: [
       { q: 'Can I migrate from WPBakery to Gutenberg?', a: 'Yes. WPBakery layouts don’t convert to blocks on their own, so the pages are rebuilt on a block theme with custom blocks for your repeating sections. I built that kind of block theme with theme.json and custom ACF blocks for a [healthcare website](/services/white-label-wordpress-developer/).' },
+      { q: 'Can you convert WPBakery to Elementor?', a: 'Yes. There’s no reliable one-click converter, so I rebuild the pages in Elementor Pro, with templates for the header, the footer and repeating sections. I redesigned the whole [People Movers site](/services/landing-page-speed-optimization/) in Elementor Pro.' },
       { q: 'Gutenberg or Beaver Builder: which should I choose after WPBakery?', a: 'Gutenberg is built into WordPress, loads less code and needs no extra license. Beaver Builder is easier for editors who want to drag sections around. If your team mostly fills in text and images, Gutenberg is usually the better choice.' },
       { q: 'How do I migrate from WPBakery to Beaver Builder?', a: 'There’s no reliable one-click converter, so the pages are rebuilt: a child theme and custom modules for the repeating sections, then each page in Beaver Builder. That’s how the [FLS site](#case) was done.' },
-      { q: 'What happens to WPBakery shortcodes when I deactivate it?', a: 'They show up as raw text like [vc_row] in your pages. Rebuilding the pages in Gutenberg or Beaver Builder removes them from the content for good.' },
+      { q: 'Is WPBakery outdated?', a: 'It still works, but it keeps your layouts in shortcodes, so every page depends on the plugin. Gutenberg is part of WordPress and saves content as regular HTML, which makes the next redesign easier.' },
+      { q: 'What happens to WPBakery shortcodes when I deactivate it?', a: 'They show up as raw text like [vc_row] in your pages. Rebuilding the pages in another editor removes them from the content for good.' },
       { q: 'Will I lose my SEO when switching page builders?', a: 'Not if URLs, titles and meta descriptions carry over. On the FLS rebuild I also improved titles, meta descriptions and schema.org JSON-LD with Yoast SEO.' },
       { q: 'Can you add a second language at the same time?', a: 'Yes. For FLS I built a custom localization plugin and added a French (Canada) version with /fr/ URLs, a language switcher and hreflang links (en-US, fr-CA, x-default).' },
-      { q: 'Can you move the site to a new server too?', a: 'Yes. FLS moved from its previous hosting to a custom server as part of the same project. [See the migration packages](/services/?service=migration).' },
+      { q: 'Can you move the site to a new server too?', a: 'Yes. FLS moved from its previous hosting to a custom server as part of the same project. Prices for a move on its own are on the [WordPress migration](/services/wordpress-migration-service/) page.' },
       { q: 'How much does a WPBakery migration cost?', a: 'It depends on the number of pages and unique layouts, not on the editor you move to. [Get a quick estimate](/#estimate) and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['white-label-wordpress-developer', 'landing-page-speed-optimization', 'quickbooks-website-integration'],
+    related: ['figma-to-wordpress', 'wordpress-migration-service', 'white-label-wordpress-developer', 'landing-page-speed-optimization'],
   },
   {
     slug: 'white-label-wordpress-developer',
     draft: false,
-    metaTitle: 'White-Label WordPress Developer for Agencies | Roman Iglin',
+    metaTitle: 'White-Label WordPress Development for Agencies | Roman Iglin',
     metaDescription:
-      'A senior WordPress developer your agency can bring in when the team is full: Figma to block themes and ACF blocks, speed and migrations, under your brand.',
+      'White-label WordPress development by a senior US-based developer: Figma to WordPress, block themes, ACF, speed and migrations, all under your agency’s brand.',
     service: 'White-label WordPress development for agencies',
     eyebrow: 'For web agencies',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'White-label WordPress',
-    h1: 'White-label WordPress developer for your agency',
+    h1: 'White-label WordPress development for agencies',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'When your agency needs white-label WordPress help',
       steps: 'How white-label WordPress development works',
       case: 'White-label case study: two healthcare websites',
       pricing: 'White-label WordPress development pricing',
-      faq: 'White-label WordPress developer FAQ',
+      faq: 'White-label WordPress development FAQ',
     },
     lead:
-      'When your team is full, I build your client’s site from your Figma design, under your brand: custom block themes and ACF blocks your client can edit, plus the speed, migration and server work around them.',
+      'White-label WordPress development for when your team is full: I build your client’s site from your Figma design, under your brand, with custom block themes and ACF blocks your client can edit. I also handle the speed, migration and server work around it.',
     problems: [
       'A client project landed and your developers are already booked.',
       'The design is ready in Figma, but nobody is free to build it as an editable WordPress theme.',
@@ -210,36 +377,37 @@ export const nichePages = [
     },
     offer: { kind: 'package', service: 'figma-wordpress', package: 'standard' },
     faq: [
+      { q: 'What is white-label WordPress development?', a: 'An outside developer builds the site, and your agency delivers it to the client under its own name. You keep the client relationship and the design; I handle the development.' },
       { q: 'Do you work white-label under our agency brand?', a: 'Yes. You present the work as yours, and I only talk to you unless you introduce me to the client.' },
       { q: 'Can you build a WordPress block theme from our Figma design?', a: 'Yes. For the [healthcare project above](#case) I built a block theme with theme.json, Full Site Editing templates and custom ACF blocks built with @wordpress/scripts, from the agency’s Figma design.' },
       { q: 'Do you work with Beaver Builder, Elementor and ACF?', a: 'Yes: Beaver Builder with custom modules, Elementor Pro, and ACF blocks. I build with what your team already maintains.' },
       { q: 'Can you take over a site with lost theme files or an old page builder?', a: 'Yes. On the healthcare project the original theme’s source files were lost, so I rebuilt the theme from scratch. I’ve also moved a site from [WPBakery to Beaver Builder](/services/wpbakery-to-beaver-builder-migration/).' },
-      { q: 'How do you price agency work?', a: 'A fixed price per project after I review the Figma file and the scope, or the [Figma to WordPress packages](/services/?service=figma-wordpress) from $450 for a landing page. [Get a quick estimate](/#estimate) for anything else.' },
+      { q: 'How much does white-label WordPress development cost?', a: 'A fixed price per project after I review the Figma file and the scope, or the [Figma to WordPress packages](/services/figma-to-wordpress/) from $450 for a landing page. [Get a quick estimate](/#estimate) for anything else.' },
       { q: 'How do we communicate?', a: 'In writing, by email or in your project tool. I reply within one business day with questions, progress and staging links.' },
     ],
-    related: ['wpbakery-to-beaver-builder-migration', 'landing-page-speed-optimization', 'quickbooks-website-integration'],
+    related: ['figma-to-wordpress', 'wordpress-migration-service', 'wpbakery-to-beaver-builder-migration', 'wordpress-job-board-developer'],
   },
   {
     slug: 'drupal-7-migration',
     draft: false,
     metaTitle: 'Drupal 7 to Drupal 10 / 11 Migration Service | Roman Iglin',
     metaDescription:
-      'Drupal 7 lost official support in January 2025. I move Drupal 7 sites to Drupal 11 with content, users, files and URLs intact, or keep D7 safe in the meantime.',
+      'Drupal 7 lost official support in January 2025. My Drupal 7 migration service moves your site to Drupal 11 with content, users, files and URLs intact.',
     service: 'Drupal 7 to Drupal 11 migration',
     eyebrow: 'Drupal 7 end of life',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Drupal 7 migration',
-    h1: 'Drupal 7 to Drupal 11 migration',
+    h1: 'Drupal 7 to Drupal 11 migration services',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Signs your Drupal 7 site needs a migration',
-      steps: 'How a Drupal 7 to Drupal 11 migration works',
+      steps: 'Drupal 7 to Drupal 11 migration steps',
       case: 'Drupal 7 case study: a wholesale online store',
       pricing: 'Drupal 7 migration cost',
       faq: 'Drupal 7 migration FAQ',
     },
     lead:
-      'Drupal 7 stopped getting official security updates in January 2025. I move your site to Drupal 11 with its content, users, files and URLs, or keep it safe on modern PHP until you’re ready.',
+      'Drupal 7 stopped getting official security updates in January 2025. I handle the full Drupal 7 migration to Drupal 11, with your content, users, files and URLs, or keep the old site safe on modern PHP until you’re ready.',
     problems: [
       'Your site still runs Drupal 7, and official security updates ended on January 5, 2025.',
       'Your host is dropping old PHP versions, and the site may not survive the switch.',
@@ -269,12 +437,13 @@ export const nichePages = [
     },
     faq: [
       { q: 'Is Drupal 7 still supported?', a: 'No. Official Drupal 7 support, including security updates, ended on January 5, 2025. Paid extended support exists from a few vendors, but your site gets no new core security releases from the Drupal project.' },
-      { q: 'Should I migrate from Drupal 7 to Drupal 10 or Drupal 11?', a: 'Drupal 11. Drupal 10 reached end of life on December 9, 2026, so there’s no reason to move to it now. Drupal 11 is supported until about 2028, and moving on to Drupal 12 later is a regular upgrade, not a rebuild.' },
+      { q: 'Should I migrate from Drupal 7 to Drupal 10 or Drupal 11?', a: 'Drupal 11. Drupal 10 reached end of life on December 11, 2026, so there’s no reason to move to it now. Drupal 11 is supported until December 2028, and moving on to Drupal 12 later is a regular upgrade, not a rebuild.' },
+      { q: 'Can I migrate from Drupal 7 straight to Drupal 12?', a: 'No. Drupal 12 came out in December 2026 without the modules that import Drupal 6 and 7 sites, so the path is Drupal 7 to Drupal 11 first, then a regular upgrade to Drupal 12.' },
       { q: 'Can I upgrade Drupal 7 to Drupal 11 in place?', a: 'No. Drupal 8 and later are a different codebase, so there’s no in-place upgrade. Content, users and files are moved into a new Drupal 11 site with the core Migrate API, and the theme and custom modules are rebuilt.' },
       { q: 'Will I lose my SEO when I migrate from Drupal 7?', a: 'Not if every old URL keeps working. I map old paths to new ones with 301 redirects and carry over titles and metadata. On the [Drupal site above](#case) about 3,900 old URLs redirect automatically.' },
       { q: 'How long does a Drupal 7 to Drupal 11 migration take?', a: 'A brochure site with a few content types takes a few weeks. Sites with many custom modules, a store or a lot of user data take longer. The audit in the first step gives you a timeline before the main work starts.' },
-      { q: 'Can I keep Drupal 7 a bit longer?', a: 'For a limited time, if it’s kept patched and on a supported PHP version. I moved the [Drupal 7 site above](#case) from PHP 7.4 to 8.5 with backups, a rollback plan and 12 seconds of maintenance mode. It buys time; it doesn’t replace the migration.' },
-      { q: 'Should I move from Drupal 7 to WordPress instead?', a: 'If the site is mostly pages, news and forms, WordPress is often cheaper to run and easier for editors. For complex data, permissions or custom workflows, Drupal 11 is the better fit. The audit will show which one suits your site. [See my WordPress migration packages](/services/?service=migration).' },
+      { q: 'Can I keep Drupal 7 a bit longer?', a: 'For a limited time, if it’s kept patched and you [upgrade PHP](/services/legacy-php-upgrade/) to a supported version. I moved the [Drupal 7 site above](#case) from PHP 7.4 to 8.5 with backups, a rollback plan and 12 seconds of maintenance mode. It buys time; it doesn’t replace the migration.' },
+      { q: 'Should I move from Drupal 7 to WordPress instead?', a: 'If the site is mostly pages, news and forms, WordPress is often cheaper to run and easier for editors. For complex data, permissions or custom workflows, Drupal 11 is the better fit. The audit will show which one suits your site. If you already have a new design, see my [Figma to WordPress](/services/figma-to-wordpress/) prices.' },
       { q: 'How much does a Drupal 7 migration cost?', a: 'It depends on content types, custom modules and the number of unique page layouts. [Get a quick estimate](/#estimate) in about 20 seconds, and I’ll follow up with an exact quote by email.' },
     ],
     related: ['legacy-php-upgrade', 'b2b-wholesale-ordering-portal', 'quickbooks-website-integration'],
@@ -282,24 +451,24 @@ export const nichePages = [
   {
     slug: 'law-firm-website-developer',
     draft: false,
-    metaTitle: 'Law Firm WordPress Website Developer | Roman Iglin',
+    metaTitle: 'Law Firm Website Design & Development | Roman Iglin',
     metaDescription:
-      'WordPress developer for law firms: custom themes, one page per practice area, LegalService schema, fast mobile pages and Google reviews on your own site.',
-    service: 'Law firm WordPress website development',
+      'Law firm website design and development on WordPress: custom themes, one page per practice area, LegalService schema, fast mobile pages and Google reviews.',
+    service: 'Law firm website design and development',
     eyebrow: 'Law firm websites',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Law firm websites',
-    h1: 'WordPress website developer for law firms',
+    h1: 'Law firm website design and development',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Common problems with law firm websites',
-      steps: 'How I build and improve law firm websites',
+      steps: 'How I design and build law firm websites',
       case: 'Law firm website case study: a Memphis law firm',
       pricing: 'Law firm website cost',
       faq: 'Law firm website FAQ',
     },
     lead:
-      'Your website is where someone with a legal problem decides which firm to contact. I build and tune law firm WordPress sites so they load fast, rank for each practice area and make it easy to reach you from a phone.',
+      'Your website is where someone with a legal problem decides which firm to contact. I design, build and tune law firm WordPress sites so they load fast, rank for each practice area and make it easy to reach you from a phone.',
     problems: [
       'Your bankruptcy, injury and workers’ comp pages compete with each other in Google instead of each ranking for its own searches.',
       'Pages jump around while they load, so visitors tap the wrong thing or give up on the form.',
@@ -322,28 +491,30 @@ export const nichePages = [
       text: 'A full redesign, a technical SEO cleanup and a speed fix are different jobs. Tell me what you have and what isn’t working, and get a ballpark price right away. Or send me a message and I’ll reply with what I’d do first.',
     },
     faq: [
+      { q: 'What should a law firm website include?', a: 'A separate page for each practice area, attorney profiles, client reviews, answers to common questions, and a phone number and form that are easy to reach on a phone. Fast, stable pages matter just as much.' },
+      { q: 'Is WordPress a good choice for a law firm website?', a: 'Yes. Your staff can update pages without a developer, you own the site and can [move it to another host](/services/wordpress-migration-service/), and a custom theme doesn’t tie you to one vendor. Both [Memphis law firm sites](#case) run on WordPress.' },
       { q: 'What schema markup should a law firm website have?', a: 'LegalService (or Attorney) for the firm, Person for each attorney, Service for practice areas, plus FAQPage and BreadcrumbList where they fit. That’s the set I added to the [Memphis law firm sites](#case).' },
       { q: 'Why does my law firm website rank for the wrong practice area?', a: 'Usually because several pages target the same searches and split the signals between them. In the project above I rebuilt the menus from Search Console data: an 18–19 item menu became 5 header items and grouped footer menus.' },
       { q: 'How do I show Google reviews on my law firm website?', a: 'I built a small WordPress plugin that pulls the firm’s Google rating from the Places API every week and a shortcode that renders it in the page HTML, so visitors and search engines both see it. It replaced a third-party review slider.' },
-      { q: 'How fast should a law firm website load?', a: 'Google’s “good” thresholds are a Largest Contentful Paint under 2.5 seconds and a layout shift under 0.1. In the project above, the bankruptcy site’s homepage went from 5.3 seconds to under 2.5 for LCP on mobile, and layout shift on the other site’s internal pages went from 0.52–0.59 to 0.00–0.04.' },
+      { q: 'How fast should a law firm website load?', a: 'Google’s “good” thresholds are a Largest Contentful Paint under 2.5 seconds and a layout shift under 0.1. In the project above, the bankruptcy site’s homepage went from 5.3 seconds to under 2.5 for LCP on mobile, and layout shift on the other site’s internal pages went from 0.52–0.59 to 0.00–0.04. See how [WordPress speed optimization](/services/landing-page-speed-optimization/) works.' },
       { q: 'Is my law firm website accessible?', a: 'An automated score doesn’t prove ADA compliance, but it catches common problems: contrast, link names, tap target size. The firm’s bankruptcy site went from 80 to 100 on Lighthouse accessibility after those fixes.' },
       { q: 'Do law firms need local landing pages?', a: 'If you serve several cities or neighborhoods, yes: people search for a lawyer “near me” or in their city. For the [Memphis firm](#case) I added new landing pages for local searches on its bankruptcy site, each with its own content, not copies with a city name swapped in.' },
       { q: 'Do I need a new website, or can you fix the one I have?', a: 'Often a fix is enough: structure, speed and markup. A rebuild makes sense when the theme fights every change. I tell you which one after the audit. [Describe your site](/#estimate) to get a ballpark price.' },
       { q: 'How much does a law firm website cost?', a: 'It depends on the number of practice areas, pages and locations, and on whether the theme is rebuilt. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['landing-page-speed-optimization', 'multilingual-wordpress-sites', 'white-label-wordpress-developer'],
+    related: ['landing-page-speed-optimization', 'google-ads-setup', 'figma-to-wordpress', 'multilingual-wordpress-sites'],
   },
   {
     slug: 'legacy-php-upgrade',
     draft: false,
-    metaTitle: 'Upgrade an Old PHP Site to PHP 8 | Roman Iglin',
+    metaTitle: 'PHP 8 Upgrade Service for WordPress & Drupal | Roman Iglin',
     metaDescription:
-      'Host retiring old PHP? I upgrade WordPress, Drupal and custom PHP sites to PHP 8 with tested fixes, backups and a rollback plan, with seconds of downtime.',
-    service: 'Legacy PHP upgrade to PHP 8',
+      'PHP upgrade service: I move WordPress, Drupal and custom sites from PHP 5 or 7 to PHP 8, with tested fixes, backups, a rollback plan and minimal downtime.',
+    service: 'PHP 8 upgrade service',
     eyebrow: 'Legacy PHP',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'PHP 8 upgrade',
-    h1: 'Upgrade your old PHP site to PHP 8',
+    h1: 'PHP 8 upgrade service for older websites',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Signs your site needs a PHP upgrade',
@@ -353,7 +524,7 @@ export const nichePages = [
       faq: 'PHP 8 upgrade FAQ',
     },
     lead:
-      'Old PHP versions no longer get security fixes, and hosts are phasing them out. I move your WordPress, Drupal or custom PHP site to PHP 8, fix what breaks before visitors see it, and keep a tested rollback ready.',
+      'Old PHP versions no longer get security fixes, and hosts are phasing them out. I upgrade your WordPress, Drupal or custom PHP site to PHP 8, fix what breaks before visitors see it, and keep a tested rollback ready.',
     problems: [
       'Your host sent a notice: the PHP version your site runs on is being retired.',
       'You tried a newer PHP once and got a white screen or a fatal error.',
@@ -382,7 +553,9 @@ export const nichePages = [
       text: 'A small WordPress site with current plugins takes far less work than a custom PHP application. Describe the site and its hosting for a ballpark price, or email me the host’s notice and I’ll tell you what it means for you.',
     },
     faq: [
-      { q: 'What happens if I don’t upgrade PHP?', a: 'The site keeps working until your host removes the old version, which often happens on a fixed date. Until then it runs on a PHP release with no security fixes: PHP 7.4, for example, lost security support in November 2022.' },
+      { q: 'What happens if I don’t upgrade PHP?', a: 'The site keeps working until your host removes the old version, which often happens on a fixed date. Until then it runs on a PHP release with no security fixes: PHP 7.4, for example, lost security support in November 2022. If the host itself is the problem, I can [move the site to a new one](/services/wordpress-migration-service/).' },
+      { q: 'Which PHP 8 version should I upgrade to?', a: 'For most sites, PHP 8.4 or 8.5. PHP 8.1 is already out of support, and security fixes for PHP 8.2 end on December 31, 2026. PHP 8.4 gets them through 2028 and PHP 8.5 through 2029. PHP 8.6 came out in November 2026, so some plugins and modules may need time to catch up.' },
+      { q: 'Can you upgrade a site from PHP 5 to PHP 8?', a: 'Yes. It takes more code changes than a move from PHP 7.4, because older functions such as mysql_query() are gone. Automated converters handle part of it; the rest is fixed by hand and tested on a staging copy.' },
       { q: 'Will upgrading to PHP 8 break my WordPress site?', a: 'Current WordPress core runs on PHP 8, so problems usually come from old plugins, themes or custom code. That’s why the fixes happen on a staging copy first.' },
       { q: 'Can Drupal 7 run on PHP 8?', a: 'Yes, with up-to-date core and modules. The [store above](#case) runs Drupal 7 on PHP 8.5. It buys time, but Drupal 7 itself no longer gets official updates, so plan the [move to Drupal 11](/services/drupal-7-migration/) too.' },
       { q: 'Will PHP 8 make my site faster?', a: 'Usually, yes. In the project above, uncached product pages went from 7.9 to 10.9 requests per second, 38% more, after the switch from PHP 7.4 to 8.5.' },
@@ -390,19 +563,19 @@ export const nichePages = [
       { q: 'Can you upgrade a custom PHP application, not just a CMS?', a: 'Yes. The steps are the same: find what PHP 8 changed in your code, fix it on a copy, rehearse and switch. [Describe the application](/#estimate) and get a ballpark price.' },
       { q: 'How much does a PHP upgrade cost?', a: 'It depends on the amount of custom code and how many add-ons need fixes or replacements. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['drupal-7-migration', 'quickbooks-website-integration', 'landing-page-speed-optimization'],
+    related: ['wordpress-migration-service', 'drupal-7-migration', 'wpbakery-to-beaver-builder-migration', 'landing-page-speed-optimization'],
   },
   {
     slug: 'greenhouse-wordpress-integration',
     draft: false,
     metaTitle: 'Greenhouse Job Board WordPress Integration | Roman Iglin',
     metaDescription:
-      'Show your Greenhouse jobs on your own WordPress careers page, synced automatically, with team and office filters and apply links. No copying by hand.',
+      'Greenhouse integration for WordPress: your jobs on your own careers page, synced automatically, with team and office filters and apply links.',
     service: 'Greenhouse job board WordPress integration',
     eyebrow: 'Greenhouse integration',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Greenhouse integration',
-    h1: 'Greenhouse jobs on your WordPress careers page',
+    h1: 'Greenhouse integration for your WordPress careers page',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Why connect Greenhouse to your WordPress careers page',
@@ -412,7 +585,7 @@ export const nichePages = [
       faq: 'Greenhouse job board integration FAQ',
     },
     lead:
-      'Stop copying job posts from Greenhouse into WordPress by hand. I connect your careers page to the Greenhouse Job Board API, so new openings appear and closed ones disappear on their own, in your site’s design.',
+      'Stop copying job posts from Greenhouse into WordPress by hand. With a Greenhouse integration, your careers page reads the Greenhouse Job Board API, so new openings appear and closed ones disappear on their own, in your site’s design.',
     problems: [
       'Every new opening means a request to the web team to add it to the careers page.',
       'Closed roles stay on the site for weeks and candidates apply to jobs that no longer exist.',
@@ -446,8 +619,8 @@ export const nichePages = [
       { q: 'How often do jobs update on the site?', a: 'With the Signifyd plugin, twice a day on a schedule, and right away when someone presses the sync button in WordPress.' },
       { q: 'What happens to a job page when the role is closed?', a: 'The next sync removes it from the careers page. Old job URLs and job IDs redirect to the Greenhouse posting, so shared links don’t lead to an error page.' },
       { q: 'Where do candidates apply?', a: 'On the Greenhouse posting, so applications land in Greenhouse exactly as before and your recruiting process doesn’t change.' },
-      { q: 'Can I see how the plugin works?', a: 'Yes. The Signifyd Jobs plugin is open source: [github.com/romago/jobs](https://github.com/romago/jobs).' },
-      { q: 'Can you do the same with Lever, Workable or another ATS?', a: 'Most applicant tracking systems publish jobs through an API, so the approach is the same, with a different connector. [Tell me which one you use](/#contact).' },
+      { q: 'Is there a Greenhouse plugin for WordPress?', a: 'Yes. The Signifyd Jobs plugin I wrote is open source, so you can see how it works: [github.com/romago/jobs](https://github.com/romago/jobs).' },
+      { q: 'Can you do the same with Lever, Workable or another ATS?', a: 'Most applicant tracking systems publish jobs through an API, so the approach is the same, with a different connector. [Tell me which one you use](#contact). If you want a board where other employers post jobs, see [job board websites](/services/wordpress-job-board-developer/).' },
       { q: 'How much does a Greenhouse WordPress integration cost?', a: 'It depends on the filters, pages and roles you need. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
     ],
     related: ['wordpress-job-board-developer', 'multilingual-wordpress-sites', 'white-label-wordpress-developer'],
@@ -455,24 +628,24 @@ export const nichePages = [
   {
     slug: 'multilingual-wordpress-sites',
     draft: false,
-    metaTitle: 'Multilingual WordPress Sites with hreflang | Roman Iglin',
+    metaTitle: 'Multilingual WordPress Website Development | Roman Iglin',
     metaDescription:
-      'Spanish, Portuguese and French versions of your WordPress site with correct hreflang, translated SEO meta and releases that keep the live site safe.',
-    service: 'Multilingual WordPress site development',
+      'Multilingual website development on WordPress: Spanish, Portuguese and French versions with correct hreflang, translated SEO meta and safe releases.',
+    service: 'Multilingual WordPress website development',
     eyebrow: 'Multilingual sites',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Multilingual sites',
-    h1: 'Multilingual WordPress sites that rank in each market',
+    h1: 'Multilingual website development for WordPress',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Common problems with multilingual WordPress sites',
-      steps: 'How I build multilingual WordPress sites',
+      steps: 'How I build a multilingual WordPress website',
       case: 'Multilingual case study: Signifyd Mexico and Brazil',
       pricing: 'Multilingual WordPress site cost',
       faq: 'Multilingual WordPress FAQ',
     },
     lead:
-      'A translated page only helps when Google shows it to the right people. I build and maintain language and regional versions of WordPress sites, with hreflang, translated SEO meta and a release process that keeps the live site safe.',
+      'A translated page only helps when Google shows it to the right people. I build and maintain multilingual WordPress websites, with hreflang, translated SEO meta and a release process that keeps the live site safe.',
     problems: [
       'Visitors in Mexico or Brazil land on your English pages.',
       'Translations get passed around in spreadsheets and pasted into WordPress by hand.',
@@ -501,15 +674,16 @@ export const nichePages = [
       text: 'The cost depends on the number of languages, pages and templates, and on how you get your translations to me. Describe your site and markets for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
+      { q: 'How do I add a Spanish version of my website?', a: 'Choose where it lives (a /es/ folder or a subdomain), translate the pages, menus, forms and SEO meta, and connect the two versions with hreflang. I build the Spanish version, import the text and set up the tags; your translator provides the text, or [AI drafts it](/services/ai-automation/) for a native speaker to review.' },
       { q: 'What is hreflang and does my site need it?', a: 'hreflang tags tell Google which page is the Spanish, French or English version of the same content, so each market sees its own page. Any site with more than one language or regional version needs them.' },
       { q: 'Should languages go on a subdomain, a subfolder or a separate domain?', a: 'All three work with correct hreflang. Signifyd uses regional subdomains (mx. and br.); for a logistics company I added French as a /fr/ folder on the same site. The choice depends on who runs each version.' },
-      { q: 'Do I need WPML or Polylang?', a: 'Not always. For the French (Canada) version of the [FLS site](/services/wpbakery-to-beaver-builder-migration/) I built a small custom localization plugin; Signifyd’s regional sites are separate installs fed by Smartling. Plugins like WPML fit when editors want everything in one dashboard.' },
+      { q: 'Do I need a multilingual plugin like WPML or Polylang?', a: 'Not always. For the French (Canada) version of the [FLS site](/services/wpbakery-to-beaver-builder-migration/) I built a small custom localization plugin; Signifyd’s regional sites are separate installs fed by Smartling. Plugins like WPML fit when editors want everything in one dashboard.' },
       { q: 'Can you translate the content?', a: 'I work with your translators or translation agency and import their text, including menus and SEO meta. On the [Mexico site](#case) the redesigned pages came from the localization team’s translation sheet.' },
       { q: 'Will a translated site hurt my main site’s SEO?', a: 'No, when each language version has its own URL, a self-referencing canonical tag and hreflang links. Without them, versions can compete with each other in search.' },
       { q: 'How do you update a live regional site without breaking it?', a: 'On the Mexico and Brazil redesign, old and new pages ran side by side behind page tags, and a go-live script with a dry run, snapshots and a rollback swapped them in one step.' },
       { q: 'How much does a multilingual WordPress site cost?', a: 'It depends on the number of languages, pages and templates. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['ai-automation', 'greenhouse-wordpress-integration', 'wpbakery-to-beaver-builder-migration'],
+    related: ['ai-automation', 'law-firm-website-developer', 'greenhouse-wordpress-integration'],
   },
   {
     slug: 'b2b-wholesale-ordering-portal',
@@ -521,7 +695,7 @@ export const nichePages = [
     eyebrow: 'B2B ordering portal',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'B2B ordering portal',
-    h1: 'Wholesale B2B ordering portal for distributors',
+    h1: 'B2B wholesale ordering portal for distributors',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Why distributors move ordering online',
@@ -531,7 +705,7 @@ export const nichePages = [
       faq: 'B2B wholesale ordering portal FAQ',
     },
     lead:
-      'Your stores should not have to call or email to place an order. I build ordering portals where each customer signs in, sees your catalog at their own prices and orders in minutes, and the orders go into QuickBooks automatically.',
+      'Your wholesale customers shouldn’t have to call or email to place an order. I build B2B online ordering systems where each customer signs in, sees your catalog at their own prices and orders in minutes, and the orders go into QuickBooks automatically.',
     problems: [
       'Orders arrive by phone, text and email, and someone retypes every one of them.',
       'Each store pays a different price, so a public price list or a regular online store doesn’t work.',
@@ -560,6 +734,7 @@ export const nichePages = [
       text: 'The cost depends on the size of the catalog, how prices are set per customer, the staff tools you need and the accounting connection. Describe your business for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
+      { q: 'What is a B2B ordering portal?', a: 'A private website where your wholesale customers sign in, see your catalog at their own prices and place orders on their own. You may also hear it called a wholesale ordering system or a B2B customer portal.' },
       { q: 'Should I build a B2B ordering portal or use an off-the-shelf platform?', a: 'An off-the-shelf platform gets you started faster. A portal of your own makes sense when your pricing rules don’t fit theirs, when per-user fees add up, or when you want the system and the data to be yours.' },
       { q: 'Can each wholesale customer see their own prices?', a: 'Yes. In the [Araks portal](#case) every store has a price level, and the catalog, cart and checkout all show that store’s prices after it signs in.' },
       { q: 'Can sales reps place orders on behalf of customers?', a: 'Yes. Sales reps sign in with their own role and place orders for their stores; the order belongs to the store, so history and reports stay correct.' },
@@ -573,10 +748,10 @@ export const nichePages = [
   {
     slug: 'custom-crm-development',
     draft: false,
-    metaTitle: 'Custom CRM Development | Roman Iglin',
+    metaTitle: 'Custom CRM Development Services | Roman Iglin',
     metaDescription:
-      'A web-based CRM built around how your team sells: customers, leads, sales reps, orders and reports in one system, connected to your website and QuickBooks.',
-    service: 'Custom CRM development',
+      'Custom CRM development: customers, leads, sales reps, orders and reports in one web-based system built for your team, connected to your site and QuickBooks.',
+    service: 'Custom CRM development services',
     eyebrow: 'Custom CRM',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Custom CRM',
@@ -589,7 +764,7 @@ export const nichePages = [
       faq: 'Custom CRM FAQ',
     },
     lead:
-      'When your customers, orders and leads live in three tools that never quite agree, a CRM built around your business pulls them into one place. I build web-based CRMs for small and medium-sized businesses that your staff will actually use, connected to your website and accounting software.',
+      'When your customers, orders and leads live in three tools that never quite agree, a CRM built around your business pulls them into one place. I do custom CRM development: web-based systems your staff will actually use, connected to your website and accounting software.',
     problems: [
       'Customer data sits in a CRM, orders in the online store and invoices in QuickBooks, and they never match.',
       'Your team pays per seat for features it doesn’t use and still keeps its own spreadsheets on the side.',
@@ -618,36 +793,37 @@ export const nichePages = [
       text: 'A focused CRM for one team is a different job from a full system with portal, accounting sync and reports. Describe how you sell today for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
-      { q: 'When is a custom CRM better than Pipedrive or HubSpot?', a: 'When the CRM has to be the same system as your ordering and pricing, when per-seat fees grow with the team, or when your process doesn’t fit their pipeline model. For a simple sales pipeline, an off-the-shelf CRM is often enough.' },
+      { q: 'When is a custom CRM better than Pipedrive or HubSpot?', a: 'When the CRM has to be the same system as your [wholesale ordering portal](/services/b2b-wholesale-ordering-portal/) and pricing, when per-seat fees grow with the team, or when your process doesn’t fit their pipeline model. For a simple sales pipeline, an off-the-shelf CRM is often enough.' },
+      { q: 'Can I build my own CRM with AI?', a: 'You can get a working prototype that way. The hard part comes after: your pricing rules, user roles, importing existing data, the QuickBooks connection, backups and security. If you already have a prototype, I can review it and tell you what it needs before your team relies on it.' },
       { q: 'Can a CRM connect to QuickBooks Desktop?', a: 'Yes. On the [distributor’s system](#case) customers, vendors, items and orders sync with QuickBooks Desktop through the Web Connector. See the [QuickBooks integration](/services/quickbooks-website-integration/).' },
       { q: 'Can you redesign the CRM we already have?', a: 'Yes. On a web-based CRM project I redesigned the whole interface and reworked how the front end and back end split the logic; the product manager’s recommendation is above.' },
       { q: 'Can website leads go straight into the CRM?', a: 'Yes. In the project above a wholesale request form creates a lead, staff approve it, and the buyer gets a one-time link to the price list by email.' },
       { q: 'Who owns the CRM and the data?', a: 'You do. It runs on your server or hosting, and the code and the database are yours, with no per-user subscription.' },
       { q: 'What reports can a custom CRM show?', a: 'Whatever you look at today in spreadsheets: sales by year, top customers, sales by rep, open carts, low-margin items. The dashboard in the project above is rebuilt every night, so it opens instantly.' },
-      { q: 'How much does custom CRM development cost?', a: 'It depends on the records, roles, automations and integrations. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
+      { q: 'How much does a custom CRM cost?', a: 'It depends on the records, roles, automations and integrations. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['b2b-wholesale-ordering-portal', 'quickbooks-website-integration', 'ai-automation'],
+    related: ['b2b-wholesale-ordering-portal', 'quickbooks-website-integration', 'google-ads-setup', 'ai-automation'],
   },
   {
     slug: 'wordpress-job-board-developer',
     draft: false,
-    metaTitle: 'WordPress Job Board Developer (WP Job Manager) | Roman Iglin',
+    metaTitle: 'WordPress Job Board Website Development | Roman Iglin',
     metaDescription:
-      'A job board on WordPress that employers pay to post on and candidates find on Google: job search and filters, Quick Apply, employer dashboard, Stripe.',
-    service: 'WordPress job board development',
+      'A WordPress job board website that employers pay to post on and candidates find on Google: job search and filters, Quick Apply, employer dashboard, Stripe.',
+    service: 'WordPress job board website development',
     eyebrow: 'Job board websites',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Job board websites',
-    h1: 'WordPress job board developer',
+    h1: 'Job board website development for WordPress',
     headings: {
       problems: 'Why job boards on stock themes struggle',
-      steps: 'How I build a WordPress job board',
+      steps: 'How I build a WordPress job board website',
       case: 'Job board case study: a regional trades job site',
       pricing: 'WordPress job board cost',
       faq: 'WordPress job board FAQ',
     },
     lead:
-      'A job board depends on two things: employers who post and pay, and candidates who find the jobs and apply. I build WordPress job boards on WP Job Manager that make both easy, from the search bar to the Stripe checkout.',
+      'A job board depends on two things: employers who post and pay, and candidates who find the jobs and apply. I build WordPress job board websites on WP Job Manager that make both easy, from the search bar to the Stripe checkout.',
     problems: [
       'The stock job board theme looks like every other one and is hard to change.',
       'Employers give up halfway through a long posting form.',
@@ -670,35 +846,35 @@ export const nichePages = [
       text: 'A free job board with simple search is a smaller project than paid postings, resumes and an employer dashboard. Describe your board for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
-      { q: 'What is the best way to build a job board on WordPress?', a: 'WP Job Manager is a solid base: jobs are WordPress posts, and paid listings, resumes and applications are add-ons. Design and user experience are what set a board apart, so I build those in a custom child theme.' },
+      { q: 'How do I create a job board website with WordPress?', a: 'Start with a job board plugin. WP Job Manager is a solid base: jobs are WordPress posts, and paid listings, resumes and applications are add-ons. Design and user experience are what set a board apart, so I build those in a custom child theme.' },
       { q: 'How do I get my job posts into Google for Jobs?', a: 'Each job page needs JobPosting structured data with the title, location, dates and pay. The [4CornersWork board](#case) sends pay data in that markup.' },
       { q: 'Can employers pay to post jobs?', a: 'Yes. Job packages are sold through WooCommerce with Stripe, and a job goes live when the order is paid; the project above was tested with a real order.' },
       { q: 'Can candidates apply without creating an account?', a: 'Yes. Quick Apply takes a name, contact details and a resume and emails them to the employer, with spam protection.' },
       { q: 'Can you connect jobs from an applicant tracking system instead?', a: 'Yes, for company careers pages. I built a plugin that syncs a careers site with Greenhouse: [Greenhouse jobs in WordPress](/services/greenhouse-wordpress-integration/).' },
       { q: 'How much does a WordPress job board cost?', a: 'It depends on paid postings, resumes, the employer dashboard and design. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
     ],
-    related: ['greenhouse-wordpress-integration', 'white-label-wordpress-developer', 'landing-page-speed-optimization'],
+    related: ['greenhouse-wordpress-integration', 'figma-to-wordpress', 'white-label-wordpress-developer', 'landing-page-speed-optimization'],
   },
   {
     slug: 'ai-automation',
     draft: false,
-    metaTitle: 'AI Automation for Business Websites and Stores | Roman Iglin',
+    metaTitle: 'AI Automation Services for Websites & Stores | Roman Iglin',
     metaDescription:
-      'AI built into your website: product titles and descriptions, article drafts, SEO meta, page translation and lead handling, checked before anything goes live.',
-    service: 'AI automation for business websites',
+      'AI automation services for websites and online stores: product descriptions, article drafts, SEO meta, translation and lead handling, all checked by you.',
+    service: 'AI automation services',
     eyebrow: 'AI automation',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'AI automation',
-    h1: 'AI automation for your website and online store',
+    h1: 'AI automation services for your website and online store',
     headings: {
       problems: 'Website work AI can take off your hands',
-      steps: 'How I add AI to a business website',
+      steps: 'How AI automation works on your website',
       case: 'AI automation case study: 1,700 products',
       pricing: 'AI automation cost',
       faq: 'AI automation FAQ',
     },
     lead:
-      'Writing product descriptions, translating pages and answering the same inquiries take hours every week. I build AI into your own website and data, so that work gets done in minutes and still gets checked before it goes live.',
+      'Writing product descriptions, translating pages and answering the same inquiries take hours every week. I offer AI automation services that run inside your own website and data, so it all gets done in minutes and still gets checked before it goes live.',
     problems: [
       'Hundreds of products have cryptic names from your accounting system and no descriptions.',
       'Blog posts and SEO titles sit on the to-do list for months because nobody has time to write them.',
@@ -724,7 +900,7 @@ export const nichePages = [
       { q: 'Can AI write product descriptions for my whole catalog?', a: 'Yes. On the [catalog above](#case) a module rewrote about 1,700 raw item names into titles and descriptions, checked each result and kept a way to revert. You review before anything is published.' },
       { q: 'Can AI translate my website into another language?', a: 'Yes: pages, menus and SEO meta can be translated by AI and imported as drafts for a native speaker to review. Correct hreflang links then show each country its own version. See [multilingual WordPress sites](/services/multilingual-wordpress-sites/).' },
       { q: 'Can AI write blog articles for my site?', a: 'It can draft them from your topics, notes and existing pages, as drafts for you to edit. Facts, numbers and your own experience still come from you; that’s what makes an article worth ranking.' },
-      { q: 'Can AI answer website inquiries?', a: 'It can give a first answer right away. The project estimator on this site is an example: a visitor describes a project and gets a structured price, timeline and questions from AI in seconds, and I get the lead by email.' },
+      { q: 'Can you add an AI assistant to my website?', a: 'Yes. It can give visitors a first answer right away. The project estimator on this site is an example: a visitor describes a project and gets a structured price, timeline and questions from AI in seconds, and I get the lead by email. Leads can also go straight into a [custom CRM](/services/custom-crm-development/).' },
       { q: 'Which AI models do you use?', a: 'Google Gemini, Anthropic Claude and Cloudflare Workers AI, often with one as a fallback for another. The choice depends on cost, quality and where your data is allowed to go.' },
       { q: 'Is my data safe with AI?', a: 'I send only the data each job needs, keep keys on the server, and pick providers and settings that fit your rules. Nothing is published without a check.' },
       { q: 'How much does AI automation cost?', a: 'It depends on the job, the volume and the review flow. [Get a quick estimate](/#estimate), and I’ll follow up with an exact quote by email.' },
@@ -762,7 +938,7 @@ export const nichePages = [
       'Ads or keywords were disapproved in policy review, and nobody went back to fix them.',
     ],
     steps: [
-      { title: 'Tell me what you sell', text: 'Fill out the form above. Right away you’ll see the package that fits, its price and a draft of your ad groups.' },
+      { title: 'Tell me what you sell', text: 'Fill out the form below. Right away you’ll see the package that fits, its price and a draft of your ad groups.' },
       { title: 'I check the fit', text: 'I go over your site, your market and Google’s ad policies myself. If ads aren’t a good fit for you, I’ll tell you and you pay nothing.' },
       { title: 'Give access, not a password', text: 'You accept a link request in your own Google Ads account. If you don’t have one yet, I’ll walk you through the account setup. The account and billing stay yours.' },
       { title: 'Review and launch', text: 'I build the Search campaign and test the conversion tracking with everything paused, then send you a written walkthrough. Nothing goes live until you approve it.' },
@@ -776,23 +952,32 @@ export const nichePages = [
         'Google had rejected 19 of the 35 keywords under its restricted-product policy. After policy review, all 35 were cleared to run.',
       ],
     },
-    offer: { kind: 'ads' },
+    // The form with a draft plan and price under the hero.
+    adsPlan: true,
+    offer: {
+      kind: 'packages',
+      groups: [{ service: 'google-ads' }],
+      notes: [
+        'One-time setup prices. You pay Google directly for clicks, and the clock starts once I have access to your account and site.',
+        'I’m an independent freelancer, not affiliated with Google. Google Ads is a trademark of Google LLC.',
+      ],
+    },
     // Questions from Google's "People also ask" and autocomplete for US searches, checked 2026-12-16.
     faq: [
       { q: 'How much does it cost to set up Google Ads?', a: 'My setup is a one-time fee: $250 for conversion tracking, $450 for a Search campaign with tracking, and $900 for a campaign with a landing page. Creating a Google Ads account is free. What you spend on clicks is separate, and you pay it directly to Google.' },
       { q: 'Is $500 a month enough for Google Ads?', a: 'It can be, if you keep the campaign narrow: one service, one area and keywords from people who are ready to buy. $500 a month is about $16 a day, so at $4 a click you’d get around 4 clicks a day. In markets with expensive clicks, like legal services, it may not be enough to learn anything. I check click prices for your keywords before launch.' },
       { q: 'Is $20 a day good for Google Ads?', a: 'It depends on what a click costs in your market. $20 a day buys about 10 clicks at $2 each, but only 2 clicks at $10 each. If it only covers a couple of clicks, it’s better to advertise one service in a smaller area than to spread the budget thin.' },
-      { q: 'Can I pay someone to set up Google Ads without monthly management?', a: 'Yes, that’s exactly what this service is: a one-time setup with no contract. The two campaign packages include a follow-up check 7 days after launch. If you want ongoing help, [send me a message](/#contact) and we can set that up separately.' },
+      { q: 'Can I pay someone to set up Google Ads without monthly management?', a: 'Yes, that’s exactly what this service is: a one-time setup with no contract. The two campaign packages include a follow-up check 7 days after launch. If you want ongoing help, [send me a message](#contact) and we can set that up separately.' },
       { q: 'How do I give you access to my Google Ads account?', a: 'You don’t share a password. I send a link request from my Google Ads manager account, and you accept it in yours. You own the account, its history and the billing, and you can remove my access whenever you want.' },
       { q: 'Can you set up a new Google Ads account for me?', a: 'I’ll walk you through it, so the account is in your name with your own billing from day one. Google may ask you to verify your identity or business before your ads can run.' },
       { q: 'How long does it take for Google Ads to start working?', a: 'My setup takes 2 to 10 days, depending on the package. Google says it reviews most ads within one business day. After that, give the campaign a few weeks to collect clicks and conversions before you judge the results.' },
-      { q: 'Why are my Google Ads not converting?', a: 'The usual reasons are tracking that counts the wrong thing, keywords that are too broad, and ads that don’t match the page they open. In the [project above](#case), the “purchase” conversion was really counting home page visits. That’s why I check the tracking first.' },
+      { q: 'Why are my Google Ads not converting?', a: 'The usual reasons are tracking that counts the wrong thing, keywords that are too broad, and ads that don’t match the page they open. In the [project above](#case), the “purchase” conversion was really counting home page visits. That’s why I check the tracking first. If the landing page is slow on phones, [speeding it up](/services/landing-page-speed-optimization/) helps too.' },
       { q: 'Is conversion tracking required for Google Ads?', a: 'No, ads will run without it. But you won’t know which keywords bring in calls, forms or orders, and Google’s automated bidding has nothing useful to learn from. That’s why it’s included in every package.' },
       { q: 'Is Performance Max or Search better?', a: 'On a small budget I usually start with Search, because you choose the keywords and can see what people typed before they clicked. Performance Max gives you less control and works better once you have reliable conversion data.' },
       { q: 'Is Google Ads worth it for a small business?', a: 'It can be when people already search for what you sell and one new customer is worth much more than the clicks it takes to get them. If nobody searches for your product yet, other channels usually work better. If I think ads are a bad fit, I’ll tell you before you pay.' },
       { q: 'Can you guarantee leads or the top spot on Google?', a: 'No, and nobody can: ad positions are decided by an auction. What I can promise is solid work: the right keywords, honest ads and tracking that counts real leads and orders.' },
     ],
-    related: ['landing-page-speed-optimization', 'custom-crm-development', 'ai-automation'],
+    related: ['landing-page-speed-optimization', 'law-firm-website-developer', 'custom-crm-development'],
   },
 ]
 

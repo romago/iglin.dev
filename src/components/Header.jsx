@@ -4,16 +4,13 @@ import './Header.css'
 
 const navLinks = [
   { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#reviews', label: 'Reviews' },
   { href: '#projects', label: 'Projects' },
   { href: '#estimate', label: 'Estimate' },
   { href: '/services/', label: 'Services', page: true },
-  { href: '#contact', label: 'Contact' },
 ]
 
 // `home` is '/' on pages other than the home page, so the section links lead back to it.
+// #contact opens the contact popup on any page (see ContactDialog.jsx).
 export default function Header({ home = '' }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -39,13 +36,7 @@ export default function Header({ home = '' }) {
               {label}
             </a>
           ))}
-          <a
-            href={`${home}#contact`}
-            className="header__btn"
-            onClick={handleNav}
-          >
-            Hire Me
-          </a>
+          <a href="#contact" className="header__btn" onClick={handleNav}>Contact</a>
         </nav>
 
         <button

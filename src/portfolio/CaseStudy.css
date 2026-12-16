@@ -334,6 +334,20 @@
   opacity: 1;
 }
 
+.pf-project__services { margin-top: 28px; }
+
+.pf-project__services p {
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.pf-project__services ul { list-style: none; display: grid; gap: 8px; }
+
+.pf-project__services a { font-size: 0.95rem; color: var(--text-primary); }
+
+.pf-project__services a:hover { color: var(--accent); opacity: 1; }
+
 .pf-project__subtitle {
   font-size: 0.8rem;
   font-weight: 600;

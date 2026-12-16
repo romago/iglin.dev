@@ -9,7 +9,6 @@ import Projects from './components/Projects'
 import Estimate from './components/Estimate'
 // Education is hidden for now; restore the import, the <Education /> line and the menu link in Header.jsx to bring it back.
 // import Education from './components/Education'
-import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 export default function App() {
@@ -24,7 +23,6 @@ export default function App() {
         <Reviews />
         <Projects />
         <Estimate />
-        <Contact />
       </main>
       <Footer />
     </>

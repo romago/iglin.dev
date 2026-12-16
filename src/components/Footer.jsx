@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { API } from '../lib/api'
 import { countable } from '../lib/analytics'
 import { nicheNav } from '../services/nav'
+import ContactDialog from './ContactDialog'
+import FooterContacts from './FooterContacts'
 import './Footer.css'
 
 // Visits to iglin.dev since midnight (New York time), from the estimate-api worker.
@@ -48,11 +50,11 @@ function useCountUp(target, ms = 900) {
   return value
 }
 
-// Service tags for the footer marquee. The free audit and "all packages" are highlighted.
+// Service tags for the footer marquee. The free audit and "all services" are highlighted.
 const tags = [
-  { href: '/services/?service=speed&package=starter', label: 'Free speed audit', hot: true },
+  { href: '/services/landing-page-speed-optimization/#speed', label: 'Free speed audit', hot: true },
   ...nicheNav.map((p) => ({ href: `/services/${p.slug}/`, label: p.label })),
-  { href: '/services/', label: 'All packages →', hot: true },
+  { href: '/services/', label: 'All services →', hot: true },
 ]
 
 // One set of tags. Copies (hidden) only fill the loop: screen readers and the Tab key see the first set.
@@ -70,7 +72,7 @@ function TagSet({ copy = false }) {
   )
 }
 
-export default function Footer({ home = '' }) {
+export default function Footer() {
   const visits = useVisitsToday()
   const shown = useCountUp(visits)
   return (
@@ -84,10 +86,12 @@ export default function Footer({ home = '' }) {
         </div>
       </nav>
 
+      <FooterContacts />
+
       <div className="footer__bottom">
         <p>
           Designed & Built by{' '}
-          <a href={`${home}#contact`}>Roman Iglin</a>
+          <a href="#contact">Roman Iglin</a>
         </p>
         <p className="footer__copy">
           © {new Date().getFullYear()} iglin.dev — All rights reserved.
@@ -98,6 +102,7 @@ export default function Footer({ home = '' }) {
           </span>
         )}
       </div>
+      <ContactDialog />
     </footer>
   )
 }

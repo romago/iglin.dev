@@ -15,10 +15,21 @@ const jsonLd = {
   },
 }
 
+// On the dev server, /services/<slug>/ opens the niche page template, like the built pages on the live site.
+const nicheRoutes = {
+  name: 'niche-routes',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      if (/^\/services\/(?!page\/)[a-z0-9-]+\/(\?.*)?$/.test(req.url)) req.url = '/services/page/index.html'
+      next()
+    })
+  },
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   base: './',
-  plugins: [react(), jsonLd],
+  plugins: [react(), jsonLd, nicheRoutes],
   // The home page, the packages at /services/ and the template for the niche pages at /services/<slug>/.
   build: {
     rollupOptions: {

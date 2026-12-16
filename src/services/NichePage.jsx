@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import HeroArt from '../components/HeroArt'
@@ -6,8 +6,10 @@ import { CaseStudy, Lightbox } from '../portfolio/CaseStudy'
 import { projects } from '../portfolio/projects'
 import { track } from '../lib/analytics'
 import AdsPlan from './AdsPlan'
-import RequestDialog from './RequestDialog'
-import { findPackage, formatPrice, googleAds } from './packages'
+import RequestDialog from '../components/RequestDialog'
+import ContactCta from '../components/ContactCta'
+import { heading } from './heading'
+import { findPackage, findService, formatPrice } from './packages'
 import { findNichePage, nichePages } from './pages'
 import '../components/Hero.css'
 import '../components/Estimate.css'
@@ -31,53 +33,109 @@ function rich(text) {
   })
 }
 
-// The Google Ads page: all three packages side by side. A button opens a short request for that package.
-function AdsPackages({ onRequest }) {
+// All packages of a service side by side. A button opens a short request for that package.
+function PackageCards({ service, onRequest }) {
+  const hasRevisions = service.packages.some((p) => p.revisions)
+  return (
+    <div className="svc-packages np-packages">
+      {service.packages.map((p) => (
+        <div key={p.id} className={`svc-pkg np-pkg${p.id === 'standard' ? ' svc-pkg--active' : ''}`}>
+          <span className="svc-pkg__tier">{p.tier}</span>
+          <h3 className="svc-pkg__name">{heading(p.name)}</h3>
+          <span className="svc-pkg__price">{money(p.price)}</span>
+          <p className="svc-pkg__summary">{p.summary}</p>
+          <span className="svc-pkg__terms">
+            <span>⏱ {p.days} day{p.days === 1 ? '' : 's'} delivery</span>
+            {hasRevisions && <span>↺ {p.revisions || 'No'} revision{p.revisions === 1 ? '' : 's'}</span>}
+          </span>
+          <ul className="svc-pkg__features">
+            {p.features.map((f) => <li key={f}>{f}</li>)}
+          </ul>
+          <button type="button" className="svc-pkg__select" onClick={() => onRequest(packageRequest(service, p))} aria-haspopup="dialog" aria-label={`Get started with ${p.name}`}>
+            Get started →
+          </button>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// Packages of a page. When it sells two services (moving a site and setting up a server), a switch shows
+// one at a time; both stay in the HTML, and a link like #vps opens its service.
+function Packages({ groups, onRequest }) {
+  const [active, setActive] = useState(groups[0].service)
+
+  useEffect(() => {
+    if (groups.length === 1) return
+    const openLinked = () => {
+      const id = window.location.hash.slice(1)
+      if (!groups.some((g) => g.service === id)) return
+      setActive(id)
+      document.getElementById('pricing').scrollIntoView()
+    }
+    const timer = setTimeout(openLinked)
+    window.addEventListener('hashchange', openLinked)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('hashchange', openLinked)
+    }
+  }, [groups])
+
+  if (groups.length === 1) {
+    return <div id={active} className="np-group"><PackageCards service={findService(active)} onRequest={onRequest} /></div>
+  }
+
+  const pick = (id) => {
+    setActive(id)
+    track('select_service', { service: id })
+  }
+  // Arrow keys move between the two, as in any tab list.
+  const onKeyDown = (ev) => {
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return
+    const step = ev.key === 'ArrowRight' ? 1 : -1
+    const next = groups[(groups.findIndex((g) => g.service === active) + step + groups.length) % groups.length].service
+    pick(next)
+    document.getElementById(`tab-${next}`).focus()
+  }
+
   return (
     <>
-      <div className="svc-packages np-packages">
-        {googleAds.packages.map((p) => (
-          <div key={p.id} className={`svc-pkg np-pkg${p.id === 'standard' ? ' svc-pkg--active' : ''}`}>
-            <span className="svc-pkg__head">
-              <span className="svc-pkg__tier">{p.tier}</span>
-            </span>
-            <h3 className="svc-pkg__name">{heading(p.name)}</h3>
-            <span className="svc-pkg__price">{money(p.price)}</span>
-            <p className="svc-pkg__summary">{p.summary}</p>
-            <span className="svc-pkg__terms">
-              <span>⏱ {p.days} days delivery</span>
-              <span>↺ {p.revisions} revision{p.revisions === 1 ? '' : 's'}</span>
-            </span>
-            <ul className="svc-pkg__features">
-              {p.features.map((f) => <li key={f}>{f}</li>)}
-            </ul>
-            <button type="button" className="svc-pkg__select" onClick={() => onRequest(packageRequest(googleAds, p))} aria-haspopup="dialog" aria-label={`Get started with ${p.name}`}>
-              Get started →
-            </button>
-          </div>
+      <div className="np-switch" role="tablist" aria-label="Service" onKeyDown={onKeyDown}>
+        {groups.map((g) => (
+          <button
+            key={g.service}
+            id={`tab-${g.service}`}
+            type="button"
+            role="tab"
+            aria-selected={g.service === active}
+            aria-controls={`packages-${g.service}`}
+            tabIndex={g.service === active ? 0 : -1}
+            className="np-switch__btn"
+            onClick={() => pick(g.service)}
+          >
+            {g.title}
+          </button>
         ))}
       </div>
-      <p className="np-fineprint">
-        One-time setup prices. You pay Google directly for clicks, and the clock starts once I have access
-        to your account and site.
-        <br />
-        I’m an independent freelancer, not affiliated with Google. Google Ads is a trademark of Google LLC.
-      </p>
+      {groups.map((g) => (
+        <div key={g.service} id={`packages-${g.service}`} role="tabpanel" aria-labelledby={`tab-${g.service}`} hidden={g.service !== active}>
+          <PackageCards service={findService(g.service)} onRequest={onRequest} />
+        </div>
+      ))}
     </>
   )
 }
 
-// Keeps the last two words of a heading together, so one word is never alone on the last line.
-// Pairs longer than `max` stay breakable: on a phone they would not fit the line.
-function heading(text, max = 19) {
-  const words = text.split(' ')
-  const tail = words.slice(-2).join(' ')
-  return words.length > 2 && tail.length <= max ? [...words.slice(0, -2), tail.replace(' ', '\u00a0')].join(' ') : text
-}
-
 function Offer({ page, onRequest }) {
   const { offer } = page
-  if (offer.kind === 'ads') return <AdsPackages onRequest={onRequest} />
+  if (offer.kind === 'packages') {
+    return (
+      <>
+        <Packages groups={offer.groups} onRequest={onRequest} />
+        {offer.notes.map((n) => <p key={n} className="np-fineprint">{rich(n)}</p>)}
+      </>
+    )
+  }
   if (offer.kind === 'package') {
     const { service, pkg } = findPackage(offer.service, offer.package)
     return (
@@ -147,7 +205,13 @@ export default function NichePage({ slug }) {
           </div>
         </section>
 
-        {page.offer.kind === 'ads' && <AdsPlan />}
+        {/* Prices come right after the hero: that is what visitors look for first. */}
+        <section id="pricing" className="np-band">
+          <div className="section np-section">
+            <h2 className={`section-title${page.offer.kind === 'packages' ? ' np-title--center' : ''}`}>{heading(page.headings.pricing)}</h2>
+            <Offer page={page} onRequest={openRequest} />
+          </div>
+        </section>
 
         <section className="section np-section">
           <h2 className="section-title">{heading(page.headings.problems)}</h2>
@@ -155,6 +219,22 @@ export default function NichePage({ slug }) {
             {page.problems.map((p) => <li key={p}>{p}</li>)}
           </ul>
         </section>
+
+        {page.compare && (
+          <section className="section np-section np-section--tight">
+            <h2 className="section-title">{heading(page.headings.compare)}</h2>
+            <p className="np-intro">{page.compare.intro}</p>
+            <ul className="np-steps np-compare">
+              {page.compare.items.map((c) => (
+                <li key={c.title}>
+                  <h3>{heading(c.title)}</h3>
+                  <p className="np-compare__fit">{c.fit}</p>
+                  <p>{c.text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="np-band">
           <div className="section np-section">
@@ -209,12 +289,7 @@ export default function NichePage({ slug }) {
           </section>
         )}
 
-        <section id="pricing" className="np-band">
-          <div className="section np-section">
-            <h2 className="section-title">{heading(page.headings.pricing)}</h2>
-            <Offer page={page} onRequest={openRequest} />
-          </div>
-        </section>
+        {page.adsPlan && <AdsPlan />}
 
         <section className="section np-section">
           <h2 className="section-title">{heading(page.headings.faq)}</h2>
@@ -226,6 +301,7 @@ export default function NichePage({ slug }) {
               </details>
             ))}
           </div>
+          <ContactCta text="Didn’t find your question here?" label="Ask me →" onClick={() => openRequest(projectRequest(page))} />
         </section>
 
         <section className="section np-section np-section--tight">
@@ -234,12 +310,12 @@ export default function NichePage({ slug }) {
             {others.map((p) => (
               <li key={p.slug}><a href={`/services/${p.slug}/`}>{p.service} →</a></li>
             ))}
-            <li><a href="/services/">All fixed-price packages →</a></li>
+            <li><a href="/services/">All services →</a></li>
             <li><a href="https://portfolio.iglin.dev">Full portfolio →</a></li>
           </ul>
         </section>
       </main>
-      <Footer home="/" />
+      <Footer />
       <RequestDialog request={request} onClose={() => setRequest(null)} />
       <Lightbox shot={openShot} onClose={() => setOpenShot(null)} />
     </>
