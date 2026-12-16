@@ -27,7 +27,7 @@
 - **LinkedIn:** https://www.linkedin.com/in/roman-iglin/
 - **GitHub:** https://github.com/romago
 - **Core stack:** PHP, JavaScript, Python, React, Node.js / Express, MongoDB, Chart.js, HTML5, CSS3 / SASS / LESS, Tailwind CSS, Liquid templates (Shopify / PathFactory), SQL
-- **CMS & platforms:** WordPress, WooCommerce, WP Job Manager, Beaver Builder, ACF, Elementor, Drupal (7, 9, 11), Drupal Commerce, Magento, Adobe Experience Manager (AEM), Shopify (Liquid), PathFactory, Joomla
+- **CMS & platforms:** WordPress, WooCommerce, WP Job Manager, Beaver Builder, ACF, Elementor, Drupal (7, 9, 11), Drupal Commerce, Magento, Adobe Experience Manager (AEM), Shopify (Liquid), PathFactory, Joomla, Squarespace
 - **Servers & hosting:** dedicated server administration and incident response for multi-site WordPress hosting (AlmaLinux, CWP / Control Web Panel, 100+ sites on one server); VPS and cloud server provisioning and administration on DigitalOcean (Droplets) and IONOS (VPS / cloud servers): creating and sizing servers, installing and configuring the Linux web stack (Ubuntu, Apache / Nginx, PHP-FPM, MariaDB / MySQL), SSL, DNS, firewalls and SSH access, backups, monitoring, performance tuning and moving sites between hosts; managed WordPress hosting on WP Engine
 - **Partnerships:** IONOS Agency Partner since November 2026 (verified partner profile, level Partner Official), listed in the IONOS Partner Network: https://partnernetwork.ionos.com/partner/roman.iglin
 - **Tools & DevOps:** Git, Composer, Drush, Docker, Webpack, Node.js, SSH, Linux / Apache / Nginx (LAMP), DigitalOcean, IONOS, WP Engine, PHP-FPM, MariaDB tuning, HestiaCP, Puppeteer, Lighthouse, WP-CLI, ManageWP, atop, AlmaLinux, CWP (Control Web Panel), ffmpeg, Cloudflare, Cloudflare Workers, Cloudflare Turnstile, GitHub Actions, uv, pytest, mypy, PyPI publishing
@@ -35,12 +35,14 @@
 - **Integrations:** REST API, JSON / XML, SOAP, Stripe, Google Maps Geocoding API, Greenhouse Job Board API, Marketo, GTM / GA4, Smartling, Google Places API, QuickBooks Desktop (qbXML / Web Connector), Google Gemini API, Meta Pixel, Microsoft Clarity
 - **Business systems:** custom CRM and B2B ordering portals (customer price levels, sales reps ordering for their customers, vendors, lead pipelines with approval, customer emails, sales dashboards) connected to accounting (QuickBooks Desktop)
 - **SEO:** technical SEO, Core Web Vitals, schema.org / JSON-LD, Google Search Console
+- **Paid search & email:** Google Ads (Search campaigns, conversion tracking, policy review), Google Workspace administration, email authentication (SPF, DKIM, DMARC)
 - **Design:** Figma, Sketch, Adobe Photoshop, Adobe Illustrator, UI/UX mockups
 
 ## Employment
 
 | Period | Company | Role | Location |
 | --- | --- | --- | --- |
+| Dec 2026 | Confidential client (specialty furniture online store) | Google Workspace & Google Ads Specialist (freelance, Upwork) | remote |
 | Dec 2026 | Lenox SEO Solutions | Linux Server Administrator / WordPress Performance & Security (freelance, Upwork) | Georgia (remote) |
 | Oct 2026 — Dec 2026 | 4CornersWork | WordPress Developer (freelance, Upwork) | New Mexico (remote) |
 | Oct 2026 — Nov 2026 | Confidential client (philanthropic foundation) | Drupal Developer (freelance, Upwork) | remote |
@@ -56,6 +58,31 @@
 ---
 
 ## Projects
+
+### Confidential client (specialty furniture online store) — business email on a new domain and Google Ads launch (Google Workspace, Squarespace, Google Ads)
+
+- **Client:** Confidential client (Squarespace online store selling specialty furniture in a product category restricted by Google Ads policy)
+- **Role:** Google Workspace & Google Ads Specialist (freelance, Upwork)
+- **Period:** Dec 2026
+- **Status:** completed
+- **Stack:** Google Workspace, Gmail, DNS (SPF, DKIM, DMARC), Squarespace, Google Ads (Search), Google Ads conversion tracking, Google tag (gtag.js), Keyword Planner, JavaScript
+- **Last updated:** 2026-12-16
+
+**Summary**
+Moved an online store's business email to its main domain with full email authentication, then audited its Google Ads account, set up purchase tracking and launched a new Search campaign in place of the old Performance Max one.
+
+**What I did**
+- Changed the primary domain in Google Workspace without changing user addresses or interrupting mail and the website on the old domain.
+- Set up email authentication (SPF, DKIM, DMARC) for the store's domain and tested sending, receiving and forwarding; traced an earlier forwarding failure in Gmail to the missing SPF record.
+- Audited the existing Google Ads account and found that its purchase conversion counted home page loads instead of orders; replaced it with a purchase conversion on the Squarespace order confirmation page that passes the order value.
+- Planned and built a US Search campaign: 4 product ad groups, 35 keywords, 84 negative keywords, responsive search ads, sitelinks and callouts, with a cost-per-click limit and a budget matched to the client's monthly spend.
+- Wrote the ad copy within Google's rules for restricted products and took the flagged keywords through policy review before launch.
+
+**Results**
+- Email from the new domain scored 10/10 on mail-tester.com, with SPF, DKIM and DMARC all passing.
+- All 35 keywords were cleared to run, including 19 that Google had first rejected under its restricted-product policy.
+
+**Keywords:** Google Ads, Google Ads Search campaign, PPC, paid search, SEM, Performance Max, keyword research, negative keywords, responsive search ads, ad copywriting, Google Ads policy, restricted products, conversion tracking, purchase tracking, gtag.js, Google Ads audit, Google Workspace administration, primary domain change, business email setup, email deliverability, SPF, DKIM, DMARC, DNS, Squarespace, Squarespace Commerce, code injection, e-commerce
 
 ### Lenox SEO Solutions — rescue and hardening of a dedicated server hosting 100+ WordPress sites (AlmaLinux, CWP, PHP-FPM, MariaDB)
 
@@ -526,3 +553,4 @@ Web and application development for a company selling TV subscription services, 
 - 2026-11-30 — Updated Araks Inc: migration from Drupal 7 / Commerce 1 to Drupal 11 / Commerce 3 (live November 2026); server bullets merged; Drupal versions and Drupal Commerce in Profile.
 - 2026-12-14 — Added Lenox SEO Solutions: dedicated server rescue for 100+ WordPress sites (suPHP to PHP-FPM, WP-Cron and xmlrpc fixes, staged WordPress 7.2 updates, security hardening); new Employment row and Profile skills.
 - 2026-12-16 — Updated Lenox SEO Solutions: scanner-blocking Apache rules, closed information leaks, final monitoring results.
+- 2026-12-16 — Added Confidential client (specialty furniture online store): Google Workspace domain change, email authentication, purchase tracking and a Google Ads Search campaign; new Employment row, Squarespace, Google Ads and Google Workspace in Profile.
