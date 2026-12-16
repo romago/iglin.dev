@@ -13,7 +13,6 @@
   margin: 0 auto;
   padding: 168px 24px 72px;
   position: relative;
-  overflow-y: clip; /* the orbit at its largest can be taller than the hero */
 }
 
 /* Orbit from the main site's hero, kept behind the content */

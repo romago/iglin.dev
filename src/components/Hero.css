@@ -127,6 +127,7 @@
   right: -40px;
   width: min(46vw, 500px);
   transform: translateY(-50%);
+  z-index: -1; /* at its largest it can be taller than the hero, so it slides under the next section */
   pointer-events: none;
   opacity: 0.9;
 }

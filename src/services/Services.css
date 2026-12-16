@@ -4,7 +4,6 @@
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 168px 24px 40px;
-  overflow-y: clip; /* the orbit at its largest can be taller than the hero */
 }
 
 .svc-hero > :not(.hero-art) { position: relative; z-index: 1; }
