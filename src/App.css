@@ -1,1 +1,4 @@
 /* App global */
+
+/* The orbit in the hero sticks out past the right edge; keep it from scrolling the page sideways */
+main { overflow-x: clip; }

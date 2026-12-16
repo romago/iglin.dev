@@ -131,7 +131,16 @@
   opacity: 0.9;
 }
 
-.hero-art__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hero-art__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: hero-art-breathe 12s ease-in-out infinite;
+}
+
+/* Starts at the normal size, so it only ever grows from there and comes back */
+@keyframes hero-art-breathe { 50% { scale: 1.4; } }
 
 .hero-art__spin {
   transform-origin: 250px 250px;
@@ -143,11 +152,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-art *, .hero-art { animation: none !important; }
-}
-
-/* The orbit sticks out past the hero; clip it where that would scroll the page */
-@media (max-width: 1160px) {
-  .hero { overflow-x: clip; }
 }
 
 /* Phones and tablets: smaller and fainter, tucked into the top-right corner behind the text */
