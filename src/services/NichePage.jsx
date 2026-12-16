@@ -87,7 +87,6 @@ function Offer({ page, onRequest }) {
           <h3 className="svc-order__name">{pkg.name}</h3>
           <p className="svc-order__service">{service.title} · {pkg.tier} · {pkg.days} day{pkg.days === 1 ? '' : 's'} delivery</p>
           <p className="np-offer__text">{pkg.summary}</p>
-          <a className="np-offer__alt np-offer__compare" href={`/services/?service=${service.id}`}>Compare all {service.packages.length} packages →</a>
         </div>
         <div className="np-offer__cta">
           <p className="svc-order__price">{money(pkg.price)}</p>

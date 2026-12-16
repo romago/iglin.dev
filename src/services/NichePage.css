@@ -116,8 +116,9 @@
 
 .np-offer__cta .svc-order__price { margin: 0; line-height: 1; }
 .np-offer__text { text-wrap: pretty; }
-.np-offer__compare { display: inline-block; margin-top: 16px; }
 .np-offer__alt { color: var(--text-secondary); font-size: 0.9rem; }
+/* Same size as the case study link above it */
+.np-offer__cta .est-btn { padding: 10px 22px; font-size: 0.9rem; font-weight: 600; }
 .np-offer__cta .np-offer__alt { margin-top: 12px; }
 .np-offer__alt:hover { color: var(--accent); opacity: 1; }
 
