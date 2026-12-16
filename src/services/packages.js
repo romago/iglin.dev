@@ -11,7 +11,7 @@ export const services = [
     title: 'Faster WordPress site',
     short: 'Speed & Core Web Vitals',
     pitch:
-      'Slow WordPress site losing visitors and ad spend? I find what is actually slowing it down and fix it at the source, without breaking your forms or tracking.',
+      'Is a slow WordPress site costing you visitors and ad spend? I find what’s actually slowing it down and fix it at the source, without breaking your forms or tracking.',
     proof: 'An ad landing page for a California moving company went from Lighthouse mobile 33 to 98 and from 17.7 MB to 0.9 MB, with GA4, Google Ads and Meta Pixel tracking unchanged.',
     packages: [
       {
@@ -108,8 +108,32 @@ export const services = [
   },
 ]
 
+// Packages sold only on their own page (/services/google-ads-setup/), not in the /services tabs.
+export const googleAds = {
+  id: 'google-ads',
+  title: 'Google Ads setup',
+  short: 'Google Ads setup',
+  packages: [
+    {
+      id: 'starter', tier: 'Starter', name: 'Conversion tracking setup', price: 250, days: 2, revisions: 1,
+      summary: 'See which clicks turn into calls, forms and orders, so you know what your ad money brings in.',
+      features: ['Review of your current tracking', 'Form, call or purchase conversions', 'Google tag or Tag Manager', 'GA4 linked to Google Ads', 'Test conversion before I finish'],
+    },
+    {
+      id: 'standard', tier: 'Standard', name: 'Search campaign setup', price: 450, days: 5, revisions: 1,
+      summary: 'A new Search campaign with conversion tracking, reviewed by you before it goes live.',
+      features: ['Conversion tracking setup', '1 Search campaign, up to 4 ad groups', 'Keyword research, up to 40 keywords', 'Negative keyword list', 'Ad copy, sitelinks and callouts', 'Follow-up check 7 days after launch'],
+    },
+    {
+      id: 'advanced', tier: 'Advanced', name: 'Campaign + landing page', price: 900, days: 10, revisions: 2,
+      summary: 'The campaign plus a fast page built for it, with one clear action for the visitor.',
+      features: ['Everything in Search campaign setup', '1 landing page for your ads', 'Quote form or click-to-call', 'Loads fast on phones', 'Works with your current site'],
+    },
+  ],
+}
+
 export function findPackage(serviceId, packageId) {
-  const service = services.find((s) => s.id === serviceId)
+  const service = [...services, googleAds].find((s) => s.id === serviceId)
   const pkg = service?.packages.find((p) => p.id === packageId)
   return service && pkg ? { service, pkg } : null
 }

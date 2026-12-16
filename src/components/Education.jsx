@@ -20,7 +20,7 @@ const IconBolt = () => (
 
 const education = [
   {
-    degree: 'Front-end Developer - Practicum Yandex',
+    degree: 'Front-End Developer, Yandex Practicum',
     institution: 'Norilsk, Russia',
     period: '2010',
     Icon: IconCode,
@@ -32,7 +32,7 @@ const education = [
     Icon: IconGradCap,
   },
   {
-    degree: 'Secondary Vocational Education',
+    degree: 'Vocational School',
     field: 'Electrician',
     institution: 'Norilsk, Russia',
     period: '1998 – 2001',

@@ -2,10 +2,13 @@
 // POST /estimate  Turnstile-checked project description -> AI estimate + signed ticket; emails Roman.
 // POST /send      ticket + visitor name and email -> emails Roman the project as a lead.
 // POST /contact   Turnstile-checked contact form -> emails Roman the message.
+// POST /ads-plan  Turnstile-checked Google Ads form -> AI picks a fixed package and drafts ad groups + signed ticket.
+// POST /ads-order ticket + package + name and email -> emails Roman the request.
 import Anthropic from '@anthropic-ai/sdk'
 import { WorkerMailer } from 'worker-mailer'
 // Shared with the /services page, so prices in order emails come from the same list.
-import { findPackage, formatPrice } from '../../src/services/packages.js'
+import { findPackage, formatPrice, googleAds } from '../../src/services/packages.js'
+import { ADS_PROMPT, ADS_SCHEMA, adsInput, adsLeadHtml, adsUserPrompt, mockAds, normalizeAds } from './ads.js'
 
 const TICKET_TTL_MS = 2 * 60 * 60 * 1000
 // Long enough for a full scope document pasted from a PDF (~3,000 words).
@@ -57,7 +60,7 @@ Estimate the hours Roman himself would need, honestly and realistically, the way
 - If the client pasted a full scope document with several phases, estimate the whole scope and name the phases in the summary (no hour or price numbers in the summary).
 - Timeline assumes Roman works on it part-time alongside other clients, roughly 20 hours a week.
 - Never give prices or money amounts; the server converts hours to cost.
-Write every text field in the same language the client used. Return only JSON matching the schema.
+Write every text field in the same language the client used; in English, write natural American English. Return only JSON matching the schema.
 If the text is not a genuine web project request, set is_project to false and leave items empty.`
 
 export default {
@@ -81,7 +84,7 @@ export default {
         return json({ error: 'Unavailable' }, 503)
       }
     }
-    if (request.method !== 'POST' || !['/estimate', '/send', '/contact', '/order'].includes(pathname)) return json({ error: 'Not found' }, 404)
+    if (request.method !== 'POST' || !['/estimate', '/send', '/contact', '/order', '/ads-plan', '/ads-order'].includes(pathname)) return json({ error: 'Not found' }, 404)
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown'
     const { success } = await env.LIMITER.limit({ key: `${pathname}:${ip}` })
@@ -100,6 +103,8 @@ export default {
       if (pathname === '/estimate') return json(await handleEstimate(body, env, ctx, ip, request))
       if (pathname === '/contact') return json(await handleContact(body, env, ctx, ip, request))
       if (pathname === '/order') return json(await handleOrder(body, env, ctx, ip, request))
+      if (pathname === '/ads-plan') return json(await handleAdsPlan(body, env, ctx, ip, request))
+      if (pathname === '/ads-order') return json(await handleAdsOrder(body, env, ctx, request))
       return json(await handleSend(body, env, ctx, request))
     } catch (err) {
       if (err instanceof UserError) return json({ error: err.message }, 400)
@@ -155,10 +160,10 @@ async function handleEstimate(body, env, ctx, ip, request) {
   const human = await verifyTurnstile(body.turnstileToken, ip, env)
   if (!human) throw new UserError('Bot check failed. Please reload the page and try again.')
 
-  const raw = await askModel(input, env)
+  const raw = await askModel({ system: SYSTEM_PROMPT, schema: ESTIMATE_SCHEMA, prompt: userPrompt(input), mock: () => mockEstimate(input) }, env)
   const estimate = normalize(raw, Number(env.HOURLY_RATE))
   if (!estimate.is_project) {
-    throw new UserError('This does not look like a web project description. Tell me what you want to build, change or fix.')
+    throw new UserError('This doesn’t look like a web project. Tell me what you want to build, change or fix.')
   }
 
   const country = request.cf?.country || ''
@@ -183,7 +188,7 @@ async function handleSend(body, env, ctx, request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new UserError('Please enter a valid email.')
 
   const data = await verifyTicket(String(body.ticket || ''), env.TICKET_SECRET)
-  if (!data) throw new UserError('This estimate has expired. Please run it again.')
+  if (!data?.estimate) throw new UserError('This estimate has expired. Please run it again.')
 
   await deliverLead(env, ctx, request, {
     kind: 'send', name, email,
@@ -259,6 +264,59 @@ async function handleOrder(body, env, ctx, ip, request) {
   return { ok: true }
 }
 
+// POST /ads-plan  The Google Ads page: answers in, a fixed package and draft ad groups out.
+async function handleAdsPlan(body, env, ctx, ip, request) {
+  const input = adsInput(body)
+  if (input.description.length < 30) throw new UserError('Please tell me a bit more about what you sell and where (at least 30 characters).')
+
+  const human = await verifyTurnstile(body.turnstileToken, ip, env)
+  if (!human) throw new UserError('Bot check failed. Please reload the page and try again.')
+
+  const plan = normalizeAds(await askModel({ system: ADS_PROMPT, schema: ADS_SCHEMA, prompt: adsUserPrompt(input), mock: mockAds }, env), input)
+  if (!plan.is_request) throw new UserError('I couldn’t tell what you want to advertise. Please describe your product or service and where you sell it.')
+
+  const { pkg } = findPackage(googleAds.id, plan.package)
+  const title = `${pkg.name} (${formatPrice(pkg.price)})`
+  const country = request.cf?.country || ''
+  await deliverLead(env, ctx, request, {
+    kind: 'ads-plan',
+    summary: `${plan.business}: ${title}`,
+    details: { input, plan },
+  }, {
+    subject: `Google Ads plan: ${plan.business}`,
+    html: adsLeadHtml({ input, plan, esc, title, note: `Someone ran the Google Ads form on iglin.dev${country ? ` from ${country}` : ''}. They have not sent their contact details yet.` }),
+  }, { background: true })
+
+  const ticket = await signTicket({ input, plan, exp: Date.now() + TICKET_TTL_MS }, env.TICKET_SECRET)
+  return { plan, ticket }
+}
+
+async function handleAdsOrder(body, env, ctx, request) {
+  const found = findPackage(googleAds.id, body.package)
+  if (!found) throw new UserError('Please choose a package.')
+  const name = String(body.name || '').trim().slice(0, 100)
+  const email = String(body.email || '').trim().slice(0, 200)
+  const message = String(body.message || '').trim().slice(0, 1000)
+  if (name.length < 2) throw new UserError('Please enter your name.')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new UserError('Please enter a valid email.')
+
+  const data = await verifyTicket(String(body.ticket || ''), env.TICKET_SECRET)
+  if (!data?.plan) throw new UserError('This plan has expired. Please run it again.')
+
+  const { input, plan } = data
+  const title = `${found.pkg.name} (${formatPrice(found.pkg.price)})`
+  await deliverLead(env, ctx, request, {
+    kind: 'ads-order', name, email,
+    summary: `Google Ads: ${title} · ${plan.business}`,
+    details: { package: found.pkg.id, message, input, plan },
+  }, {
+    subject: `Google Ads order: ${title} from ${name}`,
+    replyTo: email,
+    html: adsLeadHtml({ input, plan, esc, title, contact: { name, email, message }, note: `${name} requested a Google Ads setup on iglin.dev and has not paid yet. Reply to this email to answer them.` }),
+  })
+  return { ok: true }
+}
+
 // ── Bot protection ──
 
 async function verifyTurnstile(token, ip, env) {
@@ -313,36 +371,37 @@ function userPrompt(input) {
   ].filter(Boolean).join('\n')
 }
 
-async function askModel(input, env) {
-  if (env.AI_PROVIDER === 'claude') return askClaude(input, env)
-  if (env.AI_PROVIDER === 'mock') return mockEstimate(input)
+// req: { system, schema, prompt, mock }
+async function askModel(req, env) {
+  if (env.AI_PROVIDER === 'claude') return askClaude(req, env)
+  if (env.AI_PROVIDER === 'mock') return req.mock()
   try {
-    return await askGemini(input, env)
+    return await askGemini(req, env)
   } catch (err) {
     console.warn('Gemini failed, using Workers AI:', err.message.slice(0, 200))
-    return askWorkersAI(input, env)
+    return askWorkersAI(req, env)
   }
 }
 
 // Fallback that runs inside Cloudflare (free daily allowance, no extra key).
-async function askWorkersAI(input, env) {
+async function askWorkersAI(req, env) {
   const out = await env.AI.run(env.WORKERS_AI_MODEL, {
     messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      { role: 'user', content: userPrompt(input) },
+      { role: 'system', content: req.system },
+      { role: 'user', content: req.prompt },
     ],
-    response_format: { type: 'json_schema', json_schema: ESTIMATE_SCHEMA },
+    response_format: { type: 'json_schema', json_schema: req.schema },
     max_tokens: 4000,
   })
   return typeof out.response === 'string' ? JSON.parse(out.response) : out.response
 }
 
 // Free-tier Gemini models are often overloaded (503/429) or slow, so try each model in GEMINI_MODELS in turn.
-async function askGemini(input, env) {
+async function askGemini(req, env) {
   const models = env.GEMINI_MODELS.split(',').map((m) => m.trim()).filter(Boolean)
   const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: `${SYSTEM_PROMPT}\n\nJSON schema:\n${JSON.stringify(ESTIMATE_SCHEMA)}` }] },
-    contents: [{ role: 'user', parts: [{ text: userPrompt(input) }] }],
+    systemInstruction: { parts: [{ text: `${req.system}\n\nJSON schema:\n${JSON.stringify(req.schema)}` }] },
+    contents: [{ role: 'user', parts: [{ text: req.prompt }] }],
     generationConfig: { responseMimeType: 'application/json' },
   })
   let lastError
@@ -375,18 +434,18 @@ async function askGemini(input, env) {
   throw lastError
 }
 
-async function askClaude(input, env) {
+async function askClaude(req, env) {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY })
   const response = await client.beta.messages.create({
     model: env.CLAUDE_MODEL,
     max_tokens: 8000,
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-    system: SYSTEM_PROMPT,
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema: ESTIMATE_SCHEMA } },
-    messages: [{ role: 'user', content: userPrompt(input) }],
+    system: req.system,
+    output_config: { effort: 'medium', format: { type: 'json_schema', schema: req.schema } },
+    messages: [{ role: 'user', content: req.prompt }],
   })
-  if (response.stop_reason === 'refusal') throw new UserError('This request could not be estimated. Please rephrase the description.')
+  if (response.stop_reason === 'refusal') throw new UserError('This request could not be processed. Please rephrase the description.')
   const text = response.content.find((b) => b.type === 'text')?.text || ''
   return JSON.parse(text)
 }

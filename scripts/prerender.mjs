@@ -98,6 +98,16 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).joi
 `
   await writeFile(resolve(root, 'dist/sitemap.xml'), sitemap)
   console.log(`wrote dist/sitemap.xml (${urls.length} URLs)`)
+
+  // llms.txt: the published service pages go before the contact section of public/llms.txt.
+  const llms = await readFile(resolve(root, 'public/llms.txt'), 'utf8')
+  if (!llms.includes('## Contact')) throw new Error('public/llms.txt: no "## Contact" section to put the services before')
+  const serviceList = [
+    '- [Fixed-price packages](https://iglin.dev/services/): WordPress speed optimization, Figma to WordPress, hosting migration and Linux VPS setup, with prices and delivery times.',
+    ...ssr.nichePages.filter((p) => !p.draft).map((p) => `- [${p.service}](https://iglin.dev/services/${p.slug}/): ${p.metaDescription}`),
+  ].join('\n')
+  await writeFile(resolve(root, 'dist/llms.txt'), llms.replace('## Contact', `## Services\n\n${serviceList}\n\n## Contact`))
+  console.log('wrote dist/llms.txt')
 }
 
 await rm(outDir, { recursive: true, force: true })

@@ -81,7 +81,7 @@ function Result({ estimate: e, ticket, onRestart }) {
           )}
           {e.questions.length > 0 && (
             <>
-              <h4 className="est-result__subtitle">To make it exact</h4>
+              <h4 className="est-result__subtitle">To nail down the price</h4>
               <ul className="est-notes">{e.questions.map((q) => <li key={q}>{q}</li>)}</ul>
             </>
           )}
@@ -90,13 +90,13 @@ function Result({ estimate: e, ticket, onRestart }) {
 
       <p className="est-disclaimer">
         This estimate was made by AI calibrated on my real projects and rates. With a detailed
-        description it is usually very close to the final price. If some details are missing,
-        I review the project, ask what I need by email and then send you an exact quote.
+        description, it’s usually very close to the final price. If anything is missing,
+        I’ll review the project, email you my questions and then send an exact quote.
       </p>
 
       {step === 'sent' ? (
         <div className="est-sent">
-          <strong>Sent! ✓</strong> I have your project and will reply to your email soon.
+          <strong>Sent! ✓</strong> I got your project and will email you back soon.
         </div>
       ) : step === 'idle' ? (
         <div className="est-actions">
@@ -107,7 +107,7 @@ function Result({ estimate: e, ticket, onRestart }) {
         </div>
       ) : (
         <form className="est-contact" onSubmit={send}>
-          <p className="est-contact__intro">Leave your name and email and I will get back to you about this project.</p>
+          <p className="est-contact__intro">Leave your name and email, and I’ll get back to you about this project.</p>
           <div className="est-contact__fields">
             <label className="est-field">
               <span>Name</span>
@@ -194,7 +194,7 @@ export default function Estimate() {
           Describe your project and get a ballpark price, hours and timeline in about 20 seconds.
           <span className="est-intro__note">
             <span className="est-badge">✦ AI</span> The estimate is made by AI calibrated on my real
-            projects and rates, so it comes out very close to the real quote.
+            projects and rates, so it’s usually very close to the real quote.
           </span>
         </p>
 
@@ -219,7 +219,7 @@ export default function Estimate() {
               required
               minLength={40}
               onChange={(ev) => setLength(ev.target.value.length)}
-              placeholder="For example: a WordPress site for a moving company with 10 pages, a quote form that goes to our CRM, online booking and Spanish version. We have a logo but no design."
+              placeholder="For example: a WordPress site for a moving company with 10 pages, a quote form that goes to our CRM, online booking and a Spanish version. We have a logo but no design."
             />
             <small className={`est-count${length > MAX_DESCRIPTION ? ' est-count--over' : ''}`}>
               {length.toLocaleString('en-US')} / {MAX_DESCRIPTION.toLocaleString('en-US')} · you can paste a whole scope document

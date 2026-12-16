@@ -80,11 +80,11 @@ export default function Portfolio() {
           <p className="pf-hero__desc">
             Hi, I&rsquo;m Roman, a web developer with {yearsExperience}+ years of experience. Every project
             on this page is my own work: WordPress and Drupal development for real clients, redesigns,
-            integrations, performance and technical SEO with the measured results, plus a full-stack app of my own.
+            integrations, performance and technical SEO with measured results, plus a full-stack app of my own.
           </p>
           <ul className="pf-hero__stats">
             <li><strong>{yearsExperience}+</strong><span>years in web development</span></li>
-            <li><strong>33 → 98</strong><span>best Lighthouse mobile gain</span></li>
+            <li><strong>33 → 98</strong><span>biggest Lighthouse mobile gain</span></li>
             <li><strong>{projects.length}</strong><span>case studies below</span></li>
           </ul>
           <ul className="pf-tags pf-hero__skills" aria-label="Skills">

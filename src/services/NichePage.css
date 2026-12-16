@@ -1,6 +1,9 @@
 /* Niche service pages (/services/<slug>/). Hero and pricing reuse Services.css. */
 
 .np-hero { padding-bottom: 56px; }
+
+/* Keep the heading clear of the fixed header when a button jumps here */
+#case, #pricing { scroll-margin-top: 40px; }
 .np-hero__title { max-width: 860px; }
 
 .np-crumbs {
@@ -194,3 +197,33 @@
 .np-case-points li { position: relative; padding-left: 22px; color: var(--text-secondary); line-height: 1.6; }
 .np-case-points li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .np-case-link { display: inline-block; margin-top: 18px; color: var(--accent); font-weight: 600; }
+
+/* Google Ads page: plan form, result and packages */
+.ads-plan { scroll-margin-top: 70px; }
+.ads-plan .est-intro { max-width: 760px; }
+.np-packages { margin-bottom: 24px; }
+.np-pkg { cursor: default; }
+.np-pkg:hover { transform: none; }
+.np-pkg .svc-pkg__select:hover { background: var(--accent); color: #0a0a0a; opacity: 1; }
+.np-fineprint { max-width: 760px; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; }
+
+.ads-groups { list-style: none; display: grid; gap: 12px; }
+.ads-groups li { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-primary); }
+.ads-groups strong { display: block; margin-bottom: 4px; font-size: 0.98rem; }
+.ads-groups span { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+
+.ads-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border: 0; min-width: 0; }
+.ads-pick legend { margin-bottom: 12px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); }
+.ads-pick label { position: relative; cursor: pointer; }
+.ads-pick input { position: absolute; opacity: 0; }
+.ads-pick__box { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-primary); transition: border-color var(--transition), background var(--transition); }
+.ads-pick label:hover .ads-pick__box { border-color: rgba(168, 255, 62, 0.35); }
+.ads-pick input:checked + .ads-pick__box { border-color: var(--accent); background: var(--accent-dim); }
+.ads-pick input:focus-visible + .ads-pick__box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ads-pick__name { font-weight: 700; }
+.ads-pick__price { color: var(--accent); font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; }
+.ads-pick__tag { color: var(--text-secondary); font-size: 0.8rem; }
+
+@media (max-width: 768px) {
+  .ads-pick { grid-template-columns: 1fr; }
+}

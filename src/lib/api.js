@@ -12,7 +12,7 @@ export async function post(path, data) {
     body: JSON.stringify(data),
     signal: AbortSignal.timeout(90_000),
   }).catch((err) => {
-    throw new Error(err.name === 'TimeoutError' ? 'The request took too long. Please try again.' : 'Could not reach the server. Please try again.')
+    throw new Error(err.name === 'TimeoutError' ? 'The request took too long. Please try again.' : 'Couldn’t reach the server. Please try again.')
   })
   const out = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(out.error || 'Something went wrong. Please try again.')

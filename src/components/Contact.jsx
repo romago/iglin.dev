@@ -95,7 +95,7 @@ function ContactForm() {
   if (state === 'sent') {
     return (
       <div className="est-sent">
-        <strong>Sent! ✓</strong> Thanks for your message. I will reply to your email soon.
+        <strong>Sent! ✓</strong> Thanks for reaching out. I’ll email you back soon.
       </div>
     )
   }
@@ -114,7 +114,7 @@ function ContactForm() {
       </div>
       <label className="est-field">
         <span>Message</span>
-        <textarea name="message" rows={5} required minLength={10} maxLength={3000} placeholder="Tell me about your project, role or question." />
+        <textarea name="message" rows={5} required minLength={10} maxLength={3000} placeholder="Tell me about your project, the role or your question." />
       </label>
       <input name="company" className="est-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="est-submit">
@@ -136,9 +136,9 @@ export default function Contact() {
         <div className="contact__body">
           <div className="contact__text">
             <p>
-              I'm currently open to freelance projects, full-time roles, and interesting
-              collaborations. Whether you have a project in mind or just want to say hi —
-              send me a message and I will reply by email.
+              I’m open to freelance projects, full-time roles and interesting collaborations.
+              Have a project in mind, or just want to say hi? Send me a message and I’ll
+              reply by email.
             </p>
             {!apiEnabled && (
               <a href={`mailto:${EMAIL}`} className="contact__cta">
