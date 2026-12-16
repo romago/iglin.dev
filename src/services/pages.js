@@ -8,7 +8,7 @@ export const nichePages = [
     draft: false,
     metaTitle: 'QuickBooks Desktop Website Integration | Roman Iglin',
     metaDescription:
-      'Connect your website or WooCommerce store to QuickBooks Desktop: products, prices, inventory, customers and orders sync through the QuickBooks Web Connector.',
+      'QuickBooks Desktop integration for your website or WooCommerce store: products, prices, inventory, customers and orders sync through the Web Connector.',
     service: 'QuickBooks Desktop website integration',
     eyebrow: 'QuickBooks Desktop integration',
     // Last breadcrumb, on the page and in the BreadcrumbList.
@@ -23,7 +23,7 @@ export const nichePages = [
       faq: 'QuickBooks Desktop integration FAQ',
     },
     lead:
-      'Stop retyping orders and price lists between your website and QuickBooks. I connect the two through the QuickBooks Web Connector, so products, prices, inventory, customers and orders stay in sync on a schedule.',
+      'Stop retyping orders and price lists between your website and QuickBooks. I build QuickBooks Desktop integrations on the Web Connector, so products, prices, inventory, customers and orders stay in sync on a schedule.',
     problems: [
       'Orders from the website are typed into QuickBooks by hand, every day.',
       'Prices and inventory on the site lag behind QuickBooks because someone exports them by hand or only once a week.',
@@ -85,7 +85,7 @@ export const nichePages = [
       faq: 'Landing page speed FAQ',
     },
     lead:
-      'You pay for every click, so every extra second of load time costs you leads. I find what’s actually slowing your landing page down and fix it at the source, without breaking your forms or ad tracking.',
+      'You pay for every click, so every extra second of load time costs you leads. I do WordPress speed optimization for landing pages: I find what’s actually slowing yours down and fix it at the source, without breaking your forms or ad tracking.',
     problems: [
       'Your Google Ads or Meta landing page takes several seconds to show anything on a phone.',
       'PageSpeed Insights shows a red score and failing Core Web Vitals.',
@@ -134,7 +134,7 @@ export const nichePages = [
       faq: 'WPBakery migration FAQ',
     },
     lead:
-      'WPBakery pages are hard to edit and leave shortcodes everywhere. I rebuild your site on the WordPress block editor (Gutenberg) with custom blocks, or in Elementor or Beaver Builder if you prefer drag and drop, so your team can edit pages without breaking the layout.',
+      'WPBakery pages are hard to edit and leave shortcodes everywhere. A WPBakery migration fixes both: I rebuild your site on the WordPress block editor (Gutenberg) with custom blocks, or in Elementor or Beaver Builder if you prefer drag and drop, so your team can edit pages without breaking the layout.',
     problems: [
       'Editing a page in WPBakery breaks the layout, so even small changes have to wait for a developer.',
       'Turning WPBakery off would leave shortcodes like [vc_row] all over your content.',
@@ -190,7 +190,7 @@ export const nichePages = [
       faq: 'White-label WordPress development FAQ',
     },
     lead:
-      'When your team is full, I build your client’s site from your Figma design, under your brand: custom block themes and ACF blocks your client can edit, plus the speed, migration and server work around them.',
+      'White-label WordPress development for when your team is full: I build your client’s site from your Figma design, under your brand, with custom block themes and ACF blocks your client can edit. I also handle the speed, migration and server work around it.',
     problems: [
       'A client project landed and your developers are already booked.',
       'The design is ready in Figma, but nobody is free to build it as an editable WordPress theme.',
@@ -230,7 +230,7 @@ export const nichePages = [
     draft: false,
     metaTitle: 'Drupal 7 to Drupal 10 / 11 Migration Service | Roman Iglin',
     metaDescription:
-      'Drupal 7 lost official support in January 2025. I move Drupal 7 sites to Drupal 11 with content, users, files and URLs intact, or keep D7 safe in the meantime.',
+      'Drupal 7 lost official support in January 2025. My Drupal 7 migration service moves your site to Drupal 11 with content, users, files and URLs intact.',
     service: 'Drupal 7 to Drupal 11 migration',
     eyebrow: 'Drupal 7 end of life',
     // Last breadcrumb, on the page and in the BreadcrumbList.
@@ -245,7 +245,7 @@ export const nichePages = [
       faq: 'Drupal 7 migration FAQ',
     },
     lead:
-      'Drupal 7 stopped getting official security updates in January 2025. I move your site to Drupal 11 with its content, users, files and URLs, or keep it safe on modern PHP until you’re ready.',
+      'Drupal 7 stopped getting official security updates in January 2025. I handle the full Drupal 7 migration to Drupal 11, with your content, users, files and URLs, or keep the old site safe on modern PHP until you’re ready.',
     problems: [
       'Your site still runs Drupal 7, and official security updates ended on January 5, 2025.',
       'Your host is dropping old PHP versions, and the site may not survive the switch.',
@@ -362,7 +362,7 @@ export const nichePages = [
       faq: 'PHP 8 upgrade FAQ',
     },
     lead:
-      'Old PHP versions no longer get security fixes, and hosts are phasing them out. I move your WordPress, Drupal or custom PHP site to PHP 8, fix what breaks before visitors see it, and keep a tested rollback ready.',
+      'Old PHP versions no longer get security fixes, and hosts are phasing them out. I upgrade your WordPress, Drupal or custom PHP site to PHP 8, fix what breaks before visitors see it, and keep a tested rollback ready.',
     problems: [
       'Your host sent a notice: the PHP version your site runs on is being retired.',
       'You tried a newer PHP once and got a white screen or a fatal error.',
@@ -408,7 +408,7 @@ export const nichePages = [
     draft: false,
     metaTitle: 'Greenhouse Job Board WordPress Integration | Roman Iglin',
     metaDescription:
-      'Show your Greenhouse jobs on your own WordPress careers page, synced automatically, with team and office filters and apply links. No copying by hand.',
+      'Greenhouse integration for WordPress: your jobs on your own careers page, synced automatically, with team and office filters and apply links.',
     service: 'Greenhouse job board WordPress integration',
     eyebrow: 'Greenhouse integration',
     // Last breadcrumb, on the page and in the BreadcrumbList.
@@ -423,7 +423,7 @@ export const nichePages = [
       faq: 'Greenhouse job board integration FAQ',
     },
     lead:
-      'Stop copying job posts from Greenhouse into WordPress by hand. I connect your careers page to the Greenhouse Job Board API, so new openings appear and closed ones disappear on their own, in your site’s design.',
+      'Stop copying job posts from Greenhouse into WordPress by hand. With a Greenhouse integration, your careers page reads the Greenhouse Job Board API, so new openings appear and closed ones disappear on their own, in your site’s design.',
     problems: [
       'Every new opening means a request to the web team to add it to the careers page.',
       'Closed roles stay on the site for weeks and candidates apply to jobs that no longer exist.',
@@ -477,13 +477,13 @@ export const nichePages = [
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Common problems with multilingual WordPress sites',
-      steps: 'How I build multilingual WordPress sites',
+      steps: 'How I build a multilingual WordPress website',
       case: 'Multilingual case study: Signifyd Mexico and Brazil',
       pricing: 'Multilingual WordPress site cost',
       faq: 'Multilingual WordPress FAQ',
     },
     lead:
-      'A translated page only helps when Google shows it to the right people. I build and maintain language and regional versions of WordPress sites, with hreflang, translated SEO meta and a release process that keeps the live site safe.',
+      'A translated page only helps when Google shows it to the right people. I build and maintain multilingual WordPress websites, with hreflang, translated SEO meta and a release process that keeps the live site safe.',
     problems: [
       'Visitors in Mexico or Brazil land on your English pages.',
       'Translations get passed around in spreadsheets and pasted into WordPress by hand.',
@@ -543,7 +543,7 @@ export const nichePages = [
       faq: 'B2B wholesale ordering portal FAQ',
     },
     lead:
-      'Your stores should not have to call or email to place an order. I build B2B online ordering systems where each customer signs in, sees your catalog at their own prices and orders in minutes, and the orders go into QuickBooks automatically.',
+      'Your wholesale customers shouldn’t have to call or email to place an order. I build B2B online ordering systems where each customer signs in, sees your catalog at their own prices and orders in minutes, and the orders go into QuickBooks automatically.',
     problems: [
       'Orders arrive by phone, text and email, and someone retypes every one of them.',
       'Each store pays a different price, so a public price list or a regular online store doesn’t work.',
@@ -593,7 +593,7 @@ export const nichePages = [
     eyebrow: 'Custom CRM',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Custom CRM',
-    h1: 'Custom CRM development services',
+    h1: 'Custom CRM development',
     headings: {
       problems: 'When an off-the-shelf CRM stops fitting',
       steps: 'How I build a custom CRM',
@@ -602,7 +602,7 @@ export const nichePages = [
       faq: 'Custom CRM FAQ',
     },
     lead:
-      'When your customers, orders and leads live in three tools that never quite agree, a CRM built around your business pulls them into one place. I build web-based CRMs for small and medium-sized businesses that your staff will actually use, connected to your website and accounting software.',
+      'When your customers, orders and leads live in three tools that never quite agree, a CRM built around your business pulls them into one place. I do custom CRM development for small and medium-sized businesses: web-based systems your staff will actually use, connected to your website and accounting software.',
     problems: [
       'Customer data sits in a CRM, orders in the online store and invoices in QuickBooks, and they never match.',
       'Your team pays per seat for features it doesn’t use and still keeps its own spreadsheets on the side.',
@@ -655,13 +655,13 @@ export const nichePages = [
     h1: 'Job board website development for WordPress',
     headings: {
       problems: 'Why job boards on stock themes struggle',
-      steps: 'How I build a job board website',
+      steps: 'How I build a WordPress job board website',
       case: 'Job board case study: a regional trades job site',
       pricing: 'WordPress job board cost',
       faq: 'WordPress job board FAQ',
     },
     lead:
-      'A job board depends on two things: employers who post and pay, and candidates who find the jobs and apply. I build WordPress job boards on WP Job Manager that make both easy, from the search bar to the Stripe checkout.',
+      'A job board depends on two things: employers who post and pay, and candidates who find the jobs and apply. I build WordPress job board websites on WP Job Manager that make both easy, from the search bar to the Stripe checkout.',
     problems: [
       'The stock job board theme looks like every other one and is hard to change.',
       'Employers give up halfway through a long posting form.',
@@ -706,13 +706,13 @@ export const nichePages = [
     h1: 'AI automation services for your website and online store',
     headings: {
       problems: 'Website work AI can take off your hands',
-      steps: 'How I add AI to a business website',
+      steps: 'How AI automation works for a small business',
       case: 'AI automation case study: 1,700 products',
       pricing: 'AI automation cost',
       faq: 'AI automation FAQ',
     },
     lead:
-      'Writing product descriptions, translating pages and answering the same inquiries take hours every week. I build AI into your own website and data, so that work gets done in minutes and still gets checked before it goes live.',
+      'Writing product descriptions, translating pages and answering the same inquiries take hours every week. I offer AI automation services for small businesses: AI built into your own website and data, so that work gets done in minutes and still gets checked before it goes live.',
     problems: [
       'Hundreds of products have cryptic names from your accounting system and no descriptions.',
       'Blog posts and SEO titles sit on the to-do list for months because nobody has time to write them.',
