@@ -204,8 +204,9 @@
 .np-packages { margin-bottom: 24px; }
 .np-pkg { cursor: default; }
 .np-pkg:hover { transform: none; }
+.np-pkg .svc-pkg__summary, .np-pkg .svc-pkg__features li { text-wrap: pretty; }
 .np-pkg .svc-pkg__select:hover { background: var(--accent); color: #0a0a0a; opacity: 1; }
-.np-fineprint { max-width: 760px; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; }
+.np-fineprint { max-width: 820px; margin: 0 auto; text-align: center; text-wrap: balance; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; }
 
 .ads-groups { list-style: none; display: grid; gap: 12px; }
 .ads-groups li { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-primary); }

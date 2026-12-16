@@ -50,9 +50,10 @@ function AdsPackages() {
         ))}
       </div>
       <p className="np-fineprint">
-        One-time prices for setup. Ad spend is separate and goes straight from you to Google. The
-        clock starts once I have access to your account and site. I’m an independent
-        freelancer, not affiliated with Google. Google Ads is a trademark of Google LLC.
+        One-time setup prices. You pay Google directly for clicks, and the clock starts once I have access
+        to your account and site.
+        <br />
+        I’m an independent freelancer, not affiliated with Google. Google Ads is a trademark of Google LLC.
       </p>
     </>
   )
