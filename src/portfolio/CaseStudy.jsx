@@ -63,7 +63,7 @@ function Visual({ visual, onOpen }) {
   )
 }
 
-export function CaseStudy({ project, index, onOpen }) {
+export function CaseStudy({ project, index, onOpen, services }) {
   const number = String(index + 1).padStart(2, '0')
 
   return (
@@ -111,6 +111,16 @@ export function CaseStudy({ project, index, onOpen }) {
                   Visit live site ↗
                 </a>
               )}
+          {services && (
+            <div className="pf-project__services">
+              <p>Need something similar?</p>
+              <ul>
+                {services.map((s) => (
+                  <li key={s.slug}><a href={`/services/${s.slug}/`}>{s.label} →</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
         <div>
           <h4 className="pf-project__subtitle">What I did</h4>
