@@ -593,7 +593,7 @@ export const nichePages = [
     eyebrow: 'Custom CRM',
     // Last breadcrumb, on the page and in the BreadcrumbList.
     crumb: 'Custom CRM',
-    h1: 'Custom CRM development for small businesses',
+    h1: 'Custom CRM development services',
     headings: {
       problems: 'When an off-the-shelf CRM stops fitting',
       steps: 'How I build a custom CRM',
