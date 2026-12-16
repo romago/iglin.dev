@@ -257,6 +257,8 @@ export default function Estimate() {
         </form>
 
         {result && <Result estimate={result.estimate} ticket={result.ticket} onRestart={restart} />}
+
+        <p className="est-alt">Just have a question? <a href="#contact">Send me a message</a>.</p>
       </div>
     </section>
   )

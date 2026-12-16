@@ -81,6 +81,34 @@
   }
 }
 
+/* Email and profiles */
+.footer__contacts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 32px;
+  padding: 20px 24px 24px;
+}
+
+.footer__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.footer__contact svg { flex-shrink: 0; color: var(--accent); }
+.footer__contact:hover, .footer__contact:focus-visible { color: var(--text-primary); opacity: 1; }
+.footer__copy-hint { min-width: 4.2em; color: var(--accent); font-size: 0.8rem; font-weight: 600; text-align: left; }
+
 /* Bottom row: credit, copyright and today's visits. */
 .footer__bottom {
   position: relative;
@@ -128,6 +156,12 @@
 
 /* On phones the text moves left so the number keeps its place on the right without overlapping it. */
 @media (max-width: 600px) {
+  .footer__contacts {
+    display: grid;
+    justify-content: start;
+    gap: 10px;
+  }
+
   .footer__bottom {
     text-align: left;
     padding-right: 96px;

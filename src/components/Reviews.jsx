@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ContactCta from './ContactCta'
 import './Reviews.css'
 
 const UPWORK_PROFILE = 'https://www.upwork.com/freelancers/~01804b6061bf805cfd'
@@ -166,6 +167,8 @@ export default function Reviews() {
             </figure>
           ))}
         </div>
+
+        <ContactCta text="Have a project in mind? Tell me about it." label="Start a project →" />
       </div>
     </section>
   )

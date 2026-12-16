@@ -198,10 +198,11 @@ export function nicheGraph(page) {
 // The main screenshot of a case study: the desktop shot, or the first phone shot.
 const shotOf = (p) => (p.visual.browser || p.visual.phones?.[0] || p.visual.phone)?.src
 
+// The portfolio carries no contacts, so its author has no email or profile links, in the markup either.
 export function portfolioGraph(projects, imageUrl) {
   const pageUrl = 'https://portfolio.iglin.dev/'
   return graph([
-    person,
+    { ...person, email: undefined, sameAs: undefined },
     {
       '@type': 'CollectionPage',
       '@id': `${pageUrl}#page`,

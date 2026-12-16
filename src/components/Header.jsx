@@ -10,10 +10,11 @@ const navLinks = [
   { href: '#projects', label: 'Projects' },
   { href: '#estimate', label: 'Estimate' },
   { href: '/services/', label: 'Services', page: true },
-  { href: '#contact', label: 'Contact' },
+  { href: '#contact', label: 'Contact', page: true },
 ]
 
 // `home` is '/' on pages other than the home page, so the section links lead back to it.
+// #contact opens the contact popup on any page (see ContactDialog.jsx).
 export default function Header({ home = '' }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -40,7 +41,7 @@ export default function Header({ home = '' }) {
             </a>
           ))}
           <a
-            href={`${home}#contact`}
+            href="#contact"
             className="header__btn"
             onClick={handleNav}
           >

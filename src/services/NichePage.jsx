@@ -6,7 +6,8 @@ import { CaseStudy, Lightbox } from '../portfolio/CaseStudy'
 import { projects } from '../portfolio/projects'
 import { track } from '../lib/analytics'
 import AdsPlan from './AdsPlan'
-import RequestDialog from './RequestDialog'
+import RequestDialog from '../components/RequestDialog'
+import ContactCta from '../components/ContactCta'
 import { heading } from './heading'
 import { findPackage, findService, formatPrice } from './packages'
 import { findNichePage, nichePages } from './pages'
@@ -241,6 +242,7 @@ export default function NichePage({ slug }) {
               </details>
             ))}
           </div>
+          <ContactCta text="Didn’t find your question here?" label="Ask me →" onClick={() => openRequest(projectRequest(page))} />
         </section>
 
         <section className="section np-section np-section--tight">
@@ -254,7 +256,7 @@ export default function NichePage({ slug }) {
           </ul>
         </section>
       </main>
-      <Footer home="/" />
+      <Footer />
       <RequestDialog request={request} onClose={() => setRequest(null)} />
       <Lightbox shot={openShot} onClose={() => setOpenShot(null)} />
     </>

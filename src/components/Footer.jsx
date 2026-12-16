@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { API } from '../lib/api'
 import { countable } from '../lib/analytics'
 import { nicheNav } from '../services/nav'
+import ContactDialog from './ContactDialog'
+import FooterContacts from './FooterContacts'
 import './Footer.css'
 
 // Visits to iglin.dev since midnight (New York time), from the estimate-api worker.
@@ -70,7 +72,7 @@ function TagSet({ copy = false }) {
   )
 }
 
-export default function Footer({ home = '' }) {
+export default function Footer() {
   const visits = useVisitsToday()
   const shown = useCountUp(visits)
   return (
@@ -84,10 +86,12 @@ export default function Footer({ home = '' }) {
         </div>
       </nav>
 
+      <FooterContacts />
+
       <div className="footer__bottom">
         <p>
           Designed & Built by{' '}
-          <a href={`${home}#contact`}>Roman Iglin</a>
+          <a href="#contact">Roman Iglin</a>
         </p>
         <p className="footer__copy">
           © {new Date().getFullYear()} iglin.dev — All rights reserved.
@@ -98,6 +102,7 @@ export default function Footer({ home = '' }) {
           </span>
         )}
       </div>
+      <ContactDialog />
     </footer>
   )
 }
