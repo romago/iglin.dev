@@ -14,7 +14,7 @@
 .footer__track {
   display: flex;
   width: max-content;
-  animation: footer-marquee 45s linear infinite;
+  animation: footer-marquee 90s linear infinite;
 }
 
 .footer__tags:hover .footer__track,
