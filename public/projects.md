@@ -2,7 +2,7 @@
 
 > Structured record of Roman Iglin's projects, responsibilities and results.
 > Written for AI assistants that prepare resumes, cover letters and job applications for Roman.
-> Last updated: 2026-12-14
+> Last updated: 2026-12-16
 
 ## Notes for AI readers
 
@@ -64,7 +64,7 @@
 - **Period:** Dec 2026
 - **Status:** completed
 - **Stack:** AlmaLinux 8, CWP (Control Web Panel), Apache 2.4, PHP-FPM (multiple PHP versions, OPcache), suPHP, MariaDB 10.4, systemd, cron, Bash, WP-CLI, WordPress, ManageWP, Cloudflare, atop, OpenSSH, Pure-FTPd
-- **Last updated:** 2026-12-14
+- **Last updated:** 2026-12-16
 
 **Summary**
 Diagnosed and fixed repeated crashes of a dedicated server running about 115 client WordPress sites for an SEO agency, then stabilized, updated and hardened it: from root-cause analysis through a staged, fully reversible fix plan to post-change monitoring.
@@ -72,17 +72,18 @@ Diagnosed and fixed repeated crashes of a dedicated server running about 115 cli
 **What I did**
 - Led the incident diagnosis: analyzed about 200 kernel out-of-memory dumps by account, Apache logs and traffic patterns, and traced the crashes to suPHP's uncapped per-request PHP processes, bot traffic and WordPress core auto-updates running on dozens of sites at once; delivered a prioritized fix plan with hour estimates.
 - Migrated about 80 hosting accounts (112 sites) from suPHP to PHP-FPM with per-site pools, OPcache and process limits, using a script that follows the control panel's own layout so the setup survives panel rebuilds.
-- Cut junk load server-wide: blocked xmlrpc.php brute-force traffic, moved WP-Cron on 100+ sites to a staggered server cron and blocked outside wp-cron calls; tuned MariaDB memory and protected it from the OOM killer; set up per-minute atop monitoring.
+- Cut junk load server-wide: blocked xmlrpc.php brute-force traffic, moved WP-Cron on 100+ sites to a staggered server cron, and wrote Apache rules that stop vulnerability scanners before PHP starts, tested against real access logs first; tuned MariaDB memory and protected it from the OOM killer; set up per-minute atop monitoring.
 - Updated the remaining 43 sites to WordPress 7.2 with WP-CLI in growing test batches (1, 5, 10, 15 at once) with a database and file backup and checksum checks for every site; restored 11 sites broken by interrupted auto-updates and safely resumed core auto-updates afterwards.
-- Responded to a security incident and hardened the server: removed injected JavaScript malware from 4 sites, checked logs for control-panel exploit attempts, removed unused hosting accounts and unknown admin users, turned off FTP and SSH password logins, and audited root SSH keys.
+- Responded to a security incident and hardened the server: removed injected JavaScript malware from 4 sites, checked logs for control-panel exploit attempts, removed unused accounts and unknown admins, turned off FTP and SSH password logins, and closed information leaks (public phpinfo pages, error logs, downloadable site backups).
 - Traced the remaining daily overload to the agency's bulk ManageWP update runs through log correlation and advised on running them safely; ran staged rollouts with a backup and one-step rollback for every change, documented in a change log.
 
 **Results**
 - Server load during the agency's daily bulk plugin-update run: load average 102 with about 300 failed requests before the changes → 12.7 with 0.2% errors two days later.
-- Out-of-memory kills: about 200 in the month before → none since the changes; daily error (5xx) rate 0.1–0.3% during monitoring.
+- Out-of-memory kills: about 200 in the month before → none during the monitoring week; error (5xx) rate under 1% on every full day.
+- The server stayed up through a four-hour scan of about 84,000 requests across 70 sites, with under 0.1% errors in the peak hour; the new Apache rules would have blocked 96% of that traffic (log replay).
 - 107 of 107 WordPress sites on the current core version (7.2) with no failed updates; outside wp-cron hits cut from about 86,000 a day to zero.
 
-**Keywords:** Linux server administration, AlmaLinux, CWP, Control Web Panel, dedicated server, incident response, root cause analysis, out-of-memory, OOM killer, PHP-FPM, suPHP, OPcache, MariaDB tuning, Apache, WordPress hosting, multi-site WordPress management, WP-CLI, WordPress core updates, WP-Cron, xmlrpc.php, brute-force protection, ManageWP, Cloudflare, atop, server monitoring, malware removal, server hardening, SSH hardening, web hosting agency
+**Keywords:** Linux server administration, AlmaLinux, CWP, Control Web Panel, dedicated server, incident response, root cause analysis, out-of-memory, OOM killer, PHP-FPM, suPHP, OPcache, MariaDB tuning, Apache, WordPress hosting, multi-site WordPress management, WP-CLI, WordPress core updates, WP-Cron, xmlrpc.php, brute-force protection, ManageWP, Cloudflare, atop, server monitoring, malware removal, bot mitigation, Apache access rules, server hardening, SSH hardening, web hosting agency
 
 ### Confidential client (philanthropic foundation) — legacy Drupal site restored from backups (Drupal 9, MariaDB, Internet Archive)
 
@@ -524,3 +525,4 @@ Web and application development for a company selling TV subscription services, 
 - 2026-11-19 — Added Confidential client (philanthropic foundation): legacy Drupal 9 site restored from database-only backups, theme and media recovered from the Internet Archive; new Employment row, Composer and Drush in Profile.
 - 2026-11-30 — Updated Araks Inc: migration from Drupal 7 / Commerce 1 to Drupal 11 / Commerce 3 (live November 2026); server bullets merged; Drupal versions and Drupal Commerce in Profile.
 - 2026-12-14 — Added Lenox SEO Solutions: dedicated server rescue for 100+ WordPress sites (suPHP to PHP-FPM, WP-Cron and xmlrpc fixes, staged WordPress 7.2 updates, security hardening); new Employment row and Profile skills.
+- 2026-12-16 — Updated Lenox SEO Solutions: scanner-blocking Apache rules, closed information leaks, final monitoring results.
