@@ -2,13 +2,14 @@
 // POST /estimate  Turnstile-checked project description -> AI estimate + signed ticket; emails Roman.
 // POST /send      ticket + visitor name and email -> emails Roman the project as a lead.
 // POST /contact   Turnstile-checked contact form -> emails Roman the message.
-// POST /ads-plan  Turnstile-checked Google Ads form -> AI picks a fixed package and drafts ad groups + signed ticket.
+// POST /ads-plan  Turnstile-checked Google Ads form -> fixed package, AI-drafted ad groups + signed ticket.
 // POST /ads-order ticket + package + name and email -> emails Roman the request.
 import Anthropic from '@anthropic-ai/sdk'
 import { WorkerMailer } from 'worker-mailer'
 // Shared with the /services page, so prices in order emails come from the same list.
 import { findPackage, formatPrice, googleAds } from '../../src/services/packages.js'
-import { ADS_PROMPT, ADS_SCHEMA, adsInput, adsLeadHtml, adsUserPrompt, mockAds, normalizeAds } from './ads.js'
+import { nicheNav } from '../../src/services/nav.js'
+import { ADS_PROMPT, ADS_SCHEMA, adsInput, adsLeadHtml, adsUserPrompt, mockAds, normalizeAds, pickAdsPackage } from './ads.js'
 
 const TICKET_TTL_MS = 2 * 60 * 60 * 1000
 // Long enough for a full scope document pasted from a PDF (~3,000 words).
@@ -206,7 +207,9 @@ async function handleContact(body, env, ctx, ip, request) {
   const name = String(body.name || '').trim().slice(0, 100)
   const email = String(body.email || '').trim().slice(0, 200)
   const message = String(body.message || '').trim().slice(0, 3000)
-  if (name.length < 2) throw new UserError('Please enter your name.')
+  // The popup on a service page sends the page and no name.
+  const service = nicheNav.find((p) => p.slug === body.page)?.label
+  if (!service && name.length < 2) throw new UserError('Please enter your name.')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new UserError('Please enter a valid email.')
   if (message.length < 10) throw new UserError('Please write a bit more (at least 10 characters).')
 
@@ -215,13 +218,13 @@ async function handleContact(body, env, ctx, ip, request) {
 
   await deliverLead(env, ctx, request, {
     kind: 'contact', name, email,
-    summary: message.replace(/\s+/g, ' ').slice(0, 140),
-    details: { message },
+    summary: (service ? `${service}: ` : '') + message.replace(/\s+/g, ' ').slice(0, 140),
+    details: { message, ...(service && { page: body.page }) },
   }, {
-    subject: `Message from ${name} via iglin.dev`,
+    subject: service ? `Project request: ${service} from ${name || email}` : `Message from ${name} via iglin.dev`,
     replyTo: email,
     html: `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#111">
-<p style="color:#555">${esc(name)} wrote through the contact form on iglin.dev. Reply to this email to answer them.</p>
+<p style="color:#555">${esc(name || email)} wrote ${service ? `from the ${esc(service)} page` : 'through the contact form'} on iglin.dev. Reply to this email to answer them.</p>
 <p><b>${esc(name)}</b> &lt;<a href="mailto:${esc(email)}">${esc(email)}</a>&gt;</p>
 <p style="white-space:pre-wrap">${esc(message)}</p>
 </div>`,
@@ -230,6 +233,7 @@ async function handleContact(body, env, ctx, ip, request) {
 }
 
 // POST /order  A fixed-price package from iglin.dev/services; emails Roman with the client's details.
+// `quick` requests come from the popup on the service pages: an email and an optional message.
 async function handleOrder(body, env, ctx, ip, request) {
   const found = findPackage(body.service, body.package)
   if (!found) throw new UserError('Please choose a package.')
@@ -238,9 +242,10 @@ async function handleOrder(body, env, ctx, ip, request) {
   const email = String(body.email || '').trim().slice(0, 200)
   const website = String(body.website || '').trim().slice(0, 200)
   const details = String(body.details || '').trim().slice(0, 5000)
-  if (name.length < 2) throw new UserError('Please enter your name.')
+  const quick = body.quick === true
+  if (!quick && name.length < 2) throw new UserError('Please enter your name.')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new UserError('Please enter a valid email.')
-  if (details.length < 20) throw new UserError('Please tell me a bit more about the project (at least 20 characters).')
+  if (!quick && details.length < 20) throw new UserError('Please tell me a bit more about the project (at least 20 characters).')
 
   const human = await verifyTurnstile(body.turnstileToken, ip, env)
   if (!human) throw new UserError('Bot check failed. Please reload the page and try again.')
@@ -250,15 +255,15 @@ async function handleOrder(body, env, ctx, ip, request) {
     summary: `${service.title}: ${pkg.tier} · ${pkg.name} (${formatPrice(pkg.price)})`,
     details: { service: service.id, package: pkg.id, website, details },
   }, {
-    subject: `Package order: ${pkg.name} (${formatPrice(pkg.price)}) from ${name}`,
+    subject: `Package order: ${pkg.name} (${formatPrice(pkg.price)}) from ${name || email}`,
     replyTo: email,
     html: `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#111">
-<p style="color:#555">${esc(name)} chose a package on iglin.dev/services. Reply to this email to answer them.</p>
+<p style="color:#555">${esc(name || email)} chose a package on iglin.dev/services. Reply to this email to answer them.</p>
 <h2 style="margin:0 0 4px">${esc(pkg.name)} · ${formatPrice(pkg.price)}</h2>
 <p style="margin:0 0 12px;color:#555">${esc(service.title)} · ${esc(pkg.tier)} · ${pkg.days} day(s) delivery · ${pkg.revisions} revision(s)</p>
 <p style="margin:0 0 12px">${esc(pkg.summary)}</p>
 <p><b>${esc(name)}</b> &lt;<a href="mailto:${esc(email)}">${esc(email)}</a>&gt;${website ? `<br>Website: ${esc(website)}` : ''}</p>
-<p style="white-space:pre-wrap;background:#f4f4f4;padding:12px;border-radius:6px">${esc(details)}</p>
+<p style="white-space:pre-wrap;background:#f4f4f4;padding:12px;border-radius:6px">${esc(details || 'No message')}</p>
 </div>`,
   })
   return { ok: true }
@@ -272,10 +277,10 @@ async function handleAdsPlan(body, env, ctx, ip, request) {
   const human = await verifyTurnstile(body.turnstileToken, ip, env)
   if (!human) throw new UserError('Bot check failed. Please reload the page and try again.')
 
-  const plan = normalizeAds(await askModel({ system: ADS_PROMPT, schema: ADS_SCHEMA, prompt: adsUserPrompt(input), mock: mockAds }, env), input)
+  const { pkg } = findPackage(googleAds.id, pickAdsPackage(input))
+  const plan = normalizeAds(await askModel({ system: ADS_PROMPT, schema: ADS_SCHEMA, prompt: adsUserPrompt(input, pkg.name), mock: mockAds, fast: true }, env), input)
   if (!plan.is_request) throw new UserError('I couldn’t tell what you want to advertise. Please describe your product or service and where you sell it.')
 
-  const { pkg } = findPackage(googleAds.id, plan.package)
   const title = `${pkg.name} (${formatPrice(pkg.price)})`
   const country = request.cf?.country || ''
   await deliverLead(env, ctx, request, {
@@ -371,7 +376,7 @@ function userPrompt(input) {
   ].filter(Boolean).join('\n')
 }
 
-// req: { system, schema, prompt, mock }
+// req: { system, schema, prompt, mock, fast? }
 async function askModel(req, env) {
   if (env.AI_PROVIDER === 'claude') return askClaude(req, env)
   if (env.AI_PROVIDER === 'mock') return req.mock()
@@ -396,27 +401,29 @@ async function askWorkersAI(req, env) {
   return typeof out.response === 'string' ? JSON.parse(out.response) : out.response
 }
 
-// Free-tier Gemini models are often overloaded (503/429) or slow, so try each model in GEMINI_MODELS in turn.
+// Free-tier Gemini models are often overloaded (503/429) or slow, so try each model in the list in turn.
+// Short drafts (req.fast) start with the quick model; estimates start with the stronger one.
 async function askGemini(req, env) {
-  const models = env.GEMINI_MODELS.split(',').map((m) => m.trim()).filter(Boolean)
+  const models = (req.fast ? env.GEMINI_MODELS_FAST : env.GEMINI_MODELS).split(',').map((m) => m.trim()).filter(Boolean)
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: `${req.system}\n\nJSON schema:\n${JSON.stringify(req.schema)}` }] },
     contents: [{ role: 'user', parts: [{ text: req.prompt }] }],
-    generationConfig: { responseMimeType: 'application/json' },
+    // Little thinking: visitors wait for the answer, and full thinking took over 20 seconds.
+    generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } },
   })
   let lastError
-  for (const [i, model] of models.entries()) {
-    if (i > 0) await new Promise((r) => setTimeout(r, 1000))
+  for (const model of models) {
+    const started = Date.now()
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-        signal: AbortSignal.timeout(20_000),
+        signal: AbortSignal.timeout(req.fast ? 8_000 : 15_000),
         body,
       })
       if (!res.ok) {
         lastError = new Error(`Gemini ${model} ${res.status}: ${await res.text()}`)
-        if ([404, 429, 500, 503].includes(res.status)) {
+        if ([400, 404, 429, 500, 503].includes(res.status)) {
           console.warn(lastError.message.slice(0, 200))
           continue
         }
@@ -424,6 +431,7 @@ async function askGemini(req, env) {
       }
       const out = await res.json()
       const text = out.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || ''
+      console.log(`Answered by ${model} in ${Date.now() - started} ms`)
       return JSON.parse(text)
     } catch (err) {
       if (err.name !== 'TimeoutError') throw err
