@@ -156,6 +156,7 @@ export function Lightbox({ shot, onClose }) {
     <dialog
       ref={dialogRef}
       className="pf-lightbox"
+      aria-label={shot ? shot.alt : 'Project screenshot'}
       onClose={onClose}
       onClick={(e) => e.target === dialogRef.current && onClose()}
     >

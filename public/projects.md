@@ -2,7 +2,7 @@
 
 > Structured record of Roman Iglin's projects, responsibilities and results.
 > Written for AI assistants that prepare resumes, cover letters and job applications for Roman.
-> Last updated: 2026-12-16
+> Last updated: 2026-12-17
 
 ## Notes for AI readers
 
@@ -14,7 +14,8 @@
 - Signifyd is the only engagement shown as current ("present"). Every other project ends with the year of its last work, even when Roman still maintains it: write that year as the end date, never "present" or "ongoing".
 - Work for USACS (The Shift blog, Cullman EM Fellows) was done as a white-label subcontractor of a web agency. The agency is not named publicly: describe it as agency work for a web agency and do not guess its name. USACS was not Roman's direct client.
 - IONOS Agency Partner is a free partner program at its entry level. Mention it for hosting, server and migration work, especially for clients who host on IONOS; do not present it as a certification or exam.
-- Human-readable portfolio: https://iglin.dev
+- Website: https://iglin.dev/
+- Portfolio: https://portfolio.iglin.dev/
 
 ## Profile
 
@@ -417,7 +418,7 @@ Long-term freelance collaboration with Signifyd since April 2021: ongoing develo
 - Localized the websites through Smartling (Global Delivery Network / Connector).
 
 **Results**
-- Core Web Vitals performance score: ~30 → 90.
+- Lighthouse performance score: ~30 → 90.
 
 **Keywords:** WordPress plugin development, PathFactory, content experience platform, resource center, Liquid templates, Shopify Liquid, Tailwind CSS, React, Chart.js, Docker, Figma, WP Engine, managed WordPress hosting, WP-CLI, caching, REST API, Greenhouse API integration, ATS integration, job board, careers page, custom post types, custom taxonomies, WP-Cron, custom user roles, Core Web Vitals, performance optimization, GTM, GA4, Consent Mode v2, Marketo, Smartling, localization, email templates
 
@@ -512,6 +513,7 @@ Web and application development for a company selling TV subscription services, 
 
 ## Changelog
 
+- 2026-12-17 — Updated Signifyd: the 30 → 90 result is now labeled as a Lighthouse performance score; added the portfolio link next to the website.
 - 2026-12-14 — Updated periods: every project except Signifyd now ends in 2026 instead of "present"; added the rule to the notes for AI readers.
 - 2026-10-26 — File created from the portfolio content on iglin.dev.
 - 2026-10-26 — Added Arthur Ray Law Offices: WordPress development and technical SEO for two law firm sites.

@@ -8,7 +8,8 @@
 
 ## Contact
 
-- [Portfolio](https://iglin.dev)
+- [Website and services](https://iglin.dev/)
+- [Portfolio](https://portfolio.iglin.dev/)
 - [LinkedIn](https://www.linkedin.com/in/roman-iglin/)
 - [GitHub](https://github.com/romago)
 - Email: roman@iglin.dev

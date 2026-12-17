@@ -194,6 +194,13 @@
 
 .est-btn--ghost:hover:not(:disabled) { background: var(--accent-dim); box-shadow: none; }
 
+.est-privacy {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  max-width: 70ch;
+}
+
 .est-loading {
   color: var(--text-secondary);
   font-size: 0.9rem;
@@ -218,6 +225,20 @@
 .est-error {
   color: var(--accent-2);
   font-size: 0.9rem;
+}
+
+.est-error a,
+.est-retry {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.est-retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
 }
 
 /* Shorter button label on phones */

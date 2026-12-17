@@ -21,8 +21,8 @@ export default function About() {
               servers to fine-tuning animations and Core Web Vitals.
             </p>
             <p>
-              I currently <strong>freelance</strong> for <strong>Signifyd</strong> (San Jose, CA), and
-              I’m always open to interesting projects and collaborations.
+              I currently <strong>freelance</strong> for <strong>Signifyd</strong> (San Jose, CA) and take on
+              other projects too. Send me a link to your site and tell me what you’d like to change.
             </p>
             <ul className="about__highlights">
               <li>
@@ -35,7 +35,7 @@ export default function About() {
                 <span>→</span> DevOps: Linux / Apache / Nginx / MySQL server setup
               </li>
               <li>
-                <span>→</span> Performance: raised a Core Web Vitals score from 30 to 90
+                <span>→</span> Performance: raised a Lighthouse score from 30 to 90
               </li>
               <li>
                 <span>→</span> GTM, GA4 and localization with Smartling

@@ -35,8 +35,8 @@ export default function Services() {
             WordPress services <span>{heading('and web development')}</span>
           </h1>
           <p className="svc-hero__desc">
-            The jobs I do most often have fixed prices and delivery times. Everything else gets a quote once I know
-            what you need. Pick a service to see how it works and a real project behind it.
+            You’ll find fixed prices and delivery times for my most common services below. Everything else gets a quote once I know
+            what you need. Pick a service to see how it works and a project I’ve completed.
           </p>
         </section>
 

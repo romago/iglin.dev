@@ -9,7 +9,7 @@ export default function Hero() {
     <section id="hero" className="hero">
       <HeroArt />
       <div className="hero__inner">
-        <p className="hero__greeting">&bull; open to work</p>
+        <p className="hero__greeting">&bull; available for freelance projects</p>
         <h1>
           <span className="hero__name">Roman Iglin</span>
           <span className="hero__title">Full Stack Developer</span>
@@ -22,10 +22,10 @@ export default function Hero() {
         </p>
         <div className="hero__actions">
           <a href="#projects" className="hero__btn hero__btn--primary">
-            View My Work
+            View my work
           </a>
           <a href="#estimate" className="hero__btn hero__btn--outline">
-            Quick Estimate ✦
+            Get an estimate ✦
           </a>
         </div>
       </div>

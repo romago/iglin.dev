@@ -126,10 +126,8 @@
 
 .footer__bottom a {
   color: var(--accent);
-}
-
-.footer__copy {
-  opacity: 0.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Visits today: a bold number on the right, no label. */

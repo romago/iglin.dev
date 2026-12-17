@@ -43,7 +43,7 @@ export const projects = [
       'Localization through Smartling; Marketo forms and HTML email templates.',
     ],
     metrics: [
-      { value: '30 → 90', label: 'Core Web Vitals performance score' },
+      { value: '30 → 90', label: 'Lighthouse performance score, signifyd.com' },
       { value: '5+ years', label: 'Continuous engagement since April 2021' },
     ],
     stack: ['WordPress', 'PHP', 'JavaScript', 'React', 'Chart.js', 'Beaver Builder', 'WP Engine', 'WP-CLI', 'REST API', 'Marketo', 'GTM', 'GA4', 'Smartling', 'Figma'],
@@ -92,8 +92,9 @@ export const projects = [
     period: '2017 — 2026',
     url: 'https://araks.org',
     summary:
-      'A B2B ordering platform with a built-in CRM on Drupal Commerce: stores order from a catalog of about 1,700 products at their own prices, sales reps order for their stores, and staff manage leads, customers, vendors and sales in one system. It runs on a DigitalOcean server I set up and maintain. I built the QuickBooks Desktop integration from scratch and made the catalog, the ordering flow and the server fast and reliable.',
+      'A B2B ordering platform with a built-in CRM on Drupal Commerce, migrated from Drupal 7 to Drupal 11 in November 2026: stores order from a catalog of about 1,700 products at their own prices, sales reps order for their stores, and staff manage leads, customers, vendors and sales in one system. It runs on a DigitalOcean server I set up and maintain. I built the QuickBooks Desktop integration from scratch and made the catalog, the ordering flow and the server fast and reliable.',
     bullets: [
+      'Migration from Drupal 7 / Commerce 1 to Drupal 11 / Commerce 3: products, customers and about 19,000 orders moved with the Migrate API, an incremental sync with automated reconciliation for a staged cutover, and every custom module rewritten.',
       'Hand-written QuickBooks Web Connector (SOAP / qbXML) endpoint: hourly price and inventory sync for ~7,500 items, customer sync and automatic export of web orders, replacing manual CSV exchange.',
       'CRM for the sales team: customer accounts with their own price levels, sales reps ordering for their stores, vendor accounts for restocking orders, wholesale leads with approval and one-time price-list links, branded customer emails with a send log, a live panel of signed-in customers with open cart totals, and a sales dashboard (sales by year, top customers, sales by rep).',
       'Catalog: custom Drupal Views cache for per-customer price lists, a stale-while-revalidate public catalog rebuilt in the background with a render lock, and an index-based search that also matches item codes.',
@@ -109,7 +110,7 @@ export const projects = [
       { value: '547 → 41 ms', label: 'Catalog search across 1,700 products' },
       { value: '7–13 → 0.5 s', label: 'Signed-in checkout server response' },
     ],
-    stack: ['Drupal 7', 'Drupal Commerce', 'PHP 8.5', 'MariaDB', 'QuickBooks qbXML', 'SOAP', 'Gemini API', 'DigitalOcean', 'Nginx', 'Apache', 'HestiaCP'],
+    stack: ['Drupal 11', 'Drupal Commerce', 'Migrate API', 'PHP 8.5', 'MariaDB', 'QuickBooks qbXML', 'SOAP', 'Gemini API', 'DigitalOcean', 'Nginx', 'Apache', 'HestiaCP'],
     visual: {
       layout: 'browser',
       browser: { src: araksHome, width: 1200, height: 2999, alt: 'Araks homepage, full page', domain: 'araks.org', scroll: true },
@@ -232,7 +233,7 @@ export const projects = [
   {
     id: 'usacs',
     title: 'USACS: The Shift & Cullman EM Fellows',
-    tagline: 'Two healthcare websites moved to a new brand, as a subcontractor for a web agency',
+    tagline: 'Two healthcare sites rebuilt on a client’s new brand, as a subcontractor for a web agency',
     client: 'White-label work for a web agency',
     role: 'Figma to WordPress · Theme development',
     period: '2026',

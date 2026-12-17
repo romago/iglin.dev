@@ -197,6 +197,11 @@
   text-align: center;
 }
 
+.svc-other a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 900px) {
   .svc-packages { grid-template-columns: 1fr; }
   .svc-cards--small { grid-template-columns: repeat(2, minmax(0, 1fr)); }

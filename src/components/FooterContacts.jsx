@@ -66,10 +66,10 @@ function CopyEmail() {
     }
   }
   return (
-    <button type="button" className="footer__contact" onClick={copy} aria-label={`Copy ${EMAIL}`}>
+    <button type="button" className="footer__contact" onClick={copy}>
       {mailIcon}
       <span>{EMAIL}</span>
-      <span className="footer__copy-hint">{copied ? 'Copied ✓' : 'Copy'}</span>
+      <span className="footer__copy-hint" role="status">{copied ? 'Copied ✓' : 'Copy'}</span>
     </button>
   )
 }

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { apiEnabled, post, useTurnstile } from '../lib/api'
 import { track } from '../lib/analytics'
+import BotCheckNote from '../components/BotCheckNote'
 import { formatPrice, googleAds } from './packages'
 
 // Same options as in estimate-api/src/ads.js, which checks them.
@@ -32,6 +33,10 @@ function Plan({ plan, ticket, onRestart }) {
   const [error, setError] = useState('')
   const pkg = googleAds.packages.find((p) => p.id === picked)
   const price = formatPrice(pkg.price)
+  // The AI's reason and ad groups belong to the package it suggested; say so when the visitor picks another.
+  const suggested = googleAds.packages.find((p) => p.id === plan.package)
+  const isSuggested = picked === plan.package
+  const showGroups = pkg.id !== 'starter' && plan.ad_groups.length > 0
 
   const send = async (ev) => {
     ev.preventDefault()
@@ -72,16 +77,18 @@ function Plan({ plan, ticket, onRestart }) {
     <div className="est-result" aria-live="polite">
       <div className="est-result__head">
         <div>
-          <p className="est-result__kicker">Your plan · {plan.business}</p>
+          <p className="est-result__kicker">{isSuggested ? 'Your plan' : 'Your pick'} · {plan.business}</p>
           <h3 className="est-result__title">{pkg.name} · {price}</h3>
         </div>
         <span className="est-badge">✦ AI draft</span>
       </div>
 
-      <p className="est-result__summary">{plan.reason}</p>
+      <p className="est-result__summary">
+        {isSuggested ? plan.reason : `I suggested ${suggested.name} (${formatPrice(suggested.price)}) because: ${plan.reason}`}
+      </p>
 
       <div className="est-result__grid">
-        {plan.ad_groups.length > 0 && (
+        {showGroups && (
           <div>
             <h4 className="est-result__subtitle">Draft ad groups</h4>
             <ul className="ads-groups">
@@ -183,14 +190,16 @@ export default function AdsPlan() {
       return
     }
     if (!turnstile.token) {
-      setError('Please wait for the bot check to finish.')
+      setError(turnstile.notReady)
       return
     }
 
     setLoading(true)
     setError('')
     try {
-      setResult(await post('/ads-plan', { need, account, page, budget, website, description, company: f.get('company'), turnstileToken: turnstile.token }))
+      const out = await post('/ads-plan', { need, account, page, budget, website, description, company: f.get('company'), turnstileToken: turnstile.token }, 'ticket')
+      if (!out.plan?.package) throw new Error('Something went wrong. Please try again or email roman@iglin.dev.')
+      setResult(out)
       track('ads_plan', { need })
       toTop()
     } catch (err) {
@@ -211,7 +220,8 @@ export default function AdsPlan() {
       <div className="section np-section">
         <h2 className="section-title">Get your Google Ads setup plan and price</h2>
         <p className="est-intro">
-          Answer a few short questions. You’ll get the right package, its fixed price and a draft of your ad groups.
+          Answer a few short questions. You’ll get a package recommendation and a fixed price. For Search campaigns,
+          you’ll also see draft ad groups.
         </p>
 
         <form className="est-form" onSubmit={submit} hidden={Boolean(result)}>
@@ -250,7 +260,12 @@ export default function AdsPlan() {
               {loading ? 'Drafting…' : apiEnabled ? 'Get my plan →' : 'Email this to Roman →'}
             </button>
           </div>
+          <p className="est-privacy">
+            AI reads your answers to suggest a package. I keep a copy of the request and the plan, even if you
+            don’t leave an email. Please leave out passwords and confidential details.
+          </p>
           {loading && <p className="est-loading">Reading your answers and drafting ad groups…</p>}
+          <BotCheckNote turnstile={turnstile} />
           {error && <p className="est-error" role="alert">{error}</p>}
         </form>
 
