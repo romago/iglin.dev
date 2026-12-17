@@ -16,7 +16,7 @@ export const googleAds = {
   packages: [
     {
       id: 'starter', tier: 'Starter', name: 'Conversion tracking setup', price: 250, days: 2, revisions: 1,
-      summary: 'See which clicks turn into calls, forms and orders, so you know what your ad money brings in.',
+      summary: 'See which clicks lead to calls, form submissions and orders, so you know what your ad money brings in.',
       features: ['Review of your current tracking', 'Form, call or purchase conversions', 'Google tag or Tag Manager', 'GA4 linked to Google Ads', 'Test conversion before I finish'],
     },
     {
@@ -48,7 +48,7 @@ export const services = [
       },
       {
         id: 'standard', tier: 'Standard', name: 'One key page fixed', price: 450, days: 3, revisions: 1,
-        summary: 'Audit and fixes on your homepage or ad landing page, with before and after numbers.',
+        summary: 'Audit and fixes on your homepage or ad landing page, with before-and-after measurements.',
         features: ['Homepage or ad landing page', 'Browser caching', 'Image resizing', 'Minification', 'Before / after numbers'],
       },
       {
@@ -112,7 +112,7 @@ export const services = [
     id: 'vps',
     page: 'wordpress-migration-service',
     title: 'Secure Linux VPS set up from scratch',
-    short: 'VPS server setup',
+    short: 'VPS setup',
     pitch:
       'Want your own server instead of shared hosting? I set up a Linux VPS from scratch on DigitalOcean, IONOS, Hetzner or similar: Ubuntu, Nginx or Apache, PHP-FPM, MariaDB, free SSL, a firewall, automatic backups and monitoring.',
     packages: [

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Logo from './Logo'
 import './Header.css'
 
@@ -14,12 +14,36 @@ const navLinks = [
 export default function Header({ home = '' }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const burgerRef = useRef(null)
+  const navRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // The phone menu covers the page, so while it is open: focus starts on its first link,
+  // Tab cycles between the links and the close button, and Escape closes it and returns focus.
+  useEffect(() => {
+    if (!menuOpen) return
+    const items = () => [...navRef.current.querySelectorAll('a'), burgerRef.current]
+    items()[0].focus()
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        burgerRef.current.focus()
+      } else if (e.key === 'Tab') {
+        const list = items()
+        const i = list.indexOf(document.activeElement)
+        const next = e.shiftKey ? (i <= 0 ? list.length - 1 : i - 1) : (i === list.length - 1 ? 0 : i + 1)
+        e.preventDefault()
+        list[next].focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   const handleNav = () => setMenuOpen(false)
 
@@ -30,7 +54,7 @@ export default function Header({ home = '' }) {
           <Logo />
         </a>
 
-        <nav className={`header__nav${menuOpen ? ' header__nav--open' : ''}`}>
+        <nav id="site-menu" ref={navRef} className={`header__nav${menuOpen ? ' header__nav--open' : ''}`}>
           {navLinks.map(({ href, label, page }) => (
             <a key={href} href={page ? href : `${home}${href}`} className="header__link" onClick={handleNav}>
               {label}
@@ -40,9 +64,13 @@ export default function Header({ home = '' }) {
         </nav>
 
         <button
+          ref={burgerRef}
+          type="button"
           className={`header__burger${menuOpen ? ' header__burger--open' : ''}`}
           onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
         >
           <span />
           <span />

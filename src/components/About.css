@@ -1,9 +1,14 @@
 #about {
   position: relative;
-  background-image: url('../assets/roman-bg.jpg');
+  /* WebP sized for the section; the 70% dark overlay hides any softness. Phones get the smaller file. */
+  background-image: url('../assets/roman-bg-2000.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+@media (max-width: 900px) {
+  #about { background-image: url('../assets/roman-bg-1200.webp'); }
 }
 
 #about::before {

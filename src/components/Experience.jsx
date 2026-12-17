@@ -12,7 +12,7 @@ const jobs = [
       'Build new site features and custom WordPress plugins.',
       'Pull in data through REST API integrations with G2, Greenhouse and Marketo.',
       'Build WordPress pages in Beaver Builder with custom HTML, CSS and JavaScript.',
-      'Optimize site performance: raised the Core Web Vitals score from 30 to 90.',
+      'Optimize site performance: raised the Lighthouse performance score from 30 to 90.',
       'Manage Google Tag Manager and GA4, including new tags, triggers and Consent Mode v2.',
       'Localize websites with Smartling (GDN and connector).',
       'Develop Marketo forms and HTML marketing emails.',

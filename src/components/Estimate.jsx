@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react'
 import { apiEnabled, post, useTurnstile } from '../lib/api'
 import { track } from '../lib/analytics'
+import BotCheckNote from './BotCheckNote'
 import './Estimate.css'
 
 const types = ['New website', 'Redesign', 'E-commerce', 'Web app', 'Speed & SEO', 'Integration / API', 'Support', 'Other']
 const timelines = ['ASAP', '1–2 months', 'Flexible']
 const money = (v) => `$${v.toLocaleString('en-US')}`
-// Same limit as MAX_DESCRIPTION in estimate-api: room for a whole scope document.
+// Same limit as MAX_DESCRIPTION in estimate-api.
 const MAX_DESCRIPTION = 20000
 
 function Result({ estimate: e, ticket, onRestart }) {
@@ -89,9 +90,8 @@ function Result({ estimate: e, ticket, onRestart }) {
       </div>
 
       <p className="est-disclaimer">
-        This estimate was made by AI calibrated on my real projects and rates. With a detailed
-        description, it’s usually very close to the final price. If anything is missing,
-        I’ll review the project, email you my questions and then send an exact quote.
+        This AI estimate uses my past projects and rates. For a firm quote, send me your email
+        below. I’ll review the scope, email you any questions and then confirm the price.
       </p>
 
       {step === 'sent' ? (
@@ -101,7 +101,7 @@ function Result({ estimate: e, ticket, onRestart }) {
       ) : step === 'idle' ? (
         <div className="est-actions">
           <button type="button" className="est-btn" onClick={() => setStep('form')}>
-            Send <span className="est-wide">this project</span><span className="est-narrow">it</span> to Roman →
+            Request a quote <span className="est-wide">by email</span> →
           </button>
           <button type="button" className="est-btn est-btn--ghost" onClick={onRestart}>New estimate</button>
         </div>
@@ -163,16 +163,18 @@ export default function Estimate() {
       return
     }
     if (!turnstile.token) {
-      setError('Please wait for the bot check to finish.')
+      setError(turnstile.notReady)
       return
     }
 
     setLoading(true)
     setError('')
     try {
-      const out = await post('/estimate', { type, timeline, description, website, company: f.get('company'), turnstileToken: turnstile.token })
+      const out = await post('/estimate', { type, timeline, description, website, company: f.get('company'), turnstileToken: turnstile.token }, 'ticket')
+      if (!out.estimate) throw new Error('Something went wrong. Please try again or email roman@iglin.dev.')
       setResult(out)
-      track('generate_lead', { method: 'quick_estimate', project_type: type })
+      // Not a lead yet: there is no email until the visitor asks for a quote (generate_lead in Result).
+      track('estimate_generated', { project_type: type })
     } catch (err) {
       setError(err.message)
     } finally {
@@ -193,8 +195,8 @@ export default function Estimate() {
         <p className="est-intro">
           Describe your project and get a ballpark price, hours and timeline in about 20 seconds.
           <span className="est-intro__note">
-            <span className="est-badge">✦ AI</span> The estimate is made by AI calibrated on my real
-            projects and rates, so it’s usually very close to the real quote.
+            <span className="est-badge">✦ AI</span> This AI estimate uses my past projects and rates.
+            I’ll confirm the price after reviewing the scope.
           </span>
         </p>
 
@@ -222,7 +224,7 @@ export default function Estimate() {
               placeholder="For example: a WordPress site for a moving company with 10 pages, a quote form that goes to our CRM, online booking and a Spanish version. We have a logo but no design."
             />
             <small className={`est-count${length > MAX_DESCRIPTION ? ' est-count--over' : ''}`}>
-              {length.toLocaleString('en-US')} / {MAX_DESCRIPTION.toLocaleString('en-US')} · you can paste a whole scope document
+              {length.toLocaleString('en-US')} / {MAX_DESCRIPTION.toLocaleString('en-US')}
             </small>
           </label>
 
@@ -252,7 +254,12 @@ export default function Estimate() {
               {loading ? 'Estimating…' : enabled ? 'Get my estimate →' : 'Email this to Roman →'}
             </button>
           </div>
+          <p className="est-privacy">
+            AI reads your description to make the estimate. I keep a copy of the request and the estimate,
+            even if you don’t leave an email. Please leave out passwords and confidential details.
+          </p>
           {loading && <p className="est-loading">Reading your description and breaking it into tasks…</p>}
+          <BotCheckNote turnstile={turnstile} />
           {error && <p className="est-error" role="alert">{error}</p>}
         </form>
 

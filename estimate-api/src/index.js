@@ -158,7 +158,7 @@ async function handleEstimate(body, env, ctx, ip, request) {
   }
   if (input.description.length < 40) throw new UserError('Please describe the project in a bit more detail (at least 40 characters).')
 
-  const human = await verifyTurnstile(body.turnstileToken, ip, env)
+  const human = await verifyTurnstile(body.turnstileToken, ip, env, 'estimate')
   if (!human) throw new UserError('Bot check failed. Please reload the page and try again.')
 
   const raw = await askModel({ system: SYSTEM_PROMPT, schema: ESTIMATE_SCHEMA, prompt: userPrompt(input), mock: () => mockEstimate(input) }, env)
@@ -213,7 +213,7 @@ async function handleContact(body, env, ctx, ip, request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new UserError('Please enter a valid email.')
   if (message.length < 10) throw new UserError('Please write a bit more (at least 10 characters).')
 
-  const human = await verifyTurnstile(body.turnstileToken, ip, env)
+  const human = await verifyTurnstile(body.turnstileToken, ip, env, 'contact')
   if (!human) throw new UserError('Bot check failed. Please reload the page and try again.')
 
   await deliverLead(env, ctx, request, {
@@ -242,7 +242,7 @@ async function handleOrder(body, env, ctx, ip, request) {
   const details = String(body.details || '').trim().slice(0, 5000)
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new UserError('Please enter a valid email.')
 
-  const human = await verifyTurnstile(body.turnstileToken, ip, env)
+  const human = await verifyTurnstile(body.turnstileToken, ip, env, 'order')
   if (!human) throw new UserError('Bot check failed. Please reload the page and try again.')
 
   await deliverLead(env, ctx, request, {
@@ -269,7 +269,7 @@ async function handleAdsPlan(body, env, ctx, ip, request) {
   const input = adsInput(body)
   if (input.description.length < 30) throw new UserError('Please tell me a bit more about what you sell and where (at least 30 characters).')
 
-  const human = await verifyTurnstile(body.turnstileToken, ip, env)
+  const human = await verifyTurnstile(body.turnstileToken, ip, env, 'ads')
   if (!human) throw new UserError('Bot check failed. Please reload the page and try again.')
 
   const { pkg } = findPackage(googleAds.id, pickAdsPackage(input))
@@ -319,7 +319,9 @@ async function handleAdsOrder(body, env, ctx, request) {
 
 // ── Bot protection ──
 
-async function verifyTurnstile(token, ip, env) {
+// A token is valid only for the form it was issued for (action) and only on our own site (hostname).
+// Cloudflare's test secrets used in local dev return dummy values, so those two checks are skipped there.
+async function verifyTurnstile(token, ip, env, action) {
   if (!token) return false
   const form = new FormData()
   form.append('secret', env.TURNSTILE_SECRET)
@@ -327,7 +329,10 @@ async function verifyTurnstile(token, ip, env) {
   form.append('remoteip', ip)
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form })
   const out = await res.json()
-  return out.success === true
+  if (out.success !== true) return false
+  if (/^[123]x0+A+$/.test(env.TURNSTILE_SECRET || '')) return true
+  const hosts = env.ALLOWED_ORIGINS.split(',').map((o) => o.trim().replace(/^https?:\/\//, ''))
+  return out.action === action && hosts.includes(out.hostname)
 }
 
 // The ticket carries the estimate signed with HMAC, so /send needs no second bot check and no storage.
@@ -528,7 +533,11 @@ async function deliverLead(env, ctx, request, lead, mail, { background = false }
   }
   const mark = (status) => (id ? env.DB.prepare('UPDATE leads SET email_status = ? WHERE id = ?').bind(status.slice(0, 300), id).run() : null)
   const send = sendMail(env, mail).then(
-    (sent) => mark(sent === false ? 'skipped: no SMTP password' : 'sent'),
+    (sent) => {
+      // No SMTP and no saved row means the lead went nowhere: report an error instead of success.
+      if (sent === false && !id) throw new Error('lead neither saved nor emailed')
+      return mark(sent === false ? 'skipped: no SMTP password' : 'sent')
+    },
     async (e) => {
       console.error('notify failed', e)
       await Promise.resolve(mark(`failed: ${e?.message || e}`)).catch(() => {})

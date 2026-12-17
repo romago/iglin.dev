@@ -208,7 +208,7 @@ export function portfolioGraph(projects, imageUrl) {
       '@id': `${pageUrl}#page`,
       url: pageUrl,
       name: 'Web Developer Portfolio — Selected Work',
-      description: 'Case studies of websites and apps Roman Iglin built, redesigned and made fast.',
+      description: 'Case studies of websites and apps Roman Iglin built, redesigned and sped up.',
       author: personRef,
       inLanguage: 'en',
       mainEntity: {

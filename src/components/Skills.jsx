@@ -14,7 +14,7 @@ const skillGroups = [
     items: ['Git', 'Docker', 'Webpack', 'Node.js', 'SSH', 'Linux / Apache / Nginx'],
   },
   {
-    category: 'API & Integrations',
+    category: 'APIs and integrations',
     items: ['REST API', 'JSON / XML', 'Marketo', 'GTM / GA4', 'Smartling', 'Drush'],
   },
   {

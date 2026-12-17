@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { apiEnabled, post, useTurnstile } from '../lib/api'
 import { track } from '../lib/analytics'
+import BotCheckNote from './BotCheckNote'
 import { formatPrice } from '../services/packages'
 import './Estimate.css'
 import './RequestDialog.css'
@@ -18,7 +19,8 @@ function RequestForm({ request, onClose }) {
   const isPackage = request.kind === 'package'
   const isContact = request.kind === 'contact'
   const text = copy[request.kind]
-  const { ref: turnstileRef, token, reset } = useTurnstile(isPackage ? 'order' : 'contact')
+  const turnstile = useTurnstile(isPackage ? 'order' : 'contact')
+  const { ref: turnstileRef, token, reset } = turnstile
   const [state, setState] = useState('idle') // idle | sending | sent
   const [error, setError] = useState('')
 
@@ -32,7 +34,7 @@ function RequestForm({ request, onClose }) {
       return
     }
     if (!token) {
-      setError('Please wait for the bot check to finish.')
+      setError(turnstile.notReady)
       return
     }
     setState('sending')
@@ -65,7 +67,7 @@ function RequestForm({ request, onClose }) {
         <h2 id="req-title" className="req__title">Thanks, I got it</h2>
         <p className="req__text">
           {isPackage
-            ? `I’ll email you within one business day with a couple of questions and the next steps for ${request.title}. You haven’t paid anything yet.`
+            ? `I’ll email you within one business day with a couple of questions and the next steps for ${request.title}. ${request.pkg.price === 0 ? 'No payment is required.' : 'You haven’t paid anything yet.'}`
             : 'I’ll read it and email you within one business day.'}
         </p>
         <button type="button" className="est-btn" onClick={onClose}>Close</button>
@@ -80,7 +82,7 @@ function RequestForm({ request, onClose }) {
         <h2 id="req-title" className="req__title">{request.title}</h2>
         {isPackage && (
           <p className="req__price">
-            {formatPrice(request.pkg.price)} <span>one-time · {request.pkg.days} day{request.pkg.days === 1 ? '' : 's'}</span>
+            {formatPrice(request.pkg.price)} <span>{request.pkg.price === 0 ? '· ' : 'one-time · '}Delivery in {request.pkg.days} {request.pkg.days === 1 ? 'day' : 'days'}</span>
           </p>
         )}
         {request.text && <p className="req__text">{request.text}</p>}
@@ -103,11 +105,12 @@ function RequestForm({ request, onClose }) {
           required={!isPackage}
           minLength={isPackage ? undefined : 10}
           maxLength={3000}
-          placeholder={text.placeholder}
+          placeholder={isPackage && request.pkg.price === 0 ? 'Which page should I check? Paste its URL' : text.placeholder}
         />
       </label>
       <input name="company" className="est-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {apiEnabled && <div ref={turnstileRef} className="est-turnstile" />}
+      <BotCheckNote turnstile={turnstile} />
       {error && <p className="est-error" role="alert">{error}</p>}
       <button type="submit" className="est-btn" disabled={state === 'sending'}>
         {state === 'sending' ? 'Sending…' : isContact ? 'Send message' : 'Send request'}

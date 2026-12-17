@@ -45,7 +45,7 @@ function PackageCards({ service, onRequest }) {
           <span className="svc-pkg__price">{money(p.price)}</span>
           <p className="svc-pkg__summary">{p.summary}</p>
           <span className="svc-pkg__terms">
-            <span>⏱ {p.days} day{p.days === 1 ? '' : 's'} delivery</span>
+            <span>⏱ Delivery in {p.days} {p.days === 1 ? 'day' : 'days'}</span>
             {hasRevisions && <span>↺ {p.revisions || 'No'} revision{p.revisions === 1 ? '' : 's'}</span>}
           </span>
           <ul className="svc-pkg__features">
@@ -143,7 +143,7 @@ function Offer({ page, onRequest }) {
         <div>
           <p className="svc-order__kicker">Fixed-price package</p>
           <h3 className="svc-order__name">{pkg.name}</h3>
-          <p className="svc-order__service">{service.title} · {pkg.tier} · {pkg.days} day{pkg.days === 1 ? '' : 's'} delivery</p>
+          <p className="svc-order__service">{service.title} · {pkg.tier} · Delivery in {pkg.days} {pkg.days === 1 ? 'day' : 'days'}</p>
           <p className="np-offer__text">{pkg.summary}</p>
         </div>
         <div className="np-offer__cta">
@@ -199,7 +199,7 @@ export default function NichePage({ slug }) {
             )) : (
               <>
                 <a className="est-btn" href="#pricing">See pricing</a>
-                <a className="est-btn est-btn--ghost" href="#case">See the real project ↓</a>
+                <a className="est-btn est-btn--ghost" href="#case">View case study ↓</a>
               </>
             )}
           </div>
