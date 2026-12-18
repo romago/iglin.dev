@@ -1,4 +1,3 @@
-import ContactCta from './ContactCta'
 import './Experience.css'
 
 const jobs = [
@@ -82,8 +81,6 @@ export default function Experience() {
             </div>
           ))}
         </div>
-
-        <ContactCta text="Hiring for a full-time or contract role?" label="Send me a message →" />
       </div>
     </section>
   )

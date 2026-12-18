@@ -49,8 +49,8 @@
 }
 
 .edu__period {
-  font-family: 'Courier New', monospace;
-  font-size: 0.8rem;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
   color: var(--accent);
   white-space: nowrap;
 }

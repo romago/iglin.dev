@@ -6,16 +6,6 @@
 #case, #pricing { scroll-margin-top: 40px; }
 .np-hero__title { max-width: 860px; }
 
-.np-crumbs {
-  margin-bottom: 20px;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-}
-
-.np-crumbs a { color: var(--text-secondary); }
-.np-crumbs a:hover { color: var(--accent); opacity: 1; }
-.np-crumbs > span:not([aria-current]) { margin: 0 6px; opacity: 0.5; }
-
 .np-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -83,9 +73,9 @@
   display: block;
   margin-bottom: 14px;
   color: var(--accent);
-  font-family: 'Courier New', monospace;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-family: var(--font-accent);
+  font-size: 0.85rem;
+  font-weight: 400;
 }
 
 .np-steps h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
@@ -93,11 +83,7 @@
 
 /* Pricing */
 .np-offer {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: start;
-  padding: 40px;
+  padding: 56px;
   border: 1px solid rgba(168, 255, 62, 0.35);
   border-radius: 20px;
   background:
@@ -105,22 +91,11 @@
     var(--bg-card);
 }
 
-.np-offer__text { color: var(--text-secondary); line-height: 1.7; margin-top: 12px; }
-
-.np-offer__cta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.np-offer__cta .svc-order__price { margin: 0; line-height: 1; }
-.np-offer__text { text-wrap: pretty; }
-.np-offer__alt { color: var(--text-secondary); font-size: 0.9rem; }
-/* Same size as the case study link above it */
-.np-offer__cta .est-btn { padding: 10px 22px; font-size: 0.9rem; font-weight: 600; }
-.np-offer__cta .np-offer__alt { margin-top: 12px; }
-.np-offer__alt:hover { color: var(--accent); opacity: 1; }
+.np-offer .section-title { margin-bottom: 16px; }
+.np-offer__text { max-width: 720px; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; text-wrap: pretty; }
+.np-offer__price { margin-bottom: 12px; color: var(--accent); font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+.np-offer__price span { display: inline-block; color: var(--text-secondary); font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+.np-offer__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
 /* FAQ */
 .np-faq { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
@@ -182,12 +157,12 @@
 
 @media (max-width: 900px) {
   .np-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .np-offer { grid-template-columns: 1fr; gap: 24px; }
 }
 
 @media (max-width: 600px) {
   .np-problems, .np-steps { grid-template-columns: 1fr; }
-  .np-offer { padding: 24px 20px; }
+  .np-offer { padding: 32px 20px; }
+  .np-offer__actions .est-btn { width: 100%; padding-left: 12px; padding-right: 12px; text-align: center; }
   .np-section { padding-top: 56px; padding-bottom: 56px; }
 }
 

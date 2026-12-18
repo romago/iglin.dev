@@ -2,23 +2,20 @@ import HeroArt from './HeroArt'
 import './Hero.css'
 
 export default function Hero() {
-  const startYear = 2010
-  const yearsExperience = Math.max(0, new Date().getFullYear() - startYear)
-
   return (
     <section id="hero" className="hero">
       <HeroArt />
       <div className="hero__inner">
-        <p className="hero__greeting">&bull; available for freelance projects</p>
+        <p className="hero__greeting">Based in the USA · Working nationwide</p>
         <h1>
           <span className="hero__name">Roman Iglin</span>
           <span className="hero__title">Full Stack Developer</span>
         </h1>
         <p className="hero__desc">
-          {yearsExperience}+ years of building websites and web apps from start to finish: custom WordPress and
-          Drupal themes and plugins, React interfaces, PHP back ends, API integrations like
-          QuickBooks and Marketo, and the servers they run on. I also make sites fast: one landing
-          page went from 33 to 98 in Lighthouse. Based in Woodstock, GA.
+          I build and rebuild custom WordPress and Drupal websites and React web apps for companies
+          that can’t afford a slow or broken one. Signifyd has trusted me with its corporate site
+          since 2021, and my other clients include a law firm, a wholesaler and a logistics company.
+          Design, code, integrations and servers: one senior freelance developer handles it all.
         </p>
         <div className="hero__actions">
           <a href="#projects" className="hero__btn hero__btn--primary">

@@ -156,22 +156,23 @@ export const projects = [
     summary:
       'Redesigned memphislaw.com with a new custom WordPress theme and handled technical SEO, performance and security for both of the firm’s sites.',
     bullets: [
-      'New responsive theme built on ACF flexible-content sections: homepage, service and attorney pages, call-to-action footer.',
-      'Rebuilt navigation from Search Console data and added a sticky mobile header with an always-visible click-to-call button.',
+      'New responsive theme built on ACF flexible-content sections, now running as a focused one-page site.',
+      'Sticky header with an always-visible click-to-call button on desktop and mobile.',
       'Google reviews plugin: syncs the rating from the Places API weekly and renders a crawlable reviews block instead of a third-party slider.',
       'Full SEO audit with fixes to indexing, sitemaps and caching, schema.org JSON-LD (LegalService, Person, FAQPage), and new landing pages for local searches on the bankruptcy site.',
       'Page-specific critical CSS, font loading for LCP and reserved space for late-loading forms.',
     ],
     metrics: [
-      { value: '0.59 → 0.001', label: 'Layout shift (CLS) on the contact page' },
-      { value: '5.3 → <2.5 s', label: 'Mobile LCP, filingbankruptcymemphis.com homepage' },
+      // Lighthouse medians, measured 2026-12-18
+      { value: '99', label: 'Desktop performance score, memphislaw.com homepage' },
+      { value: '1.0 s', label: 'Desktop LCP, memphislaw.com homepage' },
+      { value: '0.00', label: 'Layout shift (CLS) on both homepages' },
       { value: '80 → 100', label: 'Accessibility score, filingbankruptcymemphis.com homepage' },
-      { value: '19 → 5', label: 'Header menu items, reworked for SEO' },
     ],
     stack: ['WordPress', 'Custom theme', 'ACF Pro', 'PHP', 'WP-CLI', 'WP Rocket', 'JSON-LD', 'Search Console', 'Places API'],
     visual: {
       layout: 'browser',
-      browser: { src: memphisFull, width: 1200, height: 3488, alt: 'memphislaw.com homepage, full page', domain: 'memphislaw.com', scroll: true },
+      browser: { src: memphisFull, width: 1200, height: 4790, alt: 'memphislaw.com homepage, full page', domain: 'memphislaw.com', scroll: true },
       phone: { src: memphisMobile, width: 600, height: 5231, alt: 'memphislaw.com on a phone' },
     },
   },

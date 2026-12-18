@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react'
-import Logo from './Logo'
 import './Header.css'
 
 const navLinks = [
@@ -50,8 +49,8 @@ export default function Header({ home = '' }) {
   return (
     <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
       <div className="header__inner">
-        <a href={`${home}#hero`} className="header__logo" aria-label="Roman Iglin, home">
-          <Logo />
+        <a href={`${home}#hero`} className="header__logo" aria-label="iglin.dev, home">
+          <span className="header__logo-name">iglin</span>.dev
         </a>
 
         <nav id="site-menu" ref={navRef} className={`header__nav${menuOpen ? ' header__nav--open' : ''}`}>

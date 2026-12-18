@@ -21,8 +21,8 @@ export default function About() {
               servers to fine-tuning animations and Core Web Vitals.
             </p>
             <p>
-              I currently <strong>freelance</strong> for <strong>Signifyd</strong> (San Jose, CA) and take on
-              other projects too. Send me a link to your site and tell me what you’d like to change.
+              I take on a <strong>limited number of projects</strong> at a time, so each one gets my full
+              attention. Send me a link to your site and tell me what you’d like to change.
             </p>
             <ul className="about__highlights">
               <li>

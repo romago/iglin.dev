@@ -10,14 +10,14 @@ export const nichePages = [
     metaDescription:
       'QuickBooks Desktop integration for your website or WooCommerce store: products, prices, inventory, customers and orders sync through the Web Connector.',
     service: 'QuickBooks Desktop website integration',
-    eyebrow: 'QuickBooks Desktop integration',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Order and inventory sync',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'QuickBooks integration',
     h1: 'QuickBooks Desktop integration for your website',
     // Section headings (H2), written as searches.
     headings: {
-      problems: 'Why businesses connect their website to QuickBooks Desktop',
-      steps: 'How the QuickBooks Desktop integration works',
+      problems: 'Why connect QuickBooks to your website',
+      steps: 'How the QuickBooks Web Connector sync works',
       case: 'QuickBooks integration case study: a wholesale ordering site',
       pricing: 'QuickBooks integration cost',
       faq: 'QuickBooks Desktop integration FAQ',
@@ -48,7 +48,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Every integration is a little different',
       text: 'The price depends on what syncs, in which direction, and which website platform you use. Describe your setup and get a ballpark price in about 20 seconds, or send me a message and I’ll reply by email.',
     },
     // Questions phrased the way people search for them. [label](url) becomes a link on the page.
@@ -72,14 +71,14 @@ export const nichePages = [
     metaDescription:
       'WordPress speed optimization service for slow landing pages, Elementor included: fast on phones, with GA4, Google Ads and Meta Pixel tracking intact.',
     service: 'WordPress speed optimization',
-    eyebrow: 'Landing page speed',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Core Web Vitals and PageSpeed',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'Landing page speed',
     h1: 'WordPress speed optimization for ad landing pages',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Why your WordPress landing page is slow on phones',
-      steps: 'How my WordPress speed optimization service works',
+      steps: 'How I improve PageSpeed and Core Web Vitals',
       case: 'Landing page speed case study: a moving company',
       pricing: 'WordPress speed optimization pricing',
       faq: 'Landing page speed FAQ',
@@ -127,8 +126,8 @@ export const nichePages = [
     metaDescription:
       'Figma to WordPress conversion by a senior developer: a fast, responsive site that matches your design and is easy to edit. Fixed prices from $450.',
     service: 'Figma to WordPress conversion',
-    eyebrow: 'Design to website',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Custom theme development',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'Figma to WordPress',
     h1: 'Figma to WordPress conversion service',
     // Section headings (H2), written as searches.
@@ -201,15 +200,15 @@ export const nichePages = [
     metaDescription:
       'WordPress migration service from $120. I move your site to a new host or your own VPS, help you choose a hosting plan, and take care of DNS and SSL.',
     service: 'WordPress migration, hosting and VPS setup',
-    eyebrow: 'Migration and hosting',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Move to a new host',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'WordPress migration',
     h1: 'WordPress migration service, hosting and VPS setup',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Signs it’s time to move your WordPress site',
       compare: 'Shared hosting vs. managed WordPress hosting vs. VPS',
-      steps: 'How I migrate WordPress to a new host',
+      steps: 'How I move a WordPress site to a new server',
       case: 'WordPress migration case study: a freight company',
       pricing: 'WordPress migration cost',
       faq: 'WordPress migration and hosting FAQ',
@@ -283,14 +282,14 @@ export const nichePages = [
     metaDescription:
       'WPBakery migration service: your pages rebuilt in Gutenberg, Elementor or Beaver Builder, easy for your team to edit, with no shortcodes left behind.',
     service: 'WPBakery migration to Gutenberg, Elementor or Beaver Builder',
-    eyebrow: 'Page builder migration',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Visual Composer replacement',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'WPBakery migration',
     h1: 'WPBakery migration to Gutenberg or Elementor',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Why move off WPBakery Page Builder',
-      steps: 'How a WPBakery migration works',
+      steps: 'How I convert WPBakery pages to Gutenberg or Elementor',
       case: 'WPBakery migration case study: a logistics company',
       pricing: 'WPBakery migration cost',
       faq: 'WPBakery migration FAQ',
@@ -315,7 +314,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Priced by pages and layouts',
       text: 'The cost depends on how many pages and unique layouts your site has, and whether you also need a server move or a second language. Describe your site and get a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
@@ -339,13 +337,13 @@ export const nichePages = [
     metaDescription:
       'White-label WordPress development by a senior US-based developer: Figma to WordPress, block themes, ACF, speed and migrations, all under your agency’s brand.',
     service: 'White-label WordPress development for agencies',
-    eyebrow: 'For web agencies',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Outsourced web partner',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'White-label WordPress',
     h1: 'White-label WordPress development for agencies',
     // Section headings (H2), written as searches.
     headings: {
-      problems: 'When your agency needs white-label WordPress help',
+      problems: 'When outsourcing WordPress development makes sense',
       steps: 'How white-label WordPress development works',
       case: 'White-label case study: two healthcare websites',
       pricing: 'White-label WordPress development pricing',
@@ -394,14 +392,14 @@ export const nichePages = [
     metaDescription:
       'Drupal 7 lost official support in January 2025. My Drupal 7 migration service moves your site to Drupal 11 with content, users, files and URLs intact.',
     service: 'Drupal 7 to Drupal 11 migration',
-    eyebrow: 'Drupal 7 end of life',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'End-of-life CMS upgrade',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'Drupal 7 migration',
     h1: 'Drupal 7 to Drupal 11 migration services',
     // Section headings (H2), written as searches.
     headings: {
-      problems: 'Signs your Drupal 7 site needs a migration',
-      steps: 'Drupal 7 to Drupal 11 migration steps',
+      problems: 'Drupal 7 end of life: signs it’s time to move',
+      steps: 'How I upgrade Drupal 7 to Drupal 11',
       case: 'Drupal 7 to 11 case study: a wholesale ordering platform',
       pricing: 'Drupal 7 migration cost',
       faq: 'Drupal 7 migration FAQ',
@@ -432,7 +430,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Priced by what your site has',
       text: 'The cost depends on how many content types, custom modules and unique page layouts you have, and whether there’s a store. Describe your site and get a ballpark price in about 20 seconds, or send me a message and I’ll reply by email.',
     },
     faq: [
@@ -455,20 +452,20 @@ export const nichePages = [
     metaDescription:
       'Law firm website design and development on WordPress: custom themes, one page per practice area, LegalService schema, fast mobile pages and Google reviews.',
     service: 'Law firm website design and development',
-    eyebrow: 'Law firm websites',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'For lawyers and attorneys',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'Law firm websites',
     h1: 'Law firm website design and development',
     // Section headings (H2), written as searches.
     headings: {
-      problems: 'Common problems with law firm websites',
-      steps: 'How I design and build law firm websites',
+      problems: 'Common problems with attorney websites',
+      steps: 'How I build websites for lawyers',
       case: 'Law firm website case study: a Memphis law firm',
       pricing: 'Law firm website cost',
-      faq: 'Law firm website FAQ',
+      faq: 'Attorney website FAQ',
     },
     lead:
-      'Your website is where someone with a legal problem decides which firm to contact. I design, build and tune law firm WordPress sites so they load fast, rank for each practice area and make it easy to contact your firm from a phone.',
+      'Your website is where someone with a legal problem decides which firm to contact. I design, build and tune WordPress sites for lawyers and attorneys so they load fast, rank for each practice area and make it easy to contact your firm from a phone.',
     problems: [
       'Your bankruptcy, injury and workers’ comp pages compete with each other in Google instead of each ranking for its own searches.',
       'Pages jump around while they load, so visitors tap the wrong thing or give up on the form.',
@@ -487,7 +484,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Quoted after I look at your site',
       text: 'A full redesign, a technical SEO cleanup and a speed fix are different jobs. Tell me what you have and what isn’t working, and get a ballpark price right away. Or send me a message and I’ll reply with what I’d do first.',
     },
     faq: [
@@ -496,7 +492,7 @@ export const nichePages = [
       { q: 'What schema markup should a law firm website have?', a: 'LegalService (or Attorney) for the firm, Person for each attorney, Service for practice areas, plus FAQPage and BreadcrumbList where they fit. That’s the set I added to the [Memphis law firm sites](#case).' },
       { q: 'Why does my law firm website rank for the wrong practice area?', a: 'Usually because several pages target the same searches and split the signals between them. In the project above I rebuilt the menus from Search Console data: an 18–19 item menu became 5 header items and grouped footer menus.' },
       { q: 'How do I show Google reviews on my law firm website?', a: 'I built a small WordPress plugin that pulls the firm’s Google rating from the Places API every week and a shortcode that renders it in the page HTML, so visitors and search engines both see it. It replaced a third-party review slider.' },
-      { q: 'How fast should a law firm website load?', a: 'Google’s “good” thresholds are a Largest Contentful Paint under 2.5 seconds and a layout shift under 0.1. In the project above, the bankruptcy site’s homepage went from 5.3 seconds to under 2.5 for LCP on mobile, and layout shift on the other site’s internal pages went from 0.52–0.59 to 0.00–0.04. See how [WordPress speed optimization](/services/landing-page-speed-optimization/) works.' },
+      { q: 'How fast should a law firm website load?', a: 'Google’s “good” thresholds are a Largest Contentful Paint under 2.5 seconds and a layout shift under 0.1. In the project above, the memphislaw.com homepage shows its main content in about 1 second in a desktop Lighthouse test, with a performance score of 99, and neither site’s homepage shifts while it loads. See how [WordPress speed optimization](/services/landing-page-speed-optimization/) works.' },
       { q: 'Is my law firm website accessible?', a: 'An automated score doesn’t prove ADA compliance, but it catches common problems: contrast, link names, tap target size. The firm’s bankruptcy site went from 80 to 100 on Lighthouse accessibility after those fixes.' },
       { q: 'Do law firms need local landing pages?', a: 'If you serve several cities or neighborhoods, yes: people search for a lawyer “near me” or in their city. For the [Memphis firm](#case) I added new landing pages for local searches on its bankruptcy site, each with its own content, not copies with a city name swapped in.' },
       { q: 'Do I need a new website, or can you fix the one I have?', a: 'Often a fix is enough: structure, speed and markup. A rebuild makes sense when the theme fights every change. I tell you which one after the audit. [Describe your site](/#estimate) to get a ballpark price.' },
@@ -511,14 +507,14 @@ export const nichePages = [
     metaDescription:
       'PHP upgrade service: I move WordPress, Drupal and custom sites from PHP 5 or 7 to PHP 8, with tested fixes, backups, a rollback plan and minimal downtime.',
     service: 'PHP 8 upgrade service',
-    eyebrow: 'Legacy PHP',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Legacy code modernization',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'PHP 8 upgrade',
     h1: 'PHP 8 upgrade service for older websites',
     // Section headings (H2), written as searches.
     headings: {
-      problems: 'Signs your site needs a PHP upgrade',
-      steps: 'How I upgrade a site to PHP 8',
+      problems: 'PHP 7 end of life: signs your site needs an update',
+      steps: 'How I update your PHP version safely',
       case: 'PHP 8 upgrade case study: a live online store',
       pricing: 'PHP upgrade cost',
       faq: 'PHP 8 upgrade FAQ',
@@ -549,7 +545,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Priced by the code, not the page count',
       text: 'A small WordPress site with current plugins takes far less work than a custom PHP application. Describe the site and its hosting for a ballpark price, or email me the host’s notice and I’ll tell you what it means for you.',
     },
     faq: [
@@ -572,14 +567,14 @@ export const nichePages = [
     metaDescription:
       'Greenhouse integration for WordPress: your jobs on your own careers page, synced automatically, with team and office filters and apply links.',
     service: 'Greenhouse job board WordPress integration',
-    eyebrow: 'Greenhouse integration',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'ATS job listings sync',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'Greenhouse integration',
     h1: 'Greenhouse integration for your WordPress careers page',
     // Section headings (H2), written as searches.
     headings: {
-      problems: 'Why connect Greenhouse to your WordPress careers page',
-      steps: 'How the Greenhouse WordPress integration works',
+      problems: 'Why connect your ATS to your careers page',
+      steps: 'How the Greenhouse Job Board API works with WordPress',
       case: 'Greenhouse integration case study: the Signifyd careers site',
       pricing: 'Greenhouse WordPress integration cost',
       faq: 'Greenhouse job board integration FAQ',
@@ -610,7 +605,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Depends on the careers page you want',
       text: 'A plain synced job list is a small job; filters, office pages and custom roles add to it. Describe your careers page for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
@@ -632,13 +626,13 @@ export const nichePages = [
     metaDescription:
       'Multilingual website development on WordPress: Spanish, Portuguese and French versions with correct hreflang, translated SEO meta and safe releases.',
     service: 'Multilingual WordPress website development',
-    eyebrow: 'Multilingual sites',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Translation and localization',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'Multilingual sites',
     h1: 'Multilingual website development for WordPress',
     // Section headings (H2), written as searches.
     headings: {
-      problems: 'Common problems with multilingual WordPress sites',
+      problems: 'Common translation and hreflang problems',
       steps: 'How I build a multilingual WordPress website',
       case: 'Multilingual case study: Signifyd Mexico and Brazil',
       pricing: 'Multilingual WordPress site cost',
@@ -670,7 +664,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Priced per language and page count',
       text: 'The cost depends on the number of languages, pages and templates, and on how you get your translations to me. Describe your site and markets for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
@@ -692,14 +685,14 @@ export const nichePages = [
     metaDescription:
       'A B2B ordering portal for wholesale distributors: each store sees its own prices, sales reps order for their customers, and orders go to QuickBooks Desktop.',
     service: 'B2B wholesale ordering portal development',
-    eyebrow: 'B2B ordering portal',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Online order management',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'B2B ordering portal',
     h1: 'B2B wholesale ordering portal for distributors',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Why distributors move ordering online',
-      steps: 'How I build a B2B ordering portal',
+      steps: 'How I build a wholesale ordering system',
       case: 'B2B portal case study: a wholesale food distributor',
       pricing: 'B2B ordering portal cost',
       faq: 'B2B wholesale ordering portal FAQ',
@@ -730,7 +723,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Built around your catalog and price rules',
       text: 'The cost depends on the size of the catalog, how prices are set per customer, the staff tools you need and the accounting connection. Describe your business for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
@@ -752,13 +744,13 @@ export const nichePages = [
     metaDescription:
       'Custom CRM development: customers, leads, sales reps, orders and reports in one web-based system built for your team, connected to your site and QuickBooks.',
     service: 'Custom CRM development services',
-    eyebrow: 'Custom CRM',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Customer management software',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'Custom CRM',
     h1: 'Custom CRM development',
     headings: {
       problems: 'When an off-the-shelf CRM stops fitting',
-      steps: 'How I build a custom CRM',
+      steps: 'How I build CRM software for your business',
       case: 'Custom CRM case study: a food distributor',
       pricing: 'Custom CRM development cost',
       faq: 'Custom CRM FAQ',
@@ -789,7 +781,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Scoped to the screens you need',
       text: 'A focused CRM for one team is a different job from a full system with a customer portal, accounting sync and reports. Describe how you sell today for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
@@ -811,13 +802,13 @@ export const nichePages = [
     metaDescription:
       'A WordPress job board website where employers pay to post openings and candidates search and apply: filters, Quick Apply, employer dashboard, Stripe.',
     service: 'WordPress job board website development',
-    eyebrow: 'Job board websites',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Recruitment portals',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'Job board websites',
     h1: 'Job board website development for WordPress',
     headings: {
       problems: 'Why job boards on stock themes struggle',
-      steps: 'How I build a WordPress job board website',
+      steps: 'How I build a job portal on WordPress',
       case: 'Job board case study: a regional trades job site',
       pricing: 'WordPress job board cost',
       faq: 'WordPress job board FAQ',
@@ -842,7 +833,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Depends on what employers and candidates need',
       text: 'A free job board with simple search is a smaller project than paid postings, resumes and an employer dashboard. Describe your board for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
@@ -862,13 +852,13 @@ export const nichePages = [
     metaDescription:
       'AI automation services for websites and online stores: product descriptions, article drafts, SEO meta, translation and lead handling, all checked by you.',
     service: 'AI automation services',
-    eyebrow: 'AI automation',
-    // Last breadcrumb, on the page and in the BreadcrumbList.
+    eyebrow: 'Workflow integration',
+    // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'AI automation',
     h1: 'AI automation services for your website and online store',
     headings: {
       problems: 'Website work AI can take off your hands',
-      steps: 'How AI automation works on your website',
+      steps: 'How AI integration works on your website',
       case: 'AI automation case study: 1,700 products',
       pricing: 'AI automation cost',
       faq: 'AI automation FAQ',
@@ -893,7 +883,6 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      title: 'Priced by the job you automate',
       text: 'A one-time catalog rewrite is a smaller project than an ongoing content or translation pipeline built into your admin. Describe the work you want off your hands for a ballpark price, or send me a message and I’ll reply by email.',
     },
     faq: [
@@ -914,12 +903,12 @@ export const nichePages = [
     metaDescription:
       'Google Ads setup service for a one-time fee: conversion tracking $250, a Search campaign $450, or $900 with a landing page. You pay Google for clicks.',
     service: 'Google Ads setup service',
-    eyebrow: 'Google Ads setup',
+    eyebrow: 'PPC campaign launch',
     crumb: 'Google Ads setup',
     h1: 'Fixed-price Google Ads setup service',
     headings: {
       problems: 'Why your Google Ads aren’t converting',
-      steps: 'How the Google Ads campaign setup works',
+      steps: 'How the PPC campaign setup works',
       case: 'Google Ads setup case study: an online furniture store',
       pricing: 'Google Ads setup cost',
       faq: 'Google Ads setup FAQ',

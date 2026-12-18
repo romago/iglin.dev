@@ -16,7 +16,7 @@
 .req::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); }
 html:has(.req[open]) { overflow: hidden; }
 .req__body { display: flex; flex-direction: column; gap: 20px; padding: 32px; }
-.req__kicker { margin-bottom: 8px; color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+.req__kicker { margin-bottom: 8px; color: var(--text-secondary); font-family: var(--font-accent); font-size: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; }
 .req__title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; padding-right: 32px; }
 .req__price { margin-top: 8px; color: var(--accent); font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
 .req__price span { color: var(--text-secondary); font-size: 0.88rem; font-weight: 400; letter-spacing: 0; }
