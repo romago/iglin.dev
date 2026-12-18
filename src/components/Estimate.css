@@ -7,12 +7,6 @@
   margin: -24px 0 40px;
 }
 
-.est-intro__note {
-  display: block;
-  margin-top: 12px;
-  font-size: 0.9rem;
-}
-
 .est-badge {
   display: inline-block;
   padding: 2px 10px;
@@ -199,6 +193,20 @@
   line-height: 1.5;
   max-width: 70ch;
 }
+
+.est-ai {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.est-ai__icon { flex-shrink: 0; color: var(--accent); }
 
 .est-loading {
   color: var(--text-secondary);
