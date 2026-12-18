@@ -92,6 +92,33 @@ export function CaseStudy({ project, index, onOpen, services }) {
         </ul>
       )}
 
+      {project.gallery && (
+        <div className="pf-gallery">
+          <ul className="pf-gallery__list">
+            {project.gallery.map((shot) => (
+              <li key={shot.src} className="pf-gallery__item">
+                <button
+                  type="button"
+                  onClick={() => onOpen(shot)}
+                  aria-label={`Open screenshot: ${shot.alt}`}
+                >
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={shot.width}
+                    height={shot.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <p>{shot.caption}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="pf-gallery__note">{project.galleryNote}</p>
+        </div>
+      )}
+
       <div className="pf-project__body">
         <div className="pf-project__text">
           <p className="pf-project__role">{project.role}</p>

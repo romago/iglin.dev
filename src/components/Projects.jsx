@@ -21,6 +21,7 @@ const projectServices = {
     { slug: 'quickbooks-website-integration', label: 'QuickBooks Desktop integration' },
     { slug: 'b2b-wholesale-ordering-portal', label: 'B2B ordering portal' },
     { slug: 'custom-crm-development', label: 'Custom CRM' },
+    { slug: 'drupal-7-migration', label: 'Drupal 7 to 11 migration' },
     { slug: 'legacy-php-upgrade', label: 'PHP 8 upgrade' },
   ],
 }

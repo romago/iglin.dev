@@ -6,6 +6,9 @@ import flsFull from './shots/fls-full.webp'
 import flsMobile from './shots/fls-mobile.webp'
 import araksHome from './shots/araks-home-full.webp'
 import araksCatalog from './shots/araks-catalog-mobile.webp'
+import araksAdminSales from './shots/araks-admin-sales.webp'
+import araksAdminDashboard from './shots/araks-admin-dashboard.webp'
+import araksAdminCatalog from './shots/araks-admin-catalog.webp'
 import memphisFull from './shots/memphislaw-full.webp'
 import memphisMobile from './shots/memphislaw-mobile.webp'
 import mxFull from './shots/signifyd-mx-full.webp'
@@ -92,28 +95,51 @@ export const projects = [
     period: '2017 — 2026',
     url: 'https://araks.org',
     summary:
-      'A B2B ordering platform with a built-in CRM on Drupal Commerce, migrated from Drupal 7 to Drupal 11 in November 2026: stores order from a catalog of about 1,700 products at their own prices, sales reps order for their stores, and staff manage leads, customers, vendors and sales in one system. It runs on a DigitalOcean server I set up and maintain. I built the QuickBooks Desktop integration from scratch and made the catalog, the ordering flow and the server fast and reliable.',
+      'A B2B ordering platform with a built-in CRM for a wholesale food distributor. In November 2026 I moved it from Drupal 7 to Drupal 11 and redesigned it. Stores order from a catalog of about 1,700 products at their own prices, sales reps order for their stores, and staff run leads, customers, vendors, products and sales in one system, synced with QuickBooks Desktop. It runs on a DigitalOcean server I set up and maintain.',
     bullets: [
       'Migration from Drupal 7 / Commerce 1 to Drupal 11 / Commerce 3: products, customers and about 19,000 orders moved with the Migrate API, an incremental sync with automated reconciliation for a staged cutover, and every custom module rewritten.',
+      'Redesign of the public site and the ordering flow: new homepage, catalog and contact page, and an order sheet that works on phones, iPads and older browsers.',
       'Hand-written QuickBooks Web Connector (SOAP / qbXML) endpoint: hourly price and inventory sync for ~7,500 items, customer sync and automatic export of web orders, replacing manual CSV exchange.',
-      'CRM for the sales team: customer accounts with their own price levels, sales reps ordering for their stores, vendor accounts for restocking orders, wholesale leads with approval and one-time price-list links, branded customer emails with a send log, a live panel of signed-in customers with open cart totals, and a sales dashboard (sales by year, top customers, sales by rep).',
-      'Catalog: custom Drupal Views cache for per-customer price lists, a stale-while-revalidate public catalog rebuilt in the background with a render lock, and an index-based search that also matches item codes.',
-      'Core Web Vitals: deferred the analytics tag until interaction, server-rendered the mobile brand carousel, self-hosted fonts and jQuery, WebP with srcset and lazy loading for 1,700 catalog photos.',
-      'Technical SEO: clean URLs with ~3,900 automatic 301 redirects, XML sitemap and schema.org JSON-LD; Google Search impressions +98% the month after.',
-      'AI catalog module on the Gemini API that rewrote raw item names into clean product titles and descriptions.',
-      'Set up and run the production server on a DigitalOcean droplet: LAMP on Ubuntu behind Nginx, HestiaCP, Let’s Encrypt, HTTP/2 and TLS 1.3, tuned PHP-FPM and MariaDB.',
-      'Migrated production from PHP 7.4 to 8.5 (+38% throughput) with scripted backup and rollback and 12 seconds of maintenance mode; added encrypted off-site backups with a tested restore.',
+      'CRM for the sales team: customer accounts with their own price levels, leads with approval and one-time price-list links, branded emails with a send log, and a live panel of signed-in customers with open cart totals. Each rep sees only their own customers’ orders.',
+      'Staff dashboard: who is online, QuickBooks sync status, and a sales overview that shows each rep who owes money, who left an order unsent and who is due for a call.',
+      'Catalog admin: one screen to upload and check product photos, set product and category deals and run the weekly special, plus a Gemini AI module that rewrote raw item names into clean titles and descriptions.',
+      'Speed and technical SEO: WebP photos in three sizes with lazy loading, self-hosted fonts, deferred analytics, thousands of automatic 301 redirects, XML sitemap and schema.org JSON-LD.',
+      'Production server on a DigitalOcean droplet: Ubuntu, Nginx, Apache, PHP 8.5 and MariaDB, tuned end to end, with HTTP/2, TLS 1.3 and encrypted off-site backups with a tested restore.',
     ],
+    gallery: [
+      {
+        src: araksAdminSales,
+        width: 1600,
+        height: 1000,
+        alt: 'Araks Foods staff dashboard: sales overview by rep with balances, open orders and customers to call',
+        caption: 'Sales overview: balances, unsent orders and who to call next',
+      },
+      {
+        src: araksAdminDashboard,
+        width: 1600,
+        height: 1000,
+        alt: 'Araks Foods staff dashboard: customers online, QuickBooks sync status and shortcuts',
+        caption: 'Who is online right now and the hourly QuickBooks sync',
+      },
+      {
+        src: araksAdminCatalog,
+        width: 1600,
+        height: 1000,
+        alt: 'Araks Foods catalog admin: products with prices, stock and deal badges',
+        caption: 'Catalog admin: stock, prices and deals edited on the product cards',
+      },
+    ],
+    galleryNote: 'Staff screens, shown with sample data.',
     metrics: [
-      { value: '60 → 93–99', label: 'Homepage mobile PageSpeed score (LCP 12.2 → 2.0 s)' },
-      { value: '16.8 → 2.1 s', label: 'Catalog page load on a phone over 4G' },
-      { value: '547 → 41 ms', label: 'Catalog search across 1,700 products' },
-      { value: '7–13 → 0.5 s', label: 'Signed-in checkout server response' },
+      { value: '60 → 95–100', label: 'Homepage mobile PageSpeed score' },
+      { value: '12.2 → 1.3 s', label: 'Homepage main content on a phone (LCP, median of 3 runs)' },
+      { value: '19,000', label: 'Orders moved from Drupal 7 to Drupal 11' },
+      { value: '7,500', label: 'Items with prices and stock synced hourly from QuickBooks' },
     ],
     stack: ['Drupal 11', 'Drupal Commerce', 'Migrate API', 'PHP 8.5', 'MariaDB', 'QuickBooks qbXML', 'SOAP', 'Gemini API', 'DigitalOcean', 'Nginx', 'Apache', 'HestiaCP'],
     visual: {
       layout: 'browser',
-      browser: { src: araksHome, width: 1200, height: 2999, alt: 'Araks homepage, full page', domain: 'araks.org', scroll: true },
+      browser: { src: araksHome, width: 1200, height: 3348, alt: 'Araks homepage, full page', domain: 'araks.org', scroll: true },
       phone: { src: araksCatalog, width: 600, height: 5231, alt: 'Araks wholesale catalog on a phone' },
     },
   },
