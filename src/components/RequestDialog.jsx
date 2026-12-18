@@ -7,11 +7,11 @@ import './Estimate.css'
 import './RequestDialog.css'
 
 // What the form asks for, by request.kind: a package (email is enough), a project on a service page, or a
-// general message, where the sender may be a recruiter, so it also asks for a name.
+// general message, which also asks for a name.
 const copy = {
   package: { kicker: 'Your package', placeholder: 'Your website, or any questions', note: 'You don’t pay anything now. I’ll reply by email within one business day.' },
   project: { kicker: 'Your project', placeholder: 'Your website, what you need, and a deadline if you have one', note: 'No obligation. I’ll reply by email within one business day.' },
-  contact: { kicker: 'Contact', placeholder: 'Your project, the role or your question', note: 'I’ll reply by email within one business day.' },
+  contact: { placeholder: 'Your goals, current website and timeline', note: 'I’ll reply by email within one business day.' },
 }
 
 // Mounted only while the dialog is open, so every opening starts clean and Turnstile loads on demand.
@@ -78,7 +78,7 @@ function RequestForm({ request, onClose }) {
   return (
     <form className="req__body" onSubmit={submit}>
       <div>
-        <p className="req__kicker">{text.kicker}</p>
+        {text.kicker && <p className="req__kicker">{text.kicker}</p>}
         <h2 id="req-title" className="req__title">{request.title}</h2>
         {isPackage && (
           <p className="req__price">

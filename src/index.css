@@ -1,3 +1,5 @@
+@import './fonts/fonts.css';
+
 /* ── Variables ── */
 :root {
   --bg-primary: #0a0a0a;
@@ -7,7 +9,9 @@
   --accent-2: #ff6b35;
   --accent-dim: rgba(168, 255, 62, 0.1);
   --text-primary: #f2f2f2;
-  --text-secondary: #8a8a8a;
+  --text-secondary: #c8c8c8;
+  --text-muted: #9c9c9c; /* large headings only: the dimmed second line */
+  --font-accent: 'Unbounded', 'Inter', system-ui, sans-serif; /* eyebrows, dates, small numbers; the visit counter alone uses Doto */
   --border: rgba(255, 255, 255, 0.07);
   --radius: 12px;
   --transition: 0.3s ease;
@@ -17,6 +21,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+
+button, input, textarea, select { font-family: inherit; }
 
 /* ── Reset ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

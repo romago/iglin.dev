@@ -131,42 +131,41 @@ function Offer({ page, onRequest }) {
   if (offer.kind === 'packages') {
     return (
       <>
+        <h2 className="section-title np-title--center">{heading(page.headings.pricing)}</h2>
         <Packages groups={offer.groups} onRequest={onRequest} />
         {offer.notes.map((n) => <p key={n} className="np-fineprint">{rich(n)}</p>)}
       </>
     )
   }
+  const title = <h2 className="section-title">{heading(page.headings.pricing)}</h2>
   if (offer.kind === 'package') {
     const { service, pkg } = findPackage(offer.service, offer.package)
     return (
       <div className="np-offer">
-        <div>
-          <p className="svc-order__kicker">Fixed-price package</p>
-          <h3 className="svc-order__name">{pkg.name}</h3>
-          <p className="svc-order__service">{service.title} · {pkg.tier} · Delivery in {pkg.days} {pkg.days === 1 ? 'day' : 'days'}</p>
-          <p className="np-offer__text">{pkg.summary}</p>
-        </div>
-        <div className="np-offer__cta">
-          <p className="svc-order__price">{money(pkg.price)}</p>
+        {title}
+        <p className="np-offer__price">{money(pkg.price)} <span>fixed price · delivery in {pkg.days} {pkg.days === 1 ? 'day' : 'days'}</span></p>
+        <p className="np-offer__text">{pkg.summary}</p>
+        <div className="np-offer__actions">
           <button type="button" className="est-btn" onClick={() => onRequest(packageRequest(service, pkg))} aria-haspopup="dialog">Get started →</button>
-          <a className="np-offer__alt" href="/#estimate">Need something else? Get an instant AI estimate</a>
+          <EstimateButton />
         </div>
       </div>
     )
   }
   return (
     <div className="np-offer">
-      <div>
-        <p className="svc-order__kicker">Pricing</p>
-        <h3 className="svc-order__name">{offer.title}</h3>
-        <p className="np-offer__text">{offer.text}</p>
-      </div>
-      <div className="np-offer__cta">
+      {title}
+      <p className="np-offer__text">{offer.text}</p>
+      <div className="np-offer__actions">
         <button type="button" className="est-btn" onClick={() => onRequest(projectRequest(page))} aria-haspopup="dialog">Tell me about your project →</button>
-        <a className="np-offer__alt" href="/#estimate" onClick={() => track('np_cta', { cta: 'estimate' })}>or get an instant AI estimate</a>
+        <EstimateButton />
       </div>
     </div>
   )
+}
+
+function EstimateButton() {
+  return <a className="est-btn est-btn--ghost" href="/#estimate" onClick={() => track('np_cta', { cta: 'estimate' })}>Get an instant AI estimate</a>
 }
 
 export default function NichePage({ slug }) {
@@ -187,9 +186,6 @@ export default function NichePage({ slug }) {
       <main>
         <section className="svc-hero np-hero">
           <HeroArt />
-          <nav className="np-crumbs" aria-label="Breadcrumb">
-            <a href="/">Home</a> <span>/</span> <a href="/services/">Services</a> <span>/</span> <span aria-current="page">{page.crumb}</span>
-          </nav>
           <p className="hero__greeting">&bull; {page.eyebrow}</p>
           <h1 className="svc-hero__title np-hero__title">{heading(page.h1, 16)}</h1>
           <p className="svc-hero__desc">{page.lead}</p>
@@ -208,7 +204,6 @@ export default function NichePage({ slug }) {
         {/* Prices come right after the hero: that is what visitors look for first. */}
         <section id="pricing" className="np-band">
           <div className="section np-section">
-            <h2 className={`section-title${page.offer.kind === 'packages' ? ' np-title--center' : ''}`}>{heading(page.headings.pricing)}</h2>
             <Offer page={page} onRequest={openRequest} />
           </div>
         </section>

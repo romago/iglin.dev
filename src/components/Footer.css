@@ -1,143 +1,94 @@
-/* No background or lines: the tags and the credit sit on the page itself. */
+/* Site footer: four columns of links and the bottom line; stacked sections on narrow screens. */
 .footer {
-  padding-top: 24px;
+  --footer-line: #2c2c2c;
+  --footer-link: #c4c4c4;
+  --footer-muted: #a8a8a8;
+  border-top: 1px solid var(--footer-line);
 }
 
-/* Services marquee: one line of tags moving slowly to the left, faded at both edges. */
-.footer__tags {
-  padding: 28px 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 24px 26px;
 }
 
-.footer__track {
+.footer ul { list-style: none; }
+.footer a { color: var(--footer-link); transition: color 0.2s ease; }
+.footer a:hover { color: var(--text-primary); opacity: 1; }
+.footer a:focus-visible,
+.footer__copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* Read aloud only */
+.footer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Columns ── */
+.footer__columns {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  column-gap: 32px;
+}
+
+/* Custom development takes two of the four columns */
+.footer__group--custom { display: grid; grid-column: span 2; grid-template-columns: subgrid; align-content: start; }
+.footer__group--custom > * { grid-column: 1 / -1; }
+
+.footer__label {
   display: flex;
-  width: max-content;
-  animation: footer-marquee 120s linear infinite;
-}
-
-.footer__tags:hover .footer__track,
-.footer__tags:focus-within .footer__track {
-  animation-play-state: paused;
-}
-
-.footer__tagset {
-  display: flex;
-  gap: 10px;
-  padding-right: 10px;
-  list-style: none;
-}
-
-.footer__tag {
-  display: inline-block;
-  padding: 8px 16px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  white-space: nowrap;
-  color: var(--text-secondary);
-  transition: color var(--transition), border-color var(--transition), background var(--transition);
-}
-
-.footer__tag:hover,
-.footer__tag:focus-visible {
-  color: var(--accent);
-  border-color: rgba(168, 255, 62, 0.4);
-  background: var(--accent-dim);
-}
-
-.footer__tag--hot {
-  color: var(--accent);
-  border-color: rgba(168, 255, 62, 0.25);
-}
-
-/* Three sets in the track: moving by one set (a third) loops without a seam. */
-@keyframes footer-marquee {
-  to { transform: translateX(-33.3333%); }
-}
-
-/* Reduced motion: a still, centered cloud of the tags instead of a moving line. */
-@media (prefers-reduced-motion: reduce) {
-  .footer__tags {
-    -webkit-mask-image: none;
-    mask-image: none;
-    padding: 28px 24px;
-  }
-
-  .footer__track {
-    width: auto;
-    animation: none;
-  }
-
-  .footer__tagset {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-right: 0;
-  }
-
-  .footer__tagset[aria-hidden] {
-    display: none;
-  }
-}
-
-/* Email and profiles */
-.footer__contacts {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px 32px;
-  padding: 20px 24px 24px;
-}
-
-.footer__contact {
-  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 0;
+  gap: 8px;
+  margin-bottom: 11px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.footer__label::before { content: ''; width: 2px; height: 14px; background: var(--accent); }
+
+/* The padding doubles as the gap between links, so the whole row is clickable */
+.footer__columns a { display: inline-block; padding: 4px 0; font-size: 0.9375rem; line-height: 24px; }
+
+.footer__custom {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+}
+
+.footer__email { position: relative; display: flex; align-items: center; }
+
+.footer__copy {
+  display: inline-flex;
+  padding: 8px;
   border: 0;
   background: none;
-  color: var(--text-secondary);
-  font: inherit;
-  font-size: 0.9rem;
+  color: var(--footer-link);
   cursor: pointer;
-  transition: color var(--transition);
+  transition: color 0.2s ease;
 }
 
-.footer__contact svg { flex-shrink: 0; color: var(--accent); }
-.footer__contact:hover, .footer__contact:focus-visible { color: var(--text-primary); opacity: 1; }
-.footer__copy-hint { min-width: 4.2em; color: var(--accent); font-size: 0.8rem; font-weight: 600; text-align: left; }
+.footer__copy:hover { color: var(--accent); }
 
-/* Bottom row: credit, copyright and today's visits. */
+/* ── Bottom line ── */
 .footer__bottom {
-  position: relative;
-  padding: 12px 24px 28px;
-  text-align: center;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--footer-line);
+  color: var(--footer-muted);
+  font-size: 0.8125rem;
+  line-height: 20px;
 }
 
-.footer__bottom p {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.footer__bottom a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* Visits today: a bold number on the right, no label. */
 .footer__visits {
-  position: absolute;
-  right: 28px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: 'Doto', 'Inter', monospace;
+  margin-block: -5px;
   color: var(--accent);
+  font-family: 'Doto', 'Inter', monospace;
   font-size: 2.6rem;
   font-weight: 900;
   line-height: 1;
@@ -148,29 +99,33 @@
   animation: footer-visits-in 0.6s ease backwards;
 }
 
-.footer__visits:hover {
-  opacity: 0.85;
-}
-
-/* On phones the text moves left so the number keeps its place on the right without overlapping it. */
-@media (max-width: 600px) {
-  .footer__contacts {
-    display: grid;
-    justify-content: start;
-    gap: 10px;
-  }
-
-  .footer__bottom {
-    text-align: left;
-    padding-right: 96px;
-  }
-
-  .footer__visits {
-    right: 24px;
-    font-size: 2.2rem;
-  }
-}
+.footer__visits:hover { opacity: 0.85; }
 
 @keyframes footer-visits-in {
   from { opacity: 0; }
+}
+
+/* Four columns no longer fit: sections stack, each with its links in two columns */
+@media (max-width: 1019px) {
+  .footer__inner { padding-block: 26px 24px; }
+
+  .footer__columns { display: block; }
+  .footer__group { display: block; margin-top: 20px; padding-top: 24px; border-top: 1px solid var(--footer-line); }
+  .footer__group:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+  .footer__label { margin-bottom: 8px; }
+  .footer__columns a { font-size: 0.875rem; line-height: 22px; }
+
+  .footer__columns ul { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 16px; }
+  .footer__useful { grid-template-rows: repeat(3, auto); grid-auto-flow: column; }
+
+  .footer__bottom { margin-top: 20px; }
+}
+
+@media (max-width: 600px) {
+  .footer__visits { font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer *, .footer__visits { animation: none; transition: none; }
 }

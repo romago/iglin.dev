@@ -10,16 +10,13 @@
 }
 
 .hero__greeting {
-  display: inline-block;
-  color: var(--accent);
-  background: var(--accent-dim);
-  border: 1px solid rgba(168, 255, 62, 0.3);
+  color: var(--text-secondary);
+  font-family: var(--font-accent);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 6px 14px;
-  border-radius: 100px;
   margin-bottom: 24px;
 }
 
@@ -39,7 +36,7 @@
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   margin-bottom: 28px;
 }
 
@@ -163,5 +160,13 @@
     width: 380px;
     transform: none;
     opacity: 0.5;
+  }
+}
+
+/* Keep the eyebrow on one line on phones. */
+@media (max-width: 480px) {
+  .hero__greeting {
+    font-size: clamp(0.5625rem, 2.95vw, 0.75rem);
+    letter-spacing: 0.04em;
   }
 }

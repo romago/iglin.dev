@@ -1,6 +1,6 @@
 #about {
   position: relative;
-  /* WebP sized for the section; the 70% dark overlay hides any softness. Phones get the smaller file. */
+  /* WebP sized for the section; the 78% dark overlay hides any softness. Phones get the smaller file. */
   background-image: url('../assets/roman-bg-2000.webp');
   background-size: cover;
   background-position: center;
@@ -18,7 +18,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.78);
   z-index: 1;
 }
 
@@ -33,7 +33,7 @@
 }
 
 .about__text p {
-  color: var(--text-secondary);
+  color: var(--text-primary);
   margin-bottom: 20px;
   font-size: 1rem;
   line-height: 1.8;
@@ -50,7 +50,7 @@
 }
 
 .about__highlights li {
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 0.9rem;
   display: flex;
   gap: 8px;
@@ -73,7 +73,7 @@
 }
 
 .about__partner {
-  color: var(--text-secondary);
+  color: var(--text-primary);
   border-bottom: 1px solid rgba(168, 255, 62, 0.35);
   transition: color var(--transition), border-color var(--transition);
 }

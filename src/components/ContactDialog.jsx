@@ -5,8 +5,8 @@ import RequestDialog from './RequestDialog'
 const HASH = '#contact'
 const request = {
   kind: 'contact',
-  title: 'Get in touch',
-  text: 'Freelance project, full-time role or just a question? Send me a message.',
+  title: 'Tell me about your project',
+  text: 'You’ll work directly with me, from the first message to launch.',
 }
 
 const subscribe = (onChange) => {

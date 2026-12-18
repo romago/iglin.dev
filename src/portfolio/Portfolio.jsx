@@ -1,13 +1,10 @@
 import { useState, useEffect } from 'react'
-import Logo from '../components/Logo'
 import HeroArt from '../components/HeroArt'
 import { track } from '../lib/analytics'
 import { portfolioGraph, toJsonLd } from '../seo/schema'
 import { projects, earlier } from './projects'
 import { CaseStudy, Lightbox } from './CaseStudy'
-import '../components/Header.css'
 import '../components/Hero.css'
-import '../components/Footer.css'
 import './Portfolio.css'
 
 const skills = [
@@ -15,30 +12,6 @@ const skills = [
   'HTML / CSS / Sass', 'MySQL / MariaDB', 'REST & SOAP APIs', 'Core Web Vitals', 'Technical SEO',
   'GA4 / GTM', 'Linux / Nginx', 'DigitalOcean', 'WP Engine', 'WP-CLI', 'Puppeteer',
 ]
-
-function Header() {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  return (
-    <header className={`header${scrolled ? ' header--scrolled' : ''}`}>
-      <div className="header__inner">
-        <a href="#top" className="header__logo" aria-label="Back to top">
-          <Logo />
-        </a>
-        <nav className="pf-header__nav">
-          <a href="#work" className="header__link pf-header__link">Case studies</a>
-          <a href="#earlier" className="header__link pf-header__link">Earlier work</a>
-        </nav>
-      </div>
-    </header>
-  )
-}
 
 export default function Portfolio() {
   const [openShot, setOpenShot] = useState(null)
@@ -69,7 +42,6 @@ export default function Portfolio() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: toJsonLd(portfolioGraph(projects, (src) => new URL(src, 'https://portfolio.iglin.dev/').href)) }}
       />
-      <Header />
       <main id="top">
         <section className="pf-hero">
           <HeroArt />
@@ -130,10 +102,10 @@ export default function Portfolio() {
         </section>
       </main>
 
-      {/* No links on the portfolio: it only gets the bottom row's look, not the site's link footer. */}
-      <footer className="footer__bottom">
+      {/* No links on the portfolio: it has its own plain footer, not the site's. */}
+      <footer className="pf-footer">
         <p>All projects shown are my own work. Screenshots of the live sites, {new Date().getFullYear()}.</p>
-        <p className="footer__copy">© {new Date().getFullYear()} Web Developer Portfolio</p>
+        <p>© {new Date().getFullYear()} Web Developer Portfolio</p>
       </footer>
 
       <Lightbox shot={openShot} onClose={() => setOpenShot(null)} />

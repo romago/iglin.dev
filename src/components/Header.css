@@ -24,11 +24,19 @@
 }
 
 .header--scrolled .header__inner { padding: 12px 24px; }
+
 .header__logo {
+  display: flex;
+  align-items: center;
   height: 52px;
+  color: var(--text-primary);
+  font-family: var(--font-accent);
+  font-size: 1rem;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
-.header__logo span { color: var(--accent); }
+.header__logo-name { color: var(--accent); }
 
 .header__nav {
   display: flex;

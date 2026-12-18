@@ -33,7 +33,7 @@
   margin-top: 4px;
   position: relative;
   z-index: 1;
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 10px rgba(168, 255, 62, 0.3);
 }
 
 .exp__content {
@@ -80,7 +80,7 @@
   border-radius: 20px;
   background: var(--accent-dim);
   color: var(--accent);
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  border: 1px solid rgba(168, 255, 62, 0.3);
 }
 
 .exp__company {
@@ -92,8 +92,8 @@
 .exp__company span { color: var(--accent); margin: 0 4px; }
 
 .exp__period {
-  font-family: 'Courier New', monospace;
-  font-size: 0.8rem;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
   color: var(--text-secondary);
   white-space: nowrap;
 }

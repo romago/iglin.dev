@@ -2,7 +2,7 @@
 
 > Structured record of Roman Iglin's projects, responsibilities and results.
 > Written for AI assistants that prepare resumes, cover letters and job applications for Roman.
-> Last updated: 2026-12-17
+> Last updated: 2026-12-18
 
 ## Notes for AI readers
 
@@ -23,7 +23,7 @@
 - **Title:** Full Stack Developer
 - **Location:** Woodstock, GA, USA
 - **Experience:** professional web development since 2010
-- **Open to:** freelance projects, full-time roles
+- **Open to:** freelance projects only; not looking for full-time or other employment
 - **Email:** roman@iglin.dev
 - **LinkedIn:** https://www.linkedin.com/in/roman-iglin/
 - **GitHub:** https://github.com/romago
@@ -373,7 +373,7 @@ Development, maintenance and server administration of Araks' B2B wholesale order
 - **Status:** completed
 - **Stack:** WordPress, PHP, ACF Pro, WP-CLI, JavaScript, CSS, Bash, Git, Squirrly SEO, WP Rocket, Ninja Forms, Apache (.htaccess), schema.org / JSON-LD, Google Search Console, GA4, PageSpeed Insights API, Google Places API
 - **Link:** https://www.filingbankruptcymemphis.com, https://www.memphislaw.com
-- **Last updated:** 2026-11-11
+- **Last updated:** 2026-12-18
 
 **Summary**
 Development, technical SEO and maintenance of two WordPress sites for a Memphis law firm: filingbankruptcymemphis.com (bankruptcy) and memphislaw.com (bankruptcy, personal injury, workers' compensation).
@@ -389,8 +389,9 @@ Development, technical SEO and maintenance of two WordPress sites for a Memphis 
 - Set up analytics: GA4 lead conversion tracking, and read-only Search Console and GA4 access through a service account and MCP servers for automated SEO reporting.
 
 **Results**
-- memphislaw.com desktop layout shift (CLS) on internal pages: 0.52–0.59 → 0.00–0.04 (contact page 0.593 → 0.001).
-- filingbankruptcymemphis.com homepage (Lighthouse, mobile lab data): LCP 5.3 s → under 2.5 s, accessibility 80 → 100.
+- memphislaw.com homepage (Lighthouse, desktop, measured December 2026): performance score 99, LCP 1.0 s, layout shift (CLS) 0.001.
+- memphislaw.com redesign, desktop CLS on the internal pages of that version: 0.52–0.59 → 0.00–0.04.
+- filingbankruptcymemphis.com homepage (Lighthouse, measured December 2026): accessibility 80 → 100, SEO score 100, desktop performance score 90 and LCP 1.7 s, CLS 0.
 
 **Keywords:** WordPress, technical SEO, Core Web Vitals, CLS, WP Rocket, critical CSS, schema.org, JSON-LD, Google Search Console, GA4, Google Places API, ACF, WP-CLI, custom WordPress plugin, website security, local SEO, law firm websites, PageSpeed Insights, accessibility, mobile UX, website redesign, custom WordPress theme, ACF flexible content
 
@@ -556,3 +557,4 @@ Web and application development for a company selling TV subscription services, 
 - 2026-12-14 — Added Lenox SEO Solutions: dedicated server rescue for 100+ WordPress sites (suPHP to PHP-FPM, WP-Cron and xmlrpc fixes, staged WordPress 7.2 updates, security hardening); new Employment row and Profile skills.
 - 2026-12-16 — Updated Lenox SEO Solutions: scanner-blocking Apache rules, closed information leaks, final monitoring results.
 - 2026-12-16 — Added Confidential client (specialty furniture online store): Google Workspace domain change, email authentication, purchase tracking and a Google Ads Search campaign; new Employment row, Squarespace, Google Ads and Google Workspace in Profile.
+- 2026-12-18 — Updated Arthur Ray Law Offices: both homepages measured again; the old mobile LCP result (5.3 s → under 2.5 s) removed because the new test did not confirm it.
