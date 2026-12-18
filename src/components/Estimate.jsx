@@ -194,10 +194,6 @@ export default function Estimate() {
         <h2 className="section-title">Quick Estimate</h2>
         <p className="est-intro">
           Describe your project and get a ballpark price, hours and timeline in about 20 seconds.
-          <span className="est-intro__note">
-            <span className="est-badge">✦ AI</span> This AI estimate uses my past projects and rates.
-            I’ll confirm the price after reviewing the scope.
-          </span>
         </p>
 
         <form ref={formRef} className={`est-form${result ? ' est-form--done' : ''}`} onSubmit={submit} hidden={Boolean(result)}>
@@ -254,10 +250,13 @@ export default function Estimate() {
               {loading ? 'Estimating…' : enabled ? 'Get my estimate →' : 'Email this to Roman →'}
             </button>
           </div>
-          <p className="est-privacy">
-            AI reads your description to make the estimate. I keep a copy of the request and the estimate,
-            even if you don’t leave an email. Please leave out passwords and confidential details.
-          </p>
+          <div className="est-ai">
+            <span className="est-ai__icon" aria-hidden="true">✦</span>
+            <p>
+              AI reads your description and makes the estimate from my past projects and rates. I’ll confirm the
+              price after reviewing the scope.
+            </p>
+          </div>
           {loading && <p className="est-loading">Reading your description and breaking it into tasks…</p>}
           <BotCheckNote turnstile={turnstile} />
           {error && <p className="est-error" role="alert">{error}</p>}
