@@ -162,10 +162,8 @@
 }
 
 .pf-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px 24px 28px;
+  background: var(--bg-secondary); /* same as the last section */
+  padding: 0 24px 28px;
   text-align: center;
 }
 

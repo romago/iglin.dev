@@ -45,7 +45,7 @@ export default function Portfolio() {
       <main id="top">
         <section className="pf-hero">
           <HeroArt />
-          <p className="hero__greeting">&bull; Portfolio</p>
+          <p className="hero__greeting">Roman Iglin &middot; Portfolio</p>
           <h1 className="pf-hero__title">
             Websites I&rsquo;ve built, redesigned <span>and made fast.</span>
           </h1>
@@ -104,8 +104,7 @@ export default function Portfolio() {
 
       {/* No links on the portfolio: it has its own plain footer, not the site's. */}
       <footer className="pf-footer">
-        <p>All projects shown are my own work. Screenshots of the live sites, {new Date().getFullYear()}.</p>
-        <p>© {new Date().getFullYear()} Web Developer Portfolio</p>
+        <p>© {new Date().getFullYear()} Roman Iglin</p>
       </footer>
 
       <Lightbox shot={openShot} onClose={() => setOpenShot(null)} />
