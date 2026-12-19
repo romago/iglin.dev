@@ -1,56 +1,85 @@
-import { useState } from 'react'
 import { projects } from '../portfolio/projects'
-import { CaseStudy, Lightbox } from '../portfolio/CaseStudy'
+import signifydDesktop from './shots/signifyd-desktop.webp'
+import signifydPhone from './shots/signifyd-phone.webp'
+import peopleMoversDesktop from './shots/people-movers-desktop.webp'
+import peopleMoversPhone from './shots/people-movers-phone.webp'
+import araksDesktop from './shots/araks-desktop.webp'
+import araksPhone from './shots/araks-phone.webp'
 import './Projects.css'
 
-// The strongest case studies from portfolio.iglin.dev; the rest live there.
-const featuredIds = ['signifyd', 'people-movers', 'araks']
-const featured = featuredIds.map((id) => projects.find((p) => p.id === id))
+const PORTFOLIO = 'https://portfolio.iglin.dev'
 
-// Service pages that come from each project. Only the main site shows them; the portfolio has no links to it.
-const projectServices = {
-  signifyd: [
-    { slug: 'greenhouse-wordpress-integration', label: 'Greenhouse integration' },
-    { slug: 'multilingual-wordpress-sites', label: 'Multilingual WordPress' },
-  ],
-  'people-movers': [
-    { slug: 'landing-page-speed-optimization', label: 'WordPress speed optimization' },
-    { slug: 'google-ads-setup', label: 'Google Ads setup' },
-  ],
-  araks: [
-    { slug: 'quickbooks-website-integration', label: 'QuickBooks Desktop integration' },
-    { slug: 'b2b-wholesale-ordering-portal', label: 'B2B ordering portal' },
-    { slug: 'custom-crm-development', label: 'Custom CRM' },
-    { slug: 'drupal-7-migration', label: 'Drupal 7 to 11 migration' },
-    { slug: 'legacy-php-upgrade', label: 'PHP 8 upgrade' },
-  ],
+// The strongest case studies from portfolio.iglin.dev, as short cards; the id is the anchor of the case there.
+// Shots are small top crops of src/portfolio/shots. Labels are shorter than in the portfolio, in the order of its metrics.
+const cards = [
+  {
+    id: 'signifyd',
+    desktop: signifydDesktop,
+    phone: signifydPhone,
+    labels: ['Lighthouse performance score', 'of continuous engagement'],
+  },
+  {
+    id: 'people-movers',
+    desktop: peopleMoversDesktop,
+    phone: peopleMoversPhone,
+    labels: ['Lighthouse mobile performance, ad landing page', 'landing page weight'],
+  },
+  {
+    id: 'araks',
+    desktop: araksDesktop,
+    phone: araksPhone,
+    labels: ['homepage mobile PageSpeed score', 'homepage main content on a phone'],
+  },
+].map((card) => ({ ...card, project: projects.find((p) => p.id === card.id) }))
+
+function WorkCard({ id, desktop, phone, labels, project }) {
+  return (
+    <a className="work-card" href={`${PORTFOLIO}/#${id}`} target="_blank" rel="noopener noreferrer">
+      <div className="work-card__visual" aria-hidden="true">
+        <div className="work-card__devices">
+          <div className="work-card__monitor">
+            <img src={desktop} alt="" width="756" height="510" loading="lazy" />
+          </div>
+          <div className="work-card__phone">
+            <img src={phone} alt="" width="240" height="504" loading="lazy" />
+          </div>
+        </div>
+      </div>
+      <div className="work-card__text">
+        <h3>{project.title}</h3>
+        <p>{project.tagline}</p>
+      </div>
+      <ul className="work-card__metrics">
+        {labels.map((label, i) => (
+          <li key={label}>
+            <strong>{project.metrics[i].value}</strong>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
+    </a>
+  )
 }
 
 export default function Projects() {
-  const [openShot, setOpenShot] = useState(null)
-
   return (
     <section id="projects">
       <div className="section">
         <h2 className="section-title">Selected Work</h2>
 
-        <div className="pf-projects">
-          {featured.map((p, i) => (
-            <CaseStudy key={p.id} project={p} index={i} onOpen={setOpenShot} services={projectServices[p.id]} />
-          ))}
+        <div className="work-cards">
+          {cards.map((card) => <WorkCard key={card.id} {...card} />)}
         </div>
 
         <div className="projects__more">
           <p>
-            {projects.length - featured.length} more case studies with screenshots and results.
+            {projects.length - cards.length} more case studies with screenshots and results.
           </p>
-          <a href="https://portfolio.iglin.dev" className="projects__more-btn" target="_blank" rel="noopener noreferrer">
+          <a href={PORTFOLIO} className="projects__more-btn" target="_blank" rel="noopener noreferrer">
             View full portfolio ↗
           </a>
         </div>
       </div>
-
-      <Lightbox shot={openShot} onClose={() => setOpenShot(null)} />
     </section>
   )
 }

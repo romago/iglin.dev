@@ -29,94 +29,74 @@
 
 .rev__stats strong { color: var(--accent); font-size: 0.95rem; }
 
+.rev__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .rev__card {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 28px;
+  gap: 12px;
+  padding: 20px 22px;
   border: 1px solid var(--border);
   border-radius: 20px;
-  background: var(--bg-card);
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba(168, 255, 62, 0.07), transparent 60%),
+    var(--bg-card);
   transition: border-color var(--transition);
 }
 
 .rev__card:hover { border-color: rgba(168, 255, 62, 0.25); }
 
-.rev__card--featured {
-  margin-bottom: 20px;
-  padding: 36px 40px;
-  background:
-    radial-gradient(110% 80% at 100% 0%, rgba(168, 255, 62, 0.07), transparent 60%),
-    var(--bg-card);
-}
+.rev__top { display: flex; align-items: center; justify-content: space-between; height: 24px; }
 
-.rev__quote {
-  position: relative;
-  color: var(--text-primary);
-  font-size: 1.05rem;
-  line-height: 1.75;
-}
-
-.rev__quote p + p { margin-top: 14px; }
-
-.rev__card--featured .rev__quote { padding-left: 48px; }
-.rev__card--featured .rev__stars { padding-left: 48px; }
-
-.rev__card--featured .rev__quote::before {
-  content: '“';
-  position: absolute;
-  left: 0;
-  top: -18px;
-  font-size: 4.5rem;
+.rev__mark {
+  height: 24px;
+  color: var(--accent);
+  font-size: 3rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--accent);
   opacity: 0.6;
 }
 
-.rev__quote--short { font-size: 0.98rem; flex: 1; }
+.rev__stars { color: var(--accent); letter-spacing: 0.15em; font-size: 0.85rem; }
+
+.rev__quote { color: var(--text-primary); font-size: 0.95rem; line-height: 1.55; text-wrap: pretty; }
 
 .rev__more {
   align-self: flex-start;
-  margin: -6px 0 0 48px;
   padding: 0;
   background: none;
   border: 0;
   color: var(--accent);
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
+  text-align: left;
   cursor: pointer;
 }
 
 .rev__more:hover { opacity: 0.75; }
 
 .rev__meta {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
+  gap: 6px 12px;
+  margin-top: auto;
 }
 
-.rev__author {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.rev__author strong { color: var(--text-primary); font-size: 0.95rem; }
-.rev__author span { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; }
+.rev__meta strong { color: var(--text-primary); font-size: 0.92rem; }
+.rev__role { grid-column: 1 / -1; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; }
 
 .rev__source {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex-shrink: 0;
-  padding: 6px 12px;
+  padding: 5px 11px;
   border: 1px solid var(--border);
   border-radius: 100px;
   color: var(--text-secondary);
@@ -127,19 +107,89 @@
 
 .rev__source:hover { color: var(--accent); border-color: rgba(168, 255, 62, 0.35); opacity: 1; }
 
-.rev__stars { color: var(--accent); letter-spacing: 0.15em; font-size: 0.95rem; }
+/* One large review on the service pages (services/NichePage.jsx) */
+.rev__card--featured { gap: 18px; margin-bottom: 20px; padding: 36px 40px; }
 
-.rev__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+.rev__card--featured .rev__quote {
+  position: relative;
+  padding-left: 48px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.rev__card--featured .rev__quote::before {
+  content: '“';
+  position: absolute;
+  left: 0;
+  top: -18px;
+  color: var(--accent);
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.rev__card--featured .rev__stars { padding-left: 48px; font-size: 0.95rem; }
+.rev__card--featured .rev__meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 0; }
+
+.rev__author { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rev__author strong { font-size: 0.95rem; }
+.rev__author span { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; }
+
+/* Full LinkedIn recommendation */
+.rev__dialog {
+  margin: auto;
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba(168, 255, 62, 0.08), transparent 60%),
+    var(--bg-card);
+  color: var(--text-primary);
+  overflow-y: auto;
+}
+
+.rev__dialog::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); }
+html:has(.rev__dialog[open]) { overflow: hidden; }
+
+.rev__dialog-body { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 32px; }
+
+.rev__dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.rev__dialog-close:hover { border-color: var(--accent); color: var(--accent); }
+
+.rev__dialog-author { display: flex; flex-direction: column; gap: 4px; padding-right: 48px; }
+.rev__dialog-author strong { font-size: 1.25rem; }
+.rev__dialog-author span { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.5; }
+
+.rev__dialog-text { line-height: 1.7; }
+.rev__dialog-text p + p { margin-top: 14px; }
+
+@media (max-width: 1000px) {
+  .rev__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .rev__grid { grid-template-columns: 1fr; gap: 12px; }
+  .rev__dialog-body { padding: 24px 20px; }
 }
 
 @media (max-width: 768px) {
-  .rev__grid { grid-template-columns: 1fr; }
-  .rev__card, .rev__card--featured { padding: 24px 20px; }
+  .rev__card--featured { padding: 24px 20px; }
   .rev__card--featured .rev__quote { padding-left: 0; padding-top: 28px; }
   .rev__card--featured .rev__stars { padding-left: 0; }
   .rev__card--featured .rev__quote::before { top: -14px; font-size: 3.5rem; }
-  .rev__more { margin-left: 0; }
 }

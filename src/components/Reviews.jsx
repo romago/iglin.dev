@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef } from 'react'
 import ContactCta from './ContactCta'
 import './Reviews.css'
 
@@ -6,11 +6,12 @@ const UPWORK_PROFILE = 'https://www.upwork.com/freelancers/~01804b6061bf805cfd'
 const LINKEDIN_RECOMMENDATIONS = 'https://www.linkedin.com/in/roman-iglin/details/recommendations/'
 const IONOS_PROFILE = 'https://partnernetwork.ionos.com/partner/roman.iglin#ratings'
 
-// Copied word for word from the sources; Upwork does not show client names publicly, so the job title stands in.
+// The cards show one sentence of each review, word for word (text); paragraphs hold the full recommendation for the dialog.
 const recommendations = [
   {
     author: 'Kevin T. Boyd',
     role: 'Web Development Manager, Signifyd',
+    text: 'Roman is a highly skilled engineer with deep expertise in WordPress, PHP, HTML, CSS, and JavaScript.',
     relation: 'Managed Roman directly',
     date: 'Nov 2024',
     paragraphs: [
@@ -24,7 +25,8 @@ const recommendations = [
   },
   {
     author: 'Grigory Timofeev',
-    role: 'Product Manager on a web-based CRM project (now VP Product Manager at JPMorgan Chase)',
+    role: 'VP Product Manager, JPMorgan Chase',
+    text: 'Roman demonstrated exceptional technical expertise, strategic vision, and a strong understanding of user experience.',
     relation: 'Managed Roman directly',
     date: 'Nov 2026',
     paragraphs: [
@@ -40,32 +42,26 @@ const recommendations = [
 // Verified client review on the IONOS Partner Network profile.
 const ionosReview = {
   author: 'Aram Arutyunyan',
-  role: 'Araks Inc (wholesale food distributor)',
-  relation: 'Client since 2017',
-  date: 'Nov 2026',
-  text: 'Roman has been our web developer since 2017. He built and maintains our wholesale ordering site and the server it runs on. He connected the site to QuickBooks, so products, prices, stock and orders now sync automatically instead of by hand. Checkout went from 7–13 seconds to about half a second. He is responsive, explains things clearly, and keeps the site secure and backed up.',
+  role: 'Araks Inc, client since 2017',
+  text: 'He connected the site to QuickBooks, so products, prices, stock and orders now sync automatically instead of by hand.',
 }
 
+// Upwork hides client names on the public profile, so they are shortened here.
 const upworkReviews = [
   {
-    job: 'WordPress theming styles and branding',
-    date: 'May 2026',
-    text: 'It was an absolute pleasure working with Roman on yet another successful project. Quick, efficient and the quality of work is perfect. Looking forward to continuing engagements with him.',
+    author: 'Joshua M.',
+    job: 'Linux admin for WordPress outages',
+    text: 'Roman helped stabilize my WordPress hosting after repeated outages. … Communication was excellent, and I’d hire him again.',
   },
   {
+    author: 'Arthur K.',
+    job: 'Squarespace domain and Google Ads setup',
+    text: 'Very professional from start to finish. Delivered the work quickly and provided clear instructions.',
+  },
+  {
+    author: 'Christopher H.',
     job: 'WordPress theme update for design changes',
-    date: 'Apr 2026',
-    text: 'Fantastic experience working with Roman. He is knowledgeable, articulate, and very detail oriented. We plan to continue working with him on future projects.',
-  },
-  {
-    job: 'WordPress admin',
-    date: 'Apr 2026',
-    text: 'I’m so grateful to have found this freelancer. They finished the project in a quicker timeframe than I’d anticipated. They are forward thinking and provided fast and efficient work.',
-  },
-  {
-    job: 'WordPress administrator',
-    date: 'Mar 2026',
-    text: 'Roman was so helpful, insightful, and knowledgeable. My website hasn’t been overseen by someone with his level of hands on experience in a while. I am so grateful to have found him. Highly recommend.',
+    text: 'Fantastic experience working with Roman. He is knowledgeable, articulate, and very detail oriented.',
   },
 ]
 
@@ -87,30 +83,57 @@ const partnerIcon = (
   </svg>
 )
 
-function Recommendation({ rec }) {
-  const [expanded, setExpanded] = useState(false)
-  const shown = expanded ? rec.paragraphs : rec.paragraphs.slice(0, 2)
+// The full text stays in the page, so search engines can read it.
+function FullRecommendation({ rec }) {
+  const dialogRef = useRef(null)
+  const close = () => dialogRef.current.close()
   return (
-    <figure className="rev__card rev__card--featured">
-      <blockquote className="rev__quote">
-        {shown.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-      </blockquote>
-      <button type="button" className="rev__more" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
-        {expanded ? 'Show less' : 'Read the full recommendation'}
+    <>
+      <button type="button" className="rev__more" aria-haspopup="dialog" onClick={() => dialogRef.current.showModal()}>
+        Read the full recommendation
       </button>
+      <dialog
+        ref={dialogRef}
+        className="rev__dialog"
+        aria-label={`Recommendation from ${rec.author}`}
+        onPointerDown={(e) => e.target === e.currentTarget && close()}
+      >
+        <div className="rev__dialog-body">
+          <button type="button" className="rev__dialog-close" onClick={close} aria-label="Close">✕</button>
+          <p className="rev__dialog-author">
+            <strong>{rec.author}</strong>
+            <span>{rec.role} · {rec.relation} · {rec.date}</span>
+          </p>
+          <blockquote className="rev__dialog-text">
+            {rec.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+          </blockquote>
+          <Source href={LINKEDIN_RECOMMENDATIONS} icon={linkedinIcon} label="LinkedIn" />
+        </div>
+      </dialog>
+    </>
+  )
+}
+
+function Review({ text, author, role, source, stars, children }) {
+  return (
+    <figure className="rev__card">
+      <div className="rev__top">
+        <span className="rev__mark" aria-hidden="true">“</span>
+        {stars && <Stars />}
+      </div>
+      <blockquote className="rev__quote"><p>{text}</p></blockquote>
+      {children}
       <figcaption className="rev__meta">
-        <span className="rev__author">
-          <strong>{rec.author}</strong>
-          <span>{rec.role} · {rec.relation} · {rec.date}</span>
-        </span>
-        <Source href={LINKEDIN_RECOMMENDATIONS} icon={linkedinIcon} label="LinkedIn" />
+        <strong>{author}</strong>
+        {source}
+        <span className="rev__role">{role}</span>
       </figcaption>
     </figure>
   )
 }
 
 function Stars() {
-  return <span className="rev__stars" aria-label="Rated 5.0 out of 5">★★★★★</span>
+  return <span className="rev__stars" role="img" aria-label="Rated 5.0 out of 5">★★★★★</span>
 }
 
 function Source({ href, icon, label }) {
@@ -123,7 +146,6 @@ function Source({ href, icon, label }) {
 }
 
 export default function Reviews() {
-
   return (
     <section id="reviews" className="rev">
       <div className="section">
@@ -138,33 +160,32 @@ export default function Reviews() {
           <li><strong>Top Rated</strong><span>Upwork badge</span></li>
         </ul>
 
-        {recommendations.map((rec) => <Recommendation key={rec.author} rec={rec} />)}
-
-        <figure className="rev__card rev__card--featured">
-          <Stars />
-          <blockquote className="rev__quote"><p>{ionosReview.text}</p></blockquote>
-          <figcaption className="rev__meta">
-            <span className="rev__author">
-              <strong>{ionosReview.author}</strong>
-              <span>{ionosReview.role} · {ionosReview.relation} · {ionosReview.date}</span>
-            </span>
-            <Source href={IONOS_PROFILE} icon={partnerIcon} label="IONOS" />
-          </figcaption>
-        </figure>
-
         <div className="rev__grid">
+          {recommendations.map((rec) => (
+            <Review
+              key={rec.author}
+              text={rec.text}
+              author={rec.author}
+              role={rec.role}
+              source={<Source href={LINKEDIN_RECOMMENDATIONS} icon={linkedinIcon} label="LinkedIn" />}
+            >
+              <FullRecommendation rec={rec} />
+            </Review>
+          ))}
+          <Review
+            {...ionosReview}
+            stars
+            source={<Source href={IONOS_PROFILE} icon={partnerIcon} label="IONOS" />}
+          />
           {upworkReviews.map((r) => (
-            <figure key={r.job} className="rev__card">
-              <Stars />
-              <blockquote className="rev__quote rev__quote--short"><p>{r.text}</p></blockquote>
-              <figcaption className="rev__meta">
-                <span className="rev__author">
-                  <strong>Upwork client</strong>
-                  <span>{r.job} · {r.date}</span>
-                </span>
-                <Source href={UPWORK_PROFILE} icon={upworkIcon} label="Upwork" />
-              </figcaption>
-            </figure>
+            <Review
+              key={r.job}
+              text={r.text}
+              author={r.author}
+              role={r.job}
+              stars
+              source={<Source href={UPWORK_PROFILE} icon={upworkIcon} label="Upwork" />}
+            />
           ))}
         </div>
 
