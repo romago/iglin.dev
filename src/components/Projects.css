@@ -86,21 +86,16 @@
 }
 
 .projects__more {
-  margin-top: 96px;
-  padding: 40px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background:
-    radial-gradient(90% 120% at 100% 0%, rgba(168, 255, 62, 0.1), transparent 60%),
-    var(--bg-card);
+  margin-top: 36px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 20px;
+  text-align: center;
 }
 
 .projects__more p {
+  text-wrap: balance;
   color: var(--text-primary);
   font-size: 1.15rem;
   font-weight: 600;
@@ -124,6 +119,6 @@
 }
 
 @media (max-width: 640px) {
-  .projects__more { margin-top: 72px; padding: 24px; }
+  .projects__more { margin-top: 28px; }
   .projects__more-btn { width: 100%; text-align: center; }
 }

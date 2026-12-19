@@ -7,10 +7,10 @@ import { projects } from '../portfolio/projects'
 import { track } from '../lib/analytics'
 import AdsPlan from './AdsPlan'
 import RequestDialog from '../components/RequestDialog'
-import ContactCta from '../components/ContactCta'
+import ReviewSource from '../components/ReviewSource'
 import { heading } from './heading'
 import { findPackage, findService, formatPrice } from './packages'
-import { findNichePage, nichePages } from './pages'
+import { findNichePage } from './pages'
 import '../components/Hero.css'
 import '../components/Estimate.css'
 import '../components/Reviews.css'
@@ -147,7 +147,6 @@ function Offer({ page, onRequest }) {
         <p className="np-offer__text">{pkg.summary}</p>
         <div className="np-offer__actions">
           <button type="button" className="est-btn" onClick={() => onRequest(packageRequest(service, pkg))} aria-haspopup="dialog">Get started →</button>
-          <EstimateButton />
         </div>
       </div>
     )
@@ -158,14 +157,9 @@ function Offer({ page, onRequest }) {
       <p className="np-offer__text">{offer.text}</p>
       <div className="np-offer__actions">
         <button type="button" className="est-btn" onClick={() => onRequest(projectRequest(page))} aria-haspopup="dialog">Tell me about your project →</button>
-        <EstimateButton />
       </div>
     </div>
   )
-}
-
-function EstimateButton() {
-  return <a className="est-btn est-btn--ghost" href="/#estimate" onClick={() => track('np_cta', { cta: 'estimate' })}>Get an instant AI estimate</a>
 }
 
 export default function NichePage({ slug }) {
@@ -173,12 +167,14 @@ export default function NichePage({ slug }) {
   const [openShot, setOpenShot] = useState(null)
   const [request, setRequest] = useState(null)
   const project = projects.find((p) => p.id === page.caseStudy.projectId)
+  // One button in the hero. Custom work has no prices to show, so it points to the case study instead.
+  const action = page.action || (page.offer.kind === 'packages'
+    ? { label: 'See pricing', href: '#pricing' }
+    : { label: 'View case study ↓', href: '#case' })
   const openRequest = (r) => {
     setRequest(r)
     track('open_request', { service: r.service?.id || r.slug, package: r.pkg?.id })
   }
-  const related = page.related.map(findNichePage).filter(Boolean)
-  const others = related.length ? related : nichePages.filter((p) => p.slug !== slug).slice(0, 3)
 
   return (
     <>
@@ -190,14 +186,7 @@ export default function NichePage({ slug }) {
           <h1 className="svc-hero__title np-hero__title">{heading(page.h1, 16)}</h1>
           <p className="svc-hero__desc">{page.lead}</p>
           <div className="np-hero__actions">
-            {page.actions ? page.actions.map((a) => (
-              <a key={a.href} className={`est-btn${a.ghost ? ' est-btn--ghost' : ''}`} href={a.href}>{a.label}</a>
-            )) : (
-              <>
-                <a className="est-btn" href="#pricing">See pricing</a>
-                <a className="est-btn est-btn--ghost" href="#case">View case study ↓</a>
-              </>
-            )}
+            <a className="est-btn" href={action.href}>{action.label}</a>
           </div>
         </section>
 
@@ -238,7 +227,7 @@ export default function NichePage({ slug }) {
               {page.steps.map((s, i) => (
                 <li key={s.title}>
                   <span className="np-steps__num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{heading(s.title)}</h3>
+                  <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </li>
               ))}
@@ -276,9 +265,7 @@ export default function NichePage({ slug }) {
                   <strong>{page.review.author}</strong>
                   <span>{page.review.role}</span>
                 </span>
-                <a className="rev__source" href={page.review.source.url} target="_blank" rel="noopener noreferrer">
-                  {page.review.source.label}
-                </a>
+                <ReviewSource href={page.review.source.url} label={page.review.source.label} />
               </figcaption>
             </figure>
           </section>
@@ -296,18 +283,6 @@ export default function NichePage({ slug }) {
               </details>
             ))}
           </div>
-          <ContactCta text="Didn’t find your question here?" label="Ask me →" onClick={() => openRequest(projectRequest(page))} />
-        </section>
-
-        <section className="section np-section np-section--tight">
-          <h2 className="np-more__title">Related services</h2>
-          <ul className="np-more">
-            {others.map((p) => (
-              <li key={p.slug}><a href={`/services/${p.slug}/`}>{p.service} →</a></li>
-            ))}
-            <li><a href="/services/">All services →</a></li>
-            <li><a href="https://portfolio.iglin.dev">Full portfolio →</a></li>
-          </ul>
         </section>
       </main>
       <Footer />
