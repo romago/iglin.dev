@@ -128,11 +128,6 @@ export default function Services() {
               </div>
             </div>
           ))}
-
-          <p className="svc-other">
-            Need something that’s not on the list? <a href="/#estimate">Get a quick AI estimate</a> or{' '}
-            <a href="#contact">send me a message</a>.
-          </p>
         </section>
       </main>
       <Footer />

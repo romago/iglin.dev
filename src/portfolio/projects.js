@@ -18,7 +18,7 @@ import signifydMobile from './shots/signifyd-mobile.webp'
 import emeaImage from './shots/signifyd-emea.webp'
 import emeaVideo from './shots/signifyd-emea.mp4'
 import cullmanFull from './shots/cullman-full.webp'
-import shiftMobile from './shots/theshift-mobile.webp'
+import cullmanMobile from './shots/cullman-mobile.webp'
 import tickdownDesktop from './shots/tickdown-desktop.webp'
 import tickdownMobile from './shots/tickdown-mobile.webp'
 import subscribeasyTickets from './shots/subscribeasy-tickets.webp'
@@ -287,7 +287,7 @@ export const projects = [
     visual: {
       layout: 'browser',
       browser: { src: cullmanFull, width: 1200, height: 5000, alt: 'cullman.emfellows.com homepage, full page', domain: 'cullman.emfellows.com', scroll: true },
-      phone: { src: shiftMobile, width: 600, height: 5231, alt: 'theshift.usacs.com blog on a phone' },
+      phone: { src: cullmanMobile, width: 600, height: 5231, alt: 'cullman.emfellows.com homepage on a phone' },
     },
   },
   {

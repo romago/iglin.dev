@@ -132,6 +132,8 @@
 .rev__card--featured .rev__stars { padding-left: 48px; font-size: 0.95rem; }
 .rev__card--featured .rev__meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 0; }
 
+.rev__card--featured .rev__source { flex-shrink: 0; padding: 0; border: 0; }
+
 .rev__author { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rev__author strong { font-size: 0.95rem; }
 .rev__author span { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; }

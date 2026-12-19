@@ -48,7 +48,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'The price depends on what syncs, in which direction, and which website platform you use. Describe your setup and get a ballpark price in about 20 seconds, or send me a message and I’ll reply by email.',
+      text: 'The price depends on what syncs, in which direction, and which website platform you use. Tell me about your setup, and I’ll reply by email with a ballpark price.',
     },
     // Questions phrased the way people search for them. [label](url) becomes a link on the page.
     faq: [
@@ -62,7 +62,6 @@ export const nichePages = [
       { q: 'How much does a custom QuickBooks Desktop integration cost?', a: 'It depends on what syncs and in which direction: a one-way price and inventory sync is a smaller job than syncing orders and customers both ways. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
       { q: 'Do I have to open a port on the QuickBooks computer?', a: 'No. The Web Connector on the QuickBooks computer connects out to your website, so you don’t need to open an inbound connection to that computer. Syncs run while the computer and QuickBooks are available, and queued jobs catch up once they’re back.' },
     ],
-    related: ['b2b-wholesale-ordering-portal', 'custom-crm-development', 'drupal-7-migration'],
   },
   {
     slug: 'landing-page-speed-optimization',
@@ -117,7 +116,6 @@ export const nichePages = [
       { q: 'How much does WordPress speed optimization cost?', a: 'Fixing one key page, like your homepage or an ad landing page, is a fixed-price package for $450 with before-and-after measurements. Speeding up the whole site is $900, and the [audit](#pricing) is free.' },
       { q: 'Can you audit my site first?', a: 'Yes, for free. You get an audit of the whole site with a written report and a prioritized fix list, with no obligation to order the fixes. [Order the free audit](#pricing).' },
     ],
-    related: ['google-ads-setup', 'wordpress-migration-service', 'figma-to-wordpress', 'law-firm-website-developer'],
   },
   {
     slug: 'figma-to-wordpress',
@@ -167,7 +165,7 @@ export const nichePages = [
     },
     review: {
       text: 'Fantastic experience working with Roman. He is knowledgeable, articulate, and very detail oriented. We plan to continue working with him on future projects.',
-      author: 'Upwork client',
+      author: 'Christopher H.',
       role: 'WordPress theme update for design changes · Apr 2026',
       source: { label: 'Upwork', url: 'https://www.upwork.com/freelancers/~01804b6061bf805cfd' },
     },
@@ -191,7 +189,6 @@ export const nichePages = [
       { q: 'Is WordPress still worth it in 2026?', a: 'If you update your site regularly, yes. It’s free and open source, you can move it to any host, and it’s easy to find someone who knows it. If it’s a single page that never changes, you may not need WordPress at all, and I’ll tell you so.' },
       { q: 'Do you work with agencies?', a: 'Yes, under your brand and without contacting your client. See [white-label WordPress development](/services/white-label-wordpress-developer/).' },
     ],
-    related: ['wordpress-migration-service', 'landing-page-speed-optimization', 'white-label-wordpress-developer', 'law-firm-website-developer'],
   },
   {
     slug: 'wordpress-migration-service',
@@ -245,7 +242,7 @@ export const nichePages = [
     },
     review: {
       text: 'I’m so grateful to have found this freelancer. They finished the project in a quicker timeframe than I’d anticipated. They are forward thinking and provided fast and efficient work.',
-      author: 'Upwork client',
+      author: 'RG L.',
       role: 'WordPress admin · Apr 2026',
       source: { label: 'Upwork', url: 'https://www.upwork.com/freelancers/~01804b6061bf805cfd' },
     },
@@ -273,7 +270,6 @@ export const nichePages = [
       { q: 'Can you update PHP during the move?', a: 'Yes, and it’s a good time to do it. It’s included in the Store or large site package and in the top VPS package. If old plugins or custom code don’t run on a current version, that’s a separate [PHP 8 upgrade](/services/legacy-php-upgrade/).' },
       { q: 'Who looks after the VPS once it’s set up?', a: 'You own it, with the logins and setup notes in your hands. The top package comes with off-site backups, monitoring and 30 days of support. After that you can take over or [ask me](#contact) to keep an eye on it.' },
     ],
-    related: ['landing-page-speed-optimization', 'legacy-php-upgrade', 'figma-to-wordpress', 'wpbakery-to-beaver-builder-migration'],
   },
   {
     slug: 'wpbakery-to-beaver-builder-migration',
@@ -314,7 +310,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'The cost depends on how many pages and unique layouts your site has, and whether you also need a server move or a second language. Describe your site and get a ballpark price, or send me a message and I’ll reply by email.',
+      text: 'The cost depends on how many pages and unique layouts your site has, and whether you also need a server move or a second language. Tell me about your site, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'Can I migrate from WPBakery to Gutenberg?', a: 'Yes. WPBakery layouts don’t convert to blocks on their own, so the pages are rebuilt on a block theme with custom blocks for your repeating sections. I built that kind of block theme with theme.json and custom ACF blocks for a [healthcare website](/services/white-label-wordpress-developer/).' },
@@ -328,7 +324,6 @@ export const nichePages = [
       { q: 'Can you move the site to a new server too?', a: 'Yes. FLS moved from its previous hosting to a custom server as part of the same project. Prices for a move on its own are on the [WordPress migration](/services/wordpress-migration-service/) page.' },
       { q: 'How much does a WPBakery migration cost?', a: 'It depends on the number of pages and unique layouts, not on the editor you move to. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['figma-to-wordpress', 'wordpress-migration-service', 'white-label-wordpress-developer', 'landing-page-speed-optimization'],
   },
   {
     slug: 'white-label-wordpress-developer',
@@ -369,7 +364,7 @@ export const nichePages = [
     },
     review: {
       text: 'It was an absolute pleasure working with Roman on yet another successful project. Quick, efficient and the quality of work is perfect. Looking forward to continuing engagements with him.',
-      author: 'Upwork client',
+      author: 'Christopher H.',
       role: 'WordPress theming styles and branding · May 2026',
       source: { label: 'Upwork', url: 'https://www.upwork.com/freelancers/~01804b6061bf805cfd' },
     },
@@ -383,7 +378,6 @@ export const nichePages = [
       { q: 'How much does white-label WordPress development cost?', a: 'A fixed price per project after I review the Figma file and the scope, or the [Figma to WordPress packages](/services/figma-to-wordpress/) from $450 for a landing page. [Get a quick estimate](/#estimate) for anything else.' },
       { q: 'How do we communicate?', a: 'In writing, by email or in your project tool. I reply within one business day with questions, progress and staging links.' },
     ],
-    related: ['figma-to-wordpress', 'wordpress-migration-service', 'wpbakery-to-beaver-builder-migration', 'wordpress-job-board-developer'],
   },
   {
     slug: 'drupal-7-migration',
@@ -430,7 +424,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'The cost depends on how many content types, custom modules and unique page layouts you have, and whether there’s a store. Describe your site and get a ballpark price in about 20 seconds, or send me a message and I’ll reply by email.',
+      text: 'The cost depends on how many content types, custom modules and unique page layouts you have, and whether there’s a store. Tell me about your site, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'Is Drupal 7 still supported?', a: 'No. Official Drupal 7 support, including security updates, ended on January 5, 2025. Paid extended support exists from a few vendors, but your site gets no new core security releases from the Drupal project.' },
@@ -443,7 +437,6 @@ export const nichePages = [
       { q: 'Should I move from Drupal 7 to WordPress instead?', a: 'If the site is mostly pages, news and forms, WordPress is often cheaper to run and easier for editors. For complex data, permissions or custom workflows, Drupal 11 is the better fit. The audit will show which one suits your site. If you already have a new design, see my [Figma to WordPress](/services/figma-to-wordpress/) prices.' },
       { q: 'How much does a Drupal 7 migration cost?', a: 'It depends on content types, custom modules and the number of unique page layouts. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['legacy-php-upgrade', 'b2b-wholesale-ordering-portal', 'quickbooks-website-integration'],
   },
   {
     slug: 'law-firm-website-developer',
@@ -484,7 +477,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A full redesign, a technical SEO cleanup and a speed fix are different jobs. Tell me what you have and what isn’t working, and get a ballpark price right away. Or send me a message and I’ll reply with what I’d do first.',
+      text: 'A full redesign, a technical SEO cleanup and a speed fix are different jobs. Tell me what you have and what isn’t working, and I’ll reply by email with what I’d do first and a ballpark price.',
     },
     faq: [
       { q: 'What should a law firm website include?', a: 'A separate page for each practice area, attorney profiles, client reviews, answers to common questions, and a phone number and form that are easy to reach on a phone. Fast, stable pages matter just as much.' },
@@ -498,7 +491,6 @@ export const nichePages = [
       { q: 'Do I need a new website, or can you fix the one I have?', a: 'Often a fix is enough: structure, speed and markup. A rebuild makes sense when the theme fights every change. I tell you which one after the audit. [Describe your site](/#estimate) to get a ballpark price.' },
       { q: 'How much does a law firm website cost?', a: 'It depends on the number of practice areas, pages and locations, and on whether the theme is rebuilt. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['landing-page-speed-optimization', 'google-ads-setup', 'figma-to-wordpress', 'multilingual-wordpress-sites'],
   },
   {
     slug: 'legacy-php-upgrade',
@@ -539,13 +531,13 @@ export const nichePages = [
     },
     review: {
       text: 'Roman was so helpful, insightful, and knowledgeable. My website hasn’t been overseen by someone with his level of hands on experience in a while. I am so grateful to have found him. Highly recommend.',
-      author: 'Upwork client',
+      author: 'RG L.',
       role: 'WordPress administrator · Mar 2026',
       source: { label: 'Upwork', url: 'https://www.upwork.com/freelancers/~01804b6061bf805cfd' },
     },
     offer: {
       kind: 'estimate',
-      text: 'A small WordPress site with current plugins takes far less work than a custom PHP application. Describe the site and its hosting for a ballpark price, or email me the host’s notice and I’ll tell you what it means for you.',
+      text: 'A small WordPress site with current plugins takes far less work than a custom PHP application. Tell me about the site and its hosting, or paste the host’s notice, and I’ll reply by email with what it means for you and a ballpark price.',
     },
     faq: [
       { q: 'What happens if I don’t upgrade PHP?', a: 'The site keeps working until your host removes the old version, which often happens on a fixed date. Until then it runs on a PHP release with no security fixes: PHP 7.4, for example, lost security support in November 2022. If the host itself is the problem, I can [move the site to a new one](/services/wordpress-migration-service/).' },
@@ -558,7 +550,6 @@ export const nichePages = [
       { q: 'Can you upgrade a custom PHP application, not just a CMS?', a: 'Yes. The steps are the same: find the code that’s incompatible with PHP 8, fix it on a copy, rehearse and switch. [Describe the application](/#estimate) and get a ballpark price.' },
       { q: 'How much does a PHP upgrade cost?', a: 'It depends on the amount of custom code and how many add-ons need fixes or replacements. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['wordpress-migration-service', 'drupal-7-migration', 'wpbakery-to-beaver-builder-migration', 'landing-page-speed-optimization'],
   },
   {
     slug: 'greenhouse-wordpress-integration',
@@ -605,7 +596,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A plain synced job list is a small job; filters, office pages and custom roles add to it. Describe your careers page for a ballpark price, or send me a message and I’ll reply by email.',
+      text: 'A plain synced job list is a small job; filters, office pages and custom roles add to it. Tell me about your careers page, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'How do I add Greenhouse jobs to my WordPress site?', a: 'Either embed Greenhouse’s own job board, or have a plugin read the Greenhouse Job Board API and store the jobs in WordPress. The second option gives you your own design, filters and pages; that’s how the [Signifyd careers site](#case) works.' },
@@ -617,7 +608,6 @@ export const nichePages = [
       { q: 'Can you do the same with Lever, Workable or another ATS?', a: 'Most applicant tracking systems publish jobs through an API, so the approach is the same, with a different connector. [Tell me which one you use](#contact). If you want a board where other employers post jobs, see [job board websites](/services/wordpress-job-board-developer/).' },
       { q: 'How much does a Greenhouse WordPress integration cost?', a: 'It depends on the filters, pages and roles you need. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['wordpress-job-board-developer', 'multilingual-wordpress-sites', 'white-label-wordpress-developer'],
   },
   {
     slug: 'multilingual-wordpress-sites',
@@ -664,7 +654,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'The cost depends on the number of languages, pages and templates, and on how you get your translations to me. Describe your site and markets for a ballpark price, or send me a message and I’ll reply by email.',
+      text: 'The cost depends on the number of languages, pages and templates, and on how you get your translations to me. Tell me about your site and markets, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'How do I add a Spanish version of my website?', a: 'Choose where it lives (a /es/ folder or a subdomain), translate the pages, menus, forms and SEO meta, and connect the two versions with hreflang. I build the Spanish version, import the text and set up the tags; your translator provides the text, or [AI drafts it](/services/ai-automation/) for a native speaker to review.' },
@@ -676,7 +666,6 @@ export const nichePages = [
       { q: 'How do you update a live regional site without breaking it?', a: 'On the Mexico and Brazil redesign, old and new pages ran side by side behind page tags, and a go-live script with a dry run, snapshots and a rollback swapped them in one step.' },
       { q: 'How much does a multilingual WordPress site cost?', a: 'It depends on the number of languages, pages and templates. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['ai-automation', 'law-firm-website-developer', 'greenhouse-wordpress-integration'],
   },
   {
     slug: 'b2b-wholesale-ordering-portal',
@@ -723,7 +712,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'The cost depends on the size of the catalog, how prices are set per customer, the staff tools you need and the accounting connection. Describe your business for a ballpark price, or send me a message and I’ll reply by email.',
+      text: 'The cost depends on the size of the catalog, how prices are set per customer, the staff tools you need and the accounting connection. Tell me how you take orders today, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'What is a B2B ordering portal?', a: 'A private website where your wholesale customers sign in, see your catalog at their own prices and place orders on their own. You may also hear it called a wholesale ordering system or a B2B customer portal.' },
@@ -735,7 +724,6 @@ export const nichePages = [
       { q: 'Can the portal be built on WooCommerce?', a: 'Yes. The project above runs on Drupal Commerce, but customer price levels, rep ordering and the QuickBooks connection can be built on WooCommerce or a custom PHP app too.' },
       { q: 'How much does a B2B ordering portal cost?', a: 'It depends on the catalog, the pricing rules and the integrations. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['custom-crm-development', 'quickbooks-website-integration', 'drupal-7-migration'],
   },
   {
     slug: 'custom-crm-development',
@@ -781,7 +769,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A focused CRM for one team is a different job from a full system with a customer portal, accounting sync and reports. Describe how you sell today for a ballpark price, or send me a message and I’ll reply by email.',
+      text: 'A focused CRM for one team is a different job from a full system with a customer portal, accounting sync and reports. Tell me how you sell today, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'When is a custom CRM better than Pipedrive or HubSpot?', a: 'When the CRM has to be the same system as your [wholesale ordering portal](/services/b2b-wholesale-ordering-portal/) and pricing, when per-seat fees grow with the team, or when your process doesn’t fit their pipeline model. For a simple sales pipeline, an off-the-shelf CRM is often enough.' },
@@ -793,7 +781,6 @@ export const nichePages = [
       { q: 'What reports can a custom CRM show?', a: 'Whatever you look at today in spreadsheets: sales by year, top customers, sales by rep, open carts, low-margin items. The dashboard in the project above is rebuilt every night, so it opens instantly.' },
       { q: 'How much does a custom CRM cost?', a: 'It depends on the records, roles, automations and integrations. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['b2b-wholesale-ordering-portal', 'quickbooks-website-integration', 'google-ads-setup', 'ai-automation'],
   },
   {
     slug: 'wordpress-job-board-developer',
@@ -833,7 +820,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A free job board with simple search is a smaller project than paid postings, resumes and an employer dashboard. Describe your board for a ballpark price, or send me a message and I’ll reply by email.',
+      text: 'A free job board with simple search is a smaller project than paid postings, resumes and an employer dashboard. Tell me about your board, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'How do I create a job board website with WordPress?', a: 'Start with a job board plugin. WP Job Manager is a solid base: jobs are WordPress posts, and paid listings, resumes and applications are add-ons. Design and user experience are what set a board apart, so I build those in a custom child theme.' },
@@ -843,7 +830,6 @@ export const nichePages = [
       { q: 'Can you connect jobs from an applicant tracking system instead?', a: 'Yes, for company careers pages. I built a plugin that syncs a careers site with Greenhouse: [Greenhouse jobs in WordPress](/services/greenhouse-wordpress-integration/).' },
       { q: 'How much does a WordPress job board cost?', a: 'It depends on paid postings, resumes, the employer dashboard and design. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['greenhouse-wordpress-integration', 'figma-to-wordpress', 'white-label-wordpress-developer', 'landing-page-speed-optimization'],
   },
   {
     slug: 'ai-automation',
@@ -883,7 +869,7 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A one-time catalog rewrite is a smaller project than an ongoing content or translation pipeline built into your admin. Describe the work you want off your hands for a ballpark price, or send me a message and I’ll reply by email.',
+      text: 'A one-time catalog rewrite is a smaller project than an ongoing content or translation pipeline built into your admin. Tell me what work you want off your hands, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'Can AI write product descriptions for my whole catalog?', a: 'Yes. On the [catalog above](#case) a module rewrote about 1,700 raw item names into titles and descriptions, checked each result and kept a way to revert. You review before anything is published.' },
@@ -894,7 +880,6 @@ export const nichePages = [
       { q: 'Is my data safe with AI?', a: 'I send only the data each job needs, keep keys on the server, and pick providers and settings that fit your rules. Nothing is published without a check.' },
       { q: 'How much does AI automation cost?', a: 'It depends on the job, the volume and the review flow. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
-    related: ['multilingual-wordpress-sites', 'custom-crm-development', 'b2b-wholesale-ordering-portal'],
   },
   {
     slug: 'google-ads-setup',
@@ -916,10 +901,7 @@ export const nichePages = [
     lead:
       'Need someone to set up Google Ads for your business? Tell me what you sell and get a draft campaign plan with a one-time price in about 20 seconds. I set up the account, the campaign and the conversion tracking, and you approve everything before launch.',
     // Replaces the default hero buttons.
-    actions: [
-      { label: 'Get my plan and price', href: '#plan' },
-      { label: 'See the packages', href: '#pricing', ghost: true },
-    ],
+    action: { label: 'Get my plan and price', href: '#plan' },
     problems: [
       'Conversion tracking is missing or counts the wrong thing, so Google goes after page views instead of customers.',
       'Broad keywords bring clicks from people who were never going to buy.',
@@ -966,7 +948,6 @@ export const nichePages = [
       { q: 'Is Google Ads worth it for a small business?', a: 'It can be when people already search for what you sell and one new customer is worth much more than the clicks it takes to get them. If nobody searches for your product yet, other channels usually work better. If I think ads are a bad fit, I’ll tell you before you pay.' },
       { q: 'Can you guarantee leads or the top spot on Google?', a: 'No, and nobody can: ad positions are decided by an auction. What I can promise is solid work: the right keywords, honest ads and tracking that counts real leads and orders.' },
     ],
-    related: ['landing-page-speed-optimization', 'law-firm-website-developer', 'custom-crm-development'],
   },
 ]
 

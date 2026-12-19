@@ -225,17 +225,6 @@
 /* ── Request dialog ── */
 .svc-form__note { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6; margin-top: -4px; }
 
-.svc-other {
-  margin-top: 32px;
-  color: var(--text-secondary);
-  text-align: center;
-}
-
-.svc-other a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 @media (max-width: 900px) {
   .svc-packages { grid-template-columns: 1fr; }
   .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
