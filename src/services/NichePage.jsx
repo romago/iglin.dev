@@ -162,13 +162,24 @@ function Offer({ page, onRequest }) {
   )
 }
 
+function Pricing({ page, band = false, onRequest }) {
+  return (
+    <section id="pricing" className={band ? 'np-band' : undefined}>
+      <div className="section np-section">
+        <Offer page={page} onRequest={onRequest} />
+      </div>
+    </section>
+  )
+}
+
 export default function NichePage({ slug }) {
   const page = findNichePage(slug)
   const [openShot, setOpenShot] = useState(null)
   const [request, setRequest] = useState(null)
   const project = projects.find((p) => p.id === page.caseStudy.projectId)
+  const pricesFirst = page.offer.kind === 'packages'
   // One button in the hero. Custom work has no prices to show, so it points to the case study instead.
-  const action = page.action || (page.offer.kind === 'packages'
+  const action = page.action || (pricesFirst
     ? { label: 'See pricing', href: '#pricing' }
     : { label: 'View case study ↓', href: '#case' })
   const openRequest = (r) => {
@@ -190,35 +201,36 @@ export default function NichePage({ slug }) {
           </div>
         </section>
 
-        {/* Prices come right after the hero: that is what visitors look for first. */}
-        <section id="pricing" className="np-band">
-          <div className="section np-section">
-            <Offer page={page} onRequest={openRequest} />
-          </div>
-        </section>
+        {/* Prices come right after the hero: that is what visitors look for first. Without a price list
+            the offer is one button, so it goes below the problems, away from the hero button. */}
+        {pricesFirst && <Pricing page={page} band onRequest={openRequest} />}
 
-        <section className="section np-section">
-          <h2 className="section-title">{heading(page.headings.problems)}</h2>
-          <ul className="np-problems">
-            {page.problems.map((p) => <li key={p}>{p}</li>)}
-          </ul>
-        </section>
-
-        {page.compare && (
-          <section className="section np-section np-section--tight">
-            <h2 className="section-title">{heading(page.headings.compare)}</h2>
-            <p className="np-intro">{page.compare.intro}</p>
-            <ul className="np-steps np-compare">
-              {page.compare.items.map((c) => (
-                <li key={c.title}>
-                  <h3>{heading(c.title)}</h3>
-                  <p className="np-compare__fit">{c.fit}</p>
-                  <p>{c.text}</p>
-                </li>
-              ))}
+        <div className={pricesFirst ? undefined : 'np-band'}>
+          <section className="section np-section">
+            <h2 className="section-title">{heading(page.headings.problems)}</h2>
+            <ul className="np-problems">
+              {page.problems.map((p) => <li key={p}>{p}</li>)}
             </ul>
           </section>
-        )}
+
+          {page.compare && (
+            <section className="section np-section np-section--tight">
+              <h2 className="section-title">{heading(page.headings.compare)}</h2>
+              <p className="np-intro">{page.compare.intro}</p>
+              <ul className="np-steps np-compare">
+                {page.compare.items.map((c) => (
+                  <li key={c.title}>
+                    <h3>{heading(c.title)}</h3>
+                    <p className="np-compare__fit">{c.fit}</p>
+                    <p>{c.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        {!pricesFirst && <Pricing page={page} onRequest={openRequest} />}
 
         <section className="np-band">
           <div className="section np-section">
