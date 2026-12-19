@@ -75,7 +75,7 @@ export default function Portfolio() {
           </nav>
           <div className="pf-projects">
             {projects.map((p, i) => (
-              <CaseStudy key={p.id} project={p} index={i} onOpen={openScreenshot} />
+              <CaseStudy key={p.id} project={p} index={i} onOpen={openScreenshot} showGallery />
             ))}
           </div>
         </section>
