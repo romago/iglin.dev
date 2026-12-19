@@ -63,7 +63,8 @@ function Visual({ visual, onOpen }) {
   )
 }
 
-export function CaseStudy({ project, index, onOpen, services }) {
+// The extra screenshots (project.gallery) show on the portfolio only, through showGallery.
+export function CaseStudy({ project, index, onOpen, services, showGallery = false }) {
   const number = String(index + 1).padStart(2, '0')
 
   return (
@@ -92,7 +93,7 @@ export function CaseStudy({ project, index, onOpen, services }) {
         </ul>
       )}
 
-      {project.gallery && (
+      {showGallery && project.gallery && (
         <div className="pf-gallery">
           <ul className="pf-gallery__list">
             {project.gallery.map((shot) => (
