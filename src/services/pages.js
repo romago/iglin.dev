@@ -776,7 +776,7 @@ export const nichePages = [
     review: {
       text: 'Roman demonstrated exceptional technical expertise, strategic vision, and a strong understanding of user experience. He completely redesigned the system’s user interface, significantly improved its usability, and established an effective balance between frontend and backend logic and processes.',
       author: 'Grigory Timofeev',
-      role: 'Product Manager on a web-based CRM project (now VP Product Manager at JPMorgan Chase)',
+      role: 'VP Product Manager, JPMorgan Chase',
       source: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/roman-iglin/details/recommendations/' },
     },
     offer: {

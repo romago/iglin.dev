@@ -1,4 +1,89 @@
-/* Case study styles come from src/portfolio/CaseStudy.css. */
+.work-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.work-card {
+  /* Shared rows, so titles and metrics line up across the cards */
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  padding: 13px;
+  border: 1px solid #2c2c2c;
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.work-card:hover,
+.work-card:focus-visible { border-color: var(--accent); transform: translateY(-3px); opacity: 1; }
+
+.work-card__visual { container-type: inline-size; overflow: hidden; border-radius: 9px; background: #101010; }
+
+/* Monitor with a phone in front of its right corner, 322px wide; --u is 1px of it, smaller in narrow cards */
+.work-card__devices {
+  --u: calc(min(322px, 100cqw - 24px) / 322);
+  position: relative;
+  width: calc(322 * var(--u));
+  height: calc(250 * var(--u));
+  margin: 0 auto;
+}
+
+.work-card__monitor {
+  position: absolute;
+  left: 0;
+  top: calc(22 * var(--u));
+  width: calc(260 * var(--u));
+  height: calc(179 * var(--u));
+  padding: 3px;
+  border: 1px solid #4b4b4b;
+  border-radius: 7px;
+  background: #242424;
+}
+
+.work-card__monitor::before,
+.work-card__monitor::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); }
+.work-card__monitor::before { top: 100%; width: calc(22 * var(--u)); height: calc(14 * var(--u)); background: #393939; }
+.work-card__monitor::after { top: calc(100% + 13 * var(--u)); width: calc(72 * var(--u)); height: 4px; border-radius: 2px; background: #555; }
+
+.work-card__phone {
+  position: absolute;
+  right: 0;
+  top: calc(79 * var(--u));
+  width: calc(78 * var(--u));
+  height: calc(155 * var(--u));
+  padding: 3px;
+  border: 1px solid #565656;
+  border-radius: 12px;
+  background: #222;
+}
+
+.work-card__visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.work-card__monitor img { border-radius: 3px; }
+.work-card__phone img { border-radius: 8px; }
+
+.work-card__text { display: flex; flex-direction: column; gap: 7px; padding: 0 7px; }
+.work-card__text h3 { font-size: 1.75rem; font-weight: 700; line-height: 34px; letter-spacing: -0.04em; }
+.work-card__text p { color: #bebebe; font-size: 0.94rem; line-height: 22px; text-wrap: pretty; }
+
+.work-card__metrics {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 13px 7px 7px;
+  border-top: 1px solid #2c2c2c;
+}
+
+.work-card__metrics li { display: flex; flex-direction: column; gap: 2px; }
+.work-card__metrics strong { font-size: 1.375rem; line-height: 27px; letter-spacing: -0.02em; white-space: nowrap; }
+.work-card__metrics span { color: var(--text-secondary); font-size: 0.82rem; line-height: 19px; }
+
+@media (max-width: 1100px) {
+  .work-cards { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+}
 
 .projects__more {
   margin-top: 96px;
