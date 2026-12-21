@@ -175,7 +175,7 @@
   position: absolute;
   left: 48px;
   bottom: 12px;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: rgba(255, 255, 255, 0.85);
   background: rgba(0, 0, 0, 0.6);
   padding: 4px 10px;
@@ -185,6 +185,11 @@
 }
 
 .pf-visual:hover .pf-visual__hint { opacity: 0; }
+
+/* "Hover to scroll" means nothing on a touch screen, and there it would sit on the screenshot. */
+@media (hover: none) {
+  .pf-visual__hint { display: none; }
+}
 
 /* Phone mockup */
 .pf-phone {
@@ -336,6 +341,7 @@
 
 /* ── Project text ── */
 .pf-project__body {
+  text-wrap: pretty;
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: 48px;

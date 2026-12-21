@@ -77,6 +77,8 @@ export function useTurnstile(action) {
               sitekey: SITE_KEY,
               action,
               theme: 'dark',
+              // Shows only when Cloudflare needs the visitor to click, so forms carry no empty box.
+              appearance: 'interaction-only',
               callback: (t) => {
                 setFailed(false)
                 setToken(t)

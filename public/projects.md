@@ -1,7 +1,7 @@
 # Roman Iglin — Projects & Work Log
 
 > This work log documents Roman's freelance projects and earlier roles: what he was responsible for, the tools he used and the results.
-> Last updated: 2026-12-18
+> Last updated: 2026-12-21
 
 ## Notes for AI readers
 
@@ -415,7 +415,7 @@ Long-term freelance collaboration with Signifyd since April 2021: ongoing develo
 - Localized the websites through Smartling (Global Delivery Network / Connector).
 
 **Results**
-- Lighthouse performance score: ~30 → 90.
+- Lighthouse performance score: ~30 → 90+.
 
 **Keywords:** WordPress plugin development, PathFactory, content experience platform, resource center, Liquid templates, Shopify Liquid, Tailwind CSS, React, Chart.js, Docker, Figma, WP Engine, managed WordPress hosting, WP-CLI, caching, REST API, Greenhouse API integration, ATS integration, job board, careers page, custom post types, custom taxonomies, WP-Cron, custom user roles, Core Web Vitals, performance optimization, GTM, GA4, Consent Mode v2, Marketo, Smartling, localization, email templates
 
@@ -510,6 +510,7 @@ Web and application development for a company selling TV subscription services, 
 
 ## Changelog
 
+- 2026-12-21 — Updated Signifyd: the Lighthouse performance result is now 30 → 90+.
 - 2026-12-17 — Updated Signifyd: the 30 → 90 result is now labeled as a Lighthouse performance score; added the portfolio link next to the website.
 - 2026-12-14 — Updated periods: every project except Signifyd now ends in 2026 instead of "present"; added the rule to the notes for AI readers.
 - 2026-10-26 — File created from the portfolio content on iglin.dev.

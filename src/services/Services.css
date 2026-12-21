@@ -84,7 +84,6 @@
 .svc-card__prices strong { display: block; font-size: 2rem; line-height: 1.1; margin-bottom: 4px; }
 
 .svc-card--figma { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 28px; padding: 36px 32px; }
-.svc-card--figma h3 { font-size: 1.625rem; }
 .svc-card--figma .svc-card__price { display: block; margin-top: 18px; }
 
 .svc-card--small .svc-art, .svc-ad { margin: 24px 0; }
