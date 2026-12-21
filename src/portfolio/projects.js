@@ -46,7 +46,7 @@ export const projects = [
       'Localization through Smartling; Marketo forms and HTML email templates.',
     ],
     metrics: [
-      { value: '30 → 90+', label: 'Lighthouse performance score, signifyd.com' },
+      { value: '30 → 96', label: 'Lighthouse performance score, signifyd.com' },
       { value: '5+ years', label: 'Continuous engagement since April 2021' },
     ],
     stack: ['WordPress', 'PHP', 'JavaScript', 'React', 'Chart.js', 'Beaver Builder', 'WP Engine', 'WP-CLI', 'REST API', 'Marketo', 'GTM', 'GA4', 'Smartling', 'Figma'],
