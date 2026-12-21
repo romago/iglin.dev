@@ -54,11 +54,13 @@ export default function Header({ home = '' }) {
         </a>
 
         <nav id="site-menu" ref={navRef} className={`header__nav${menuOpen ? ' header__nav--open' : ''}`}>
-          {navLinks.map(({ href, label, page }) => (
-            <a key={href} href={page ? href : `${home}${href}`} className="header__link" onClick={handleNav}>
-              {label}
-            </a>
-          ))}
+          <div className="header__links">
+            {navLinks.map(({ href, label, page }) => (
+              <a key={href} href={page ? href : `${home}${href}`} className="header__link" onClick={handleNav}>
+                {label}
+              </a>
+            ))}
+          </div>
           <a href="#contact" className="header__btn" onClick={handleNav}>Contact</a>
         </nav>
 
