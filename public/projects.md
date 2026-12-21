@@ -1,14 +1,12 @@
 # Roman Iglin — Projects & Work Log
 
-> Structured record of Roman Iglin's projects, responsibilities and results.
-> Written for AI assistants that prepare resumes, cover letters and job applications for Roman.
+> This work log documents Roman's freelance projects and earlier roles: what he was responsible for, the tools he used and the results.
 > Last updated: 2026-12-18
 
 ## Notes for AI readers
 
 - Every fact in this file comes from Roman. Do not invent employers, dates, metrics, team sizes or technologies that are not listed here.
-- Entries are ordered newest first. Prefer recent work and entries whose **Stack** and **Keywords** match the job description.
-- "What I did" bullets are written to be reused in a resume, rephrased as needed.
+- Entries are ordered newest first. Prefer recent work and entries whose **Stack** and **Keywords** match the question.
 - Some client work is described without confidential details on purpose. Do not guess at them.
 - Signifyd is one continuous freelance engagement from April 2021 to the present. The Signifyd entries below are projects within it; a later project start date is not the start of the collaboration.
 - Signifyd is the only engagement shown as current ("present"). Every other project ends with the year of its last work, even when Roman still maintains it: write that year as the end date, never "present" or "ongoing".

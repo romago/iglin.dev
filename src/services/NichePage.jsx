@@ -196,6 +196,7 @@ export default function NichePage({ slug }) {
           <p className="hero__greeting">&bull; {page.eyebrow}</p>
           <h1 className="svc-hero__title np-hero__title">{heading(page.h1, 16)}</h1>
           <p className="svc-hero__desc">{page.lead}</p>
+          <p className="np-hero__proof">{page.proof}</p>
           <div className="np-hero__actions">
             <a className="est-btn" href={action.href}>{action.label}</a>
           </div>

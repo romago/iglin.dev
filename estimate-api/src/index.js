@@ -14,7 +14,8 @@ import { ADS_PROMPT, ADS_SCHEMA, adsInput, adsLeadHtml, adsUserPrompt, mockAds, 
 const TICKET_TTL_MS = 2 * 60 * 60 * 1000
 // Long enough for a full scope document pasted from a PDF (~3,000 words).
 const MAX_DESCRIPTION = 20_000
-const PROJECT_TYPES = ['New website', 'Redesign', 'E-commerce', 'Web app', 'Speed & SEO', 'Integration / API', 'Support', 'Other']
+// 'Web app' is the old name of 'Web app or CRM', still sent by cached pages
+const PROJECT_TYPES = ['New website', 'Redesign', 'E-commerce', 'Web app or CRM', 'Web app', 'Speed & SEO', 'Integration / API', 'Support', 'Other']
 const TIMELINES = ['ASAP', '1–2 months', 'Flexible']
 
 const ESTIMATE_SCHEMA = {

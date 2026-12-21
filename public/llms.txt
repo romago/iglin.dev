@@ -4,7 +4,7 @@
 
 ## Work
 
-- [Projects & work log](https://iglin.dev/projects.md): every project with role, period, stack, what was done and results. Use it to write resumes, cover letters and job applications for Roman.
+- [Projects & work log](https://iglin.dev/projects.md): every project with role, period, stack, what was done and results.
 
 ## Contact
 

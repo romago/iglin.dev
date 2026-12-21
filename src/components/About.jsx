@@ -21,8 +21,10 @@ export default function About() {
               servers to fine-tuning animations and Core Web Vitals.
             </p>
             <p>
-              I take on a <strong>limited number of projects</strong> at a time, so each one gets my full
-              attention. Send me a link to your site and tell me what you’d like to change.
+              Tell me what you’re trying to do and what’s getting in the way. If you already have a site or
+              app, I’ll look at what’s worth keeping and what needs to change, then explain the scope and
+              cost in writing. I take on a <strong>limited number of projects</strong> at a time, so each
+              one gets my full attention.
             </p>
             <ul className="about__highlights">
               <li>
