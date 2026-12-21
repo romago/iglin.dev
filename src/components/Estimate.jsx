@@ -4,7 +4,7 @@ import { track } from '../lib/analytics'
 import BotCheckNote from './BotCheckNote'
 import './Estimate.css'
 
-const types = ['New website', 'Redesign', 'E-commerce', 'Web app', 'Speed & SEO', 'Integration / API', 'Support', 'Other']
+const types = ['New website', 'Redesign', 'E-commerce', 'Web app or CRM', 'Speed & SEO', 'Integration / API', 'Support', 'Other']
 const timelines = ['ASAP', '1–2 months', 'Flexible']
 const money = (v) => `$${v.toLocaleString('en-US')}`
 // Same limit as MAX_DESCRIPTION in estimate-api.

@@ -23,7 +23,8 @@ export const nichePages = [
       faq: 'QuickBooks Desktop integration FAQ',
     },
     lead:
-      'Stop retyping orders and price lists between your website and QuickBooks. I use QuickBooks Web Connector to connect your site to QuickBooks Desktop, so products, prices, inventory, customers and orders stay in sync on a schedule.',
+      'I connect your online store to QuickBooks Desktop, so orders flow into QuickBooks while prices and inventory stay current on your site. No more retyping orders or passing spreadsheets around.',
+    proof: 'For one distributor, about 7,500 items sync every hour.',
     problems: [
       'Your team enters web orders in QuickBooks by hand every day.',
       'Prices and inventory on the site lag behind QuickBooks because someone exports them by hand or only once a week.',
@@ -83,7 +84,8 @@ export const nichePages = [
       faq: 'Landing page speed FAQ',
     },
     lead:
-      'You pay for every click, so every extra second of load time costs you leads. I do WordPress speed optimization for landing pages: I find what’s actually slowing yours down and fix it at the source, without breaking your forms or ad tracking.',
+      'I do WordPress speed optimization for landing pages: I find what’s slowing yours down, fix it at the source, then test your forms and ad tracking so you can still see which clicks turn into leads.',
+    proof: 'For a moving company, I cut a landing page from 17.7 MB to about 0.9 MB.',
     problems: [
       'Your Google Ads or Meta landing page takes several seconds to show anything on a phone.',
       'PageSpeed Insights shows a red score and failing Core Web Vitals.',
@@ -138,7 +140,8 @@ export const nichePages = [
       faq: 'Figma to WordPress FAQ',
     },
     lead:
-      'Ready to turn your Figma design into a WordPress site? I build fast WordPress sites that match your design and are easy for your team to update. Every Figma to WordPress package has a fixed price and a delivery time.',
+      'I turn your Figma design into a fast, responsive WordPress site your team can edit without a developer. Every Figma to WordPress package has a fixed price and a delivery time.',
+    proof: 'I built a fellowship program site from Figma on a brand-new block theme.',
     problems: [
       'The design is finished and approved, but it’s been sitting in Figma because there’s nobody to build it.',
       'You tried a Figma to WordPress converter, and the page falls apart on a phone.',
@@ -211,7 +214,8 @@ export const nichePages = [
       faq: 'WordPress migration and hosting FAQ',
     },
     lead:
-      'Moving a site usually starts with another question: where should it live? My WordPress migration service covers the move and help choosing a host; you pay the host directly. I help you choose between shared hosting, managed hosting and a VPS, set it up, and move your site while the old one keeps running.',
+      'I move your WordPress site to a new host while the old one keeps running. Still choosing? I’ll help you compare shared hosting, managed hosting and a VPS, then set it up. You pay the host directly.',
+    proof: 'I upgraded a wholesale store’s server to PHP 8.5 with 12 seconds of maintenance mode.',
     problems: [
       'The renewal price keeps going up, and support takes days to get back to you.',
       'Your site slows down or goes offline whenever traffic picks up.',
@@ -291,7 +295,8 @@ export const nichePages = [
       faq: 'WPBakery migration FAQ',
     },
     lead:
-      'WPBakery pages are hard to edit and leave shortcodes everywhere. A WPBakery migration fixes both: I rebuild your site in the WordPress block editor (Gutenberg) with custom blocks, or in Elementor or Beaver Builder if you prefer drag and drop, so your team can edit pages without breaking the layout.',
+      'I rebuild your WPBakery pages in Gutenberg, Elementor or Beaver Builder and clean out the leftover shortcodes, so your team can edit pages without breaking the layout.',
+    proof: 'I moved FLS Transportation’s site from WPBakery to Beaver Builder.',
     problems: [
       'Editing a page in WPBakery breaks the layout, so even small changes have to wait for a developer.',
       'Turning WPBakery off would leave shortcodes like [vc_row] all over your content.',
@@ -345,7 +350,8 @@ export const nichePages = [
       faq: 'White-label WordPress development FAQ',
     },
     lead:
-      'White-label WordPress development for when your team is at capacity: I turn your Figma designs into WordPress sites under your agency’s brand, with custom block themes and ACF blocks your clients can edit. I also handle the speed, migration and server work around it.',
+      'When your developers are booked, I can take a WordPress build off your plate. Send me the Figma file and the deadline. I work under your agency’s brand, and you keep the client relationship.',
+    proof: 'I built two healthcare sites for an agency, one on a new custom block theme.',
     problems: [
       'A client project landed and your developers are already booked.',
       'The design is ready in Figma, but nobody is free to build it as an editable WordPress theme.',
@@ -399,7 +405,8 @@ export const nichePages = [
       faq: 'Drupal 7 migration FAQ',
     },
     lead:
-      'Drupal 7 stopped getting official security updates in January 2025. I handle the full Drupal 7 migration to Drupal 11, with your content, users, files and URLs, or help you manage the risks of running Drupal 7 until you’re ready to migrate.',
+      'Drupal 7 stopped getting official security updates in January 2025. I move your content, users, files and URLs to Drupal 11, rebuild custom features and check the data before launch.',
+    proof: 'I migrated a wholesale ordering platform with about 19,000 orders.',
     problems: [
       'Your site still runs Drupal 7, and official security updates ended on January 5, 2025.',
       'Your host is dropping old PHP versions, and the site may not survive the switch.',
@@ -458,7 +465,8 @@ export const nichePages = [
       faq: 'Attorney website FAQ',
     },
     lead:
-      'Your website is where someone with a legal problem decides which firm to contact. I design, build and tune WordPress sites for lawyers and attorneys so they load fast, rank for each practice area and make it easy to contact your firm from a phone.',
+      'I design and build WordPress sites for lawyers and attorneys that help people find the right practice area, get to know your firm and contact you from their phones. I also fix existing sites that load slowly.',
+    proof: 'I redesigned a Memphis law firm’s website and handle technical SEO for both of its sites.',
     problems: [
       'Your bankruptcy, injury and workers’ comp pages compete with each other in Google instead of each ranking for its own searches.',
       'Pages jump around while they load, so visitors tap the wrong thing or give up on the form.',
@@ -512,7 +520,8 @@ export const nichePages = [
       faq: 'PHP 8 upgrade FAQ',
     },
     lead:
-      'Old PHP versions no longer get security fixes, and hosts are phasing them out. I upgrade your WordPress, Drupal or custom PHP site to PHP 8, fix what breaks before visitors see it, and test the rollback plan before launch.',
+      'Is your host retiring your PHP version? I upgrade WordPress, Drupal and custom PHP sites to PHP 8, fix what breaks before visitors see it, and test the rollback plan before launch.',
+    proof: 'I took a wholesale platform from PHP 7.4 to 8.5 with 12 seconds of maintenance mode.',
     problems: [
       'Your host sent a notice: the PHP version your site runs on is being retired.',
       'You tried a newer PHP once and got a white screen or a fatal error.',
@@ -571,7 +580,8 @@ export const nichePages = [
       faq: 'Greenhouse job board integration FAQ',
     },
     lead:
-      'Stop copying job posts from Greenhouse into WordPress by hand. With a Greenhouse integration, your careers page pulls job listings from the Greenhouse Job Board API, so new openings appear and closed ones disappear on their own, in your site’s design.',
+      'Post a job in Greenhouse, and it shows up on your WordPress careers page at the next sync. Closed jobs come down the same way. Your team updates jobs in one place, and the listings match your site’s design.',
+    proof: 'I built the plugin that syncs Signifyd’s job listings with Greenhouse.',
     problems: [
       'Every new opening means a request to the web team to add it to the careers page.',
       'Closed roles stay on the site for weeks and candidates apply to jobs that no longer exist.',
@@ -629,7 +639,8 @@ export const nichePages = [
       faq: 'Multilingual WordPress FAQ',
     },
     lead:
-      'A translated page only helps when Google shows it to the right people. I build and maintain multilingual WordPress websites, with hreflang, translated page titles and meta descriptions, and a release process that keeps the live site safe.',
+      'I build and maintain multilingual WordPress websites: regional URLs, hreflang, and translated page titles and meta descriptions, so Google can show each visitor the right version.',
+    proof: 'I built Signifyd’s sites for Mexico and Brazil.',
     problems: [
       'Visitors in Mexico or Brazil land on your English pages.',
       'Translations get passed around in spreadsheets and pasted into WordPress by hand.',
@@ -687,7 +698,8 @@ export const nichePages = [
       faq: 'B2B wholesale ordering portal FAQ',
     },
     lead:
-      'Your wholesale customers shouldn’t have to call or email to place an order. I build B2B online ordering systems where each customer signs in, sees the prices you’ve set for their account and orders in minutes, and the orders go into QuickBooks automatically.',
+      'Give each wholesale customer a login, their own prices and a fast way to order online. Sales reps can order for their stores, and every order goes to QuickBooks automatically.',
+    proof: 'I built a portal where stores order from about 1,700 products.',
     problems: [
       'Orders arrive by phone, text and email, and someone enters every one of them by hand.',
       'Each store pays a different price, so a public price list or a regular online store doesn’t work.',
@@ -744,7 +756,8 @@ export const nichePages = [
       faq: 'Custom CRM FAQ',
     },
     lead:
-      'When your customers, orders and leads live in three tools that never quite agree, a CRM built around your business pulls them into one place. I do custom CRM development: web-based systems built around how your team works, connected to your website and accounting software.',
+      'I build web-based CRMs that bring your leads, customers and orders together, so your sales team can see what each customer buys and follow up without digging through spreadsheets.',
+    proof: 'For one distributor, I connected the CRM, the store portal and QuickBooks Desktop.',
     problems: [
       'Customer data sits in a CRM, orders in the online store and invoices in QuickBooks, and they never match.',
       'Your team pays per seat for features it doesn’t use and still keeps its own spreadsheets on the side.',
@@ -801,7 +814,8 @@ export const nichePages = [
       faq: 'WordPress job board FAQ',
     },
     lead:
-      'A job board depends on two things: employers who post and pay, and candidates who find the jobs and apply. I build WordPress job board websites on WP Job Manager that make both easy, from job search to checkout with Stripe.',
+      'I build WordPress job boards where employers post jobs and pay through Stripe, and candidates search, filter and apply without creating an account.',
+    proof: 'For 4CornersWork, I cut the job posting form from 32 fields to 12.',
     problems: [
       'The stock job board theme looks like every other one and is hard to change.',
       'Employers give up halfway through a long posting form.',
@@ -850,7 +864,8 @@ export const nichePages = [
       faq: 'AI automation FAQ',
     },
     lead:
-      'Writing product descriptions, translating pages and answering the same inquiries take hours every week. I offer AI automation services that connect to your own website and data: drafts in minutes, checked by you before anything goes live.',
+      'I connect AI to your website and data, so your team can draft product descriptions, translate pages and answer routine inquiries faster. You review everything before it goes live.',
+    proof: 'For one distributor, I built a tool that turned raw QuickBooks item names into clean titles and descriptions for about 1,700 products.',
     problems: [
       'Hundreds of products have cryptic names from your accounting system and no descriptions.',
       'Blog posts and SEO titles sit on the to-do list for months because nobody has time to write them.',
@@ -899,7 +914,8 @@ export const nichePages = [
       faq: 'Google Ads setup FAQ',
     },
     lead:
-      'Need someone to set up Google Ads for your business? Tell me what you sell and get a draft campaign plan with a one-time price in about 20 seconds. I set up the account, the campaign and the conversion tracking, and you approve everything before launch.',
+      'Tell me what you sell and get a draft campaign plan with a one-time price in about 20 seconds. I set up the account, the campaign and the conversion tracking, and you approve everything before launch.',
+    proof: 'For one online store, I fixed tracking that was counting homepage views as purchases.',
     // Replaces the default hero buttons.
     action: { label: 'Get my plan and price', href: '#plan' },
     problems: [
