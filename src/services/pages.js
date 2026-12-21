@@ -93,7 +93,7 @@ export const nichePages = [
       'You worry that touching tracking scripts will break conversions in Google Ads.',
     ],
     steps: [
-      { title: 'Measure', text: 'I run Lighthouse and PageSpeed on the page the way a phone sees it and list what slows it down: images, video, fonts, third-party tags and the server response.' },
+      { title: 'Measure', text: 'I run Lighthouse and PageSpeed Insights, Google’s speed tests, on the page the way a phone sees it and list what slows it down: images, video, fonts, third-party tags and the server response.' },
       { title: 'Cut the weight', text: 'Resize and compress images, re-encode video and load it only near the screen, and remove plugins and assets the page doesn’t use.' },
       { title: 'Cache and defer', text: 'Make the HTML cacheable at the host and the CDN, and delay third-party tags until the visitor interacts, so the page itself paints first.' },
       { title: 'Check leads and tracking', text: 'Before and after, I compare GA4, Google Ads and Meta Pixel hits and test the quote form, click-to-call and in-app browsers, so nothing that brings you leads breaks.' },
@@ -474,14 +474,14 @@ export const nichePages = [
       'Your Google reviews sit in a third-party slider that search engines can’t read.',
     ],
     steps: [
-      { title: 'Audit what Google sees', text: 'Search Console queries, the sitemap, redirects, indexing rules and Lighthouse on your key pages show which practice areas you rank for and what holds the rest back.' },
+      { title: 'Audit what Google sees', text: 'Search Console queries, the sitemap, redirects, indexing rules and Google’s speed test on your key pages show which practice areas you rank for and what holds the rest back.' },
       { title: 'Fix the structure', text: 'One clear page per practice area, menus built from real search data, and schema.org markup for the firm, the attorneys, services and FAQs.' },
-      { title: 'Rebuild or tune the theme', text: 'A custom theme on ACF flexible sections your staff can edit, or targeted fixes to the current one: critical CSS, font loading, reserved space for forms and readable contrast.' },
+      { title: 'Rebuild or tune the theme', text: 'A custom theme built from page sections your staff can edit themselves, or targeted fixes to the current one: faster loading of styles and fonts, space held for forms so the page doesn’t jump, and readable contrast.' },
       { title: 'Track leads and show reviews', text: 'A sticky mobile header with a tap-to-call button, GA4 lead conversion tracking, and your Google rating rendered on your own pages.' },
     ],
     caseStudy: {
       projectId: 'arthur-ray',
-      intro: 'A Memphis law firm runs two WordPress sites: one for bankruptcy and one for bankruptcy, personal injury and workers’ compensation. I redesigned one of them on a custom ACF theme and handle technical SEO, speed and security for both.',
+      intro: 'A Memphis law firm runs two WordPress sites: one for bankruptcy and one for bankruptcy, personal injury and workers’ compensation. I redesigned one of them on a custom WordPress theme and handle technical SEO, speed and security for both.',
     },
     offer: {
       kind: 'estimate',

@@ -11,7 +11,7 @@ const links = [
     href: 'https://partnernetwork.ionos.com/partner/roman.iglin?origin=PartnerBadge',
     rel: 'nofollow noopener noreferrer',
   },
-  { label: 'Old portfolio', href: 'https://iglin.us' },
+  { label: 'Previous site (iglin.us)', href: 'https://iglin.us' },
   { label: 'Free speed audit', href: '/services/landing-page-speed-optimization/#speed' },
   { label: 'All services', href: '/services/' },
 ]

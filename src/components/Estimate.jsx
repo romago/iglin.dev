@@ -4,11 +4,11 @@ import { track } from '../lib/analytics'
 import BotCheckNote from './BotCheckNote'
 import './Estimate.css'
 
-const types = ['New website', 'Redesign', 'E-commerce', 'Web app or CRM', 'Speed & SEO', 'Integration / API', 'Support', 'Other']
 const timelines = ['ASAP', '1–2 months', 'Flexible']
 const money = (v) => `$${v.toLocaleString('en-US')}`
 // Same limit as MAX_DESCRIPTION in estimate-api.
 const MAX_DESCRIPTION = 20000
+const MIN_DESCRIPTION = 40
 
 function Result({ estimate: e, ticket, onRestart }) {
   const [step, setStep] = useState('idle') // idle | form | sending | sent
@@ -139,12 +139,12 @@ function Result({ estimate: e, ticket, onRestart }) {
 export default function Estimate() {
   const enabled = apiEnabled
   const turnstile = useTurnstile('estimate')
-  const [type, setType] = useState(types[0])
   const [timeline, setTimeline] = useState(timelines[1])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
   const [length, setLength] = useState(0)
+  const [descInvalid, setDescInvalid] = useState(false)
   const formRef = useRef(null)
 
   const submit = async (ev) => {
@@ -152,14 +152,18 @@ export default function Estimate() {
     const f = new FormData(ev.currentTarget)
     const description = String(f.get('description')).trim()
     const website = String(f.get('website')).trim()
-    if (description.length > MAX_DESCRIPTION) {
-      setError(`Please shorten the description to ${MAX_DESCRIPTION.toLocaleString('en-US')} characters. It is ${description.length.toLocaleString('en-US')} now.`)
+    // The description is checked here, not by the browser: the counter under the field already
+    // says what is needed, so a failed submit only turns it red instead of adding a second message.
+    if (description.length < MIN_DESCRIPTION || description.length > MAX_DESCRIPTION) {
+      setDescInvalid(true)
+      ev.currentTarget.elements.description.focus()
       return
     }
+    setDescInvalid(false)
 
     if (!enabled) {
-      const body = `Project type: ${type}\nTimeline: ${timeline}\n${website ? `Website: ${website}\n` : ''}\n${description}`
-      window.location.href = `mailto:roman@iglin.dev?subject=${encodeURIComponent(`Project estimate: ${type}`)}&body=${encodeURIComponent(body)}`
+      const body = `Timeline: ${timeline}\n${website ? `Website: ${website}\n` : ''}\n${description}`
+      window.location.href = `mailto:roman@iglin.dev?subject=${encodeURIComponent('Project estimate')}&body=${encodeURIComponent(body)}`
       return
     }
     if (!turnstile.token) {
@@ -170,11 +174,11 @@ export default function Estimate() {
     setLoading(true)
     setError('')
     try {
-      const out = await post('/estimate', { type, timeline, description, website, company: f.get('company'), turnstileToken: turnstile.token }, 'ticket')
+      const out = await post('/estimate', { timeline, description, website, company: f.get('company'), turnstileToken: turnstile.token }, 'ticket')
       if (!out.estimate) throw new Error('Something went wrong. Please try again or email roman@iglin.dev.')
       setResult(out)
       // Not a lead yet: there is no email until the visitor asks for a quote (generate_lead in Result).
-      track('estimate_generated', { project_type: type })
+      track('estimate_generated', { project_type: out.estimate.project_type || 'Other' })
     } catch (err) {
       setError(err.message)
     } finally {
@@ -196,31 +200,26 @@ export default function Estimate() {
           Describe your project and get a ballpark price, hours and timeline in about 20 seconds.
         </p>
 
-        <form ref={formRef} className={`est-form${result ? ' est-form--done' : ''}`} onSubmit={submit} hidden={Boolean(result)}>
-          <fieldset className="est-group">
-            <legend>What do you need?</legend>
-            <div className="est-chips">
-              {types.map((t) => (
-                <label key={t} className="est-chip">
-                  <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} />
-                  <span>{t}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
+        <form ref={formRef} className={`est-form${result ? ' est-form--done' : ''}`} onSubmit={submit} hidden={Boolean(result)} noValidate>
           <label className="est-field">
             <span>Describe the project</span>
             <textarea
               name="description"
               rows={6}
               required
-              minLength={40}
-              onChange={(ev) => setLength(ev.target.value.length)}
+              minLength={MIN_DESCRIPTION}
+              aria-invalid={descInvalid ? true : undefined}
+              aria-describedby="est-desc-count"
+              onChange={(ev) => {
+                setLength(ev.target.value.length)
+                if (descInvalid && ev.target.value.trim().length >= MIN_DESCRIPTION) setDescInvalid(false)
+              }}
               placeholder="For example: a WordPress site for a moving company with 10 pages, a quote form that goes to our CRM, online booking and a Spanish version. We have a logo but no design."
             />
-            <small className={`est-count${length > MAX_DESCRIPTION ? ' est-count--over' : ''}`}>
-              {length.toLocaleString('en-US')} / {MAX_DESCRIPTION.toLocaleString('en-US')}
+            <small id="est-desc-count" className={`est-count${descInvalid || length > MAX_DESCRIPTION ? ' est-count--over' : ''}`} role={descInvalid ? 'alert' : undefined}>
+              {length < MIN_DESCRIPTION
+                ? `At least ${MIN_DESCRIPTION} characters · ${length} so far`
+                : `${length.toLocaleString('en-US')} / ${MAX_DESCRIPTION.toLocaleString('en-US')}`}
             </small>
           </label>
 

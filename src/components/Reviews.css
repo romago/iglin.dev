@@ -68,6 +68,9 @@
 
 .rev__more {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0;
   background: none;
   border: 0;

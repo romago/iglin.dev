@@ -19,7 +19,7 @@ export default function SpeedGauges() {
   const ref = useMotion('gauges')
   return (
     <div className="svc-gauges" ref={ref} role="img" aria-label="Lighthouse mobile score: 33 before, 98 after">
-      <Gauge label="Before" score={33} color="var(--accent-2)" />
+      <Gauge label="Before" score={33} color="#8a8a8a" />
       <svg className="svc-gauges__arrow" viewBox="0 0 44 16" fill="none" stroke="#a3a3a3" strokeWidth="2" aria-hidden="true">
         <path d="M1 8h41M35 1l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
       </svg>

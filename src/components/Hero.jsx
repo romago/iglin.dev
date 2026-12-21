@@ -18,11 +18,8 @@ export default function Hero() {
           Design, code, integrations and servers: one senior freelance developer handles it all.
         </p>
         <div className="hero__actions">
-          <a href="#projects" className="hero__btn hero__btn--primary">
-            View my work
-          </a>
-          <a href="#estimate" className="hero__btn hero__btn--outline">
-            Get an estimate ✦
+          <a href="#estimate" className="hero__btn hero__btn--primary">
+            Get an estimate
           </a>
         </div>
       </div>

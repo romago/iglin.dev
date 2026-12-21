@@ -15,6 +15,7 @@ export default function Header({ home = '' }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const burgerRef = useRef(null)
   const navRef = useRef(null)
+  const barContactRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -26,7 +27,9 @@ export default function Header({ home = '' }) {
   // Tab cycles between the links and the close button, and Escape closes it and returns focus.
   useEffect(() => {
     if (!menuOpen) return
-    const items = () => [...navRef.current.querySelectorAll('a'), burgerRef.current]
+    // Only what is visible: on phones the menu's own Contact is hidden and the bar's one is shown.
+    const items = () => [...navRef.current.querySelectorAll('a'), barContactRef.current, burgerRef.current]
+      .filter((el) => el && el.offsetParent !== null)
     items()[0].focus()
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -63,6 +66,9 @@ export default function Header({ home = '' }) {
           </div>
           <a href="#contact" className="header__btn" onClick={handleNav}>Contact</a>
         </nav>
+
+        {/* On phones the nav collapses into the burger, so Contact stays in the bar next to it. */}
+        <a ref={barContactRef} href="#contact" className="header__btn header__btn--bar" onClick={handleNav}>Contact</a>
 
         <button
           ref={burgerRef}

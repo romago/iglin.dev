@@ -14,16 +14,18 @@ import { ADS_PROMPT, ADS_SCHEMA, adsInput, adsLeadHtml, adsUserPrompt, mockAds, 
 const TICKET_TTL_MS = 2 * 60 * 60 * 1000
 // Long enough for a full scope document pasted from a PDF (~3,000 words).
 const MAX_DESCRIPTION = 20_000
-// 'Web app' is the old name of 'Web app or CRM', still sent by cached pages
-const PROJECT_TYPES = ['New website', 'Redesign', 'E-commerce', 'Web app or CRM', 'Web app', 'Speed & SEO', 'Integration / API', 'Support', 'Other']
+// The site form no longer asks for the type; the model picks it from the description.
+// A known type sent by an older page is still passed to the model as a hint.
+const PROJECT_TYPES = ['New website', 'Redesign', 'E-commerce', 'Web app or CRM', 'Speed & SEO', 'Integration / API', 'Support', 'Other']
 const TIMELINES = ['ASAP', '1–2 months', 'Flexible']
 
 const ESTIMATE_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['is_project', 'title', 'summary', 'complexity', 'items', 'timeline_weeks_min', 'timeline_weeks_max', 'stack', 'assumptions', 'questions'],
+  required: ['is_project', 'project_type', 'title', 'summary', 'complexity', 'items', 'timeline_weeks_min', 'timeline_weeks_max', 'stack', 'assumptions', 'questions'],
   properties: {
     is_project: { type: 'boolean', description: 'false if the text is not a real web project request (spam, jokes, unrelated questions)' },
+    project_type: { type: 'string', enum: PROJECT_TYPES, description: 'The category that best fits the request' },
     title: { type: 'string', description: 'Short project name, up to 8 words' },
     summary: { type: 'string', description: 'Two or three sentences: what will be built and the approach' },
     complexity: { type: 'string', enum: ['small', 'medium', 'large'] },
@@ -151,7 +153,7 @@ function startOfDay(now, timeZone) {
 
 async function handleEstimate(body, env, ctx, ip, request) {
   const input = {
-    type: PROJECT_TYPES.includes(body.type) ? body.type : 'Other',
+    type: PROJECT_TYPES.includes(body.type) ? body.type : '',
     timeline: TIMELINES.includes(body.timeline) ? body.timeline : 'Flexible',
     // Text pasted from PDFs often comes with runs of spaces and blank lines; squeeze them.
     description: String(body.description || '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*/g, '\n\n').trim().slice(0, MAX_DESCRIPTION),
@@ -164,6 +166,7 @@ async function handleEstimate(body, env, ctx, ip, request) {
 
   const raw = await askModel({ system: SYSTEM_PROMPT, schema: ESTIMATE_SCHEMA, prompt: userPrompt(input), mock: () => mockEstimate(input) }, env)
   const estimate = normalize(raw, Number(env.HOURLY_RATE))
+  input.type = estimate.project_type
   if (!estimate.is_project) {
     throw new UserError('This doesn’t look like a web project. Tell me what you want to build, change or fix.')
   }
@@ -367,7 +370,7 @@ async function verifyTicket(ticket, secret) {
 
 function userPrompt(input) {
   return [
-    `Project type: ${input.type}`,
+    input.type && `Project type chosen by the client: ${input.type}`,
     `Desired timeline: ${input.timeline}`,
     input.website && `Current website: ${input.website}`,
     'Client description:',
@@ -463,7 +466,8 @@ async function askClaude(req, env) {
 function mockEstimate(input) {
   return {
     is_project: true,
-    title: `${input.type} project`,
+    project_type: input.type || 'New website',
+    title: 'Mock project',
     summary: 'Mock estimate for local development. Set AI_PROVIDER to gemini or claude to get a real one.',
     complexity: 'medium',
     items: [
@@ -496,6 +500,7 @@ function normalize(raw, rate) {
 
   return {
     is_project: raw.is_project !== false && items.length > 0,
+    project_type: PROJECT_TYPES.includes(raw.project_type) ? raw.project_type : 'Other',
     title: String(raw.title || 'Your project').slice(0, 80),
     summary: String(raw.summary || '').slice(0, 600),
     complexity: ['small', 'medium', 'large'].includes(raw.complexity) ? raw.complexity : 'medium',

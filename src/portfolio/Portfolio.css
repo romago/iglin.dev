@@ -168,6 +168,15 @@
 }
 
 .pf-footer p { font-size: 0.85rem; color: var(--text-secondary); }
+.pf-footer__top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+.pf-footer__top:hover { color: var(--accent); }
 
 @media (max-width: 600px) {
   .pf-footer { text-align: left; }

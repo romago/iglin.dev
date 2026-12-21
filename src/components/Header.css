@@ -14,6 +14,13 @@
   box-shadow: 0 1px 0 var(--border);
 }
 
+/* backdrop-filter makes the header the containing block of its fixed children, which clips the
+   full-screen mobile menu to the bar's height. Drop the blur while the menu is open. */
+.header--scrolled:has(.header__nav--open) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .header__inner {
   position: relative;
   max-width: var(--max-width);
@@ -79,15 +86,24 @@
   opacity: 1;
 }
 
-/* Burger */
+.header__btn--bar { display: none; }
+
+/* Burger: a 44px tap target around the 24px icon */
 .header__burger {
   display: none;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px;
+  padding: 0;
+  position: relative;
+  z-index: 1;
 }
 
 .header__burger span {
@@ -105,6 +121,20 @@
 
 @media (max-width: 768px) {
   .header__burger { display: flex; }
+
+  .header__btn--bar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
+    margin-right: 12px;
+    padding: 0 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* The bar already shows Contact, so the open menu lists only the links. */
+  .header__nav > .header__btn { display: none; }
 
   .header__nav {
     display: none;
@@ -127,5 +157,4 @@
   }
 
   .header__link { font-size: 1.25rem; }
-  .header__btn { font-size: 1rem; padding: 12px 32px; }
 }

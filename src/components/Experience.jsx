@@ -2,16 +2,16 @@ import './Experience.css'
 
 const jobs = [
   {
-    title: 'Web Developer',
-    type: 'Freelance',
     company: 'Signifyd',
+    type: 'Ongoing',
+    scope: 'Corporate WordPress sites',
     location: 'San Jose, CA',
     period: 'Apr 2021 — Present',
     bullets: [
       'Build new site features and custom WordPress plugins.',
       'Pull in data through REST API integrations with G2, Greenhouse and Marketo.',
       'Build WordPress pages in Beaver Builder with custom HTML, CSS and JavaScript.',
-      'Optimize site performance: raised the Lighthouse performance score from 30 to 90.',
+      'Keep the site fast: page speed and Core Web Vitals work across all regional sites.',
       'Manage Google Tag Manager and GA4, including new tags, triggers and Consent Mode v2.',
       'Localize websites with Smartling (GDN and connector).',
       'Develop Marketo forms and HTML marketing emails.',
@@ -20,19 +20,18 @@ const jobs = [
     ],
   },
   {
-    title: 'Web Developer',
     company: 'Western Digital',
+    scope: 'AEM front-end development',
     location: 'Irvine, CA',
     period: 'May 2020 — Apr 2021',
     bullets: [
       'Built new cross-browser pages in Adobe Experience Manager (AEM).',
       'Tracked down and fixed front-end bugs.',
-      'Updated content in SAP Hybris.',
     ],
   },
   {
-    title: 'Web & Application Developer',
     company: 'Polish TV Company',
+    scope: 'Web apps, CRM and websites',
     location: 'New York, NY',
     period: 'Jun 2012 — Apr 2020',
     bullets: [
@@ -54,7 +53,7 @@ export default function Experience() {
   return (
     <section id="experience">
       <div className="section">
-        <h2 className="section-title">Experience</h2>
+        <h2 className="section-title">Clients</h2>
         <div className="exp__timeline">
           {jobs.map((job, i) => (
             <div key={i} className="exp__item">
@@ -63,11 +62,11 @@ export default function Experience() {
                 <div className="exp__header">
                   <div>
                     <div className="exp__title">
-                      <h3>{job.title}</h3>
+                      <h3>{job.company}</h3>
                       {job.type && <span className="exp__badge">{job.type}</span>}
                     </div>
                     <p className="exp__company">
-                      {job.company} <span>·</span> {job.location}
+                      {job.scope} <span>·</span> {job.location}
                     </p>
                   </div>
                   <span className="exp__period">{job.period}</span>

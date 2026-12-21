@@ -105,6 +105,8 @@ export default function Portfolio() {
       {/* No links on the portfolio: it has its own plain footer, not the site's. */}
       <footer className="pf-footer">
         <p>© {new Date().getFullYear()} Roman Iglin</p>
+        {/* Same-page anchor only: the case studies run long and the portfolio has no header nav. */}
+        <a className="pf-footer__top" href="#top">Back to top ↑</a>
       </footer>
 
       <Lightbox shot={openShot} onClose={() => setOpenShot(null)} />

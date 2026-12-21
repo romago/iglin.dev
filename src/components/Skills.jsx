@@ -7,7 +7,7 @@ const skillGroups = [
   },
   {
     category: 'CMS & Platforms',
-    items: ['WordPress', 'Drupal', 'Magento', 'AEM', 'Shopify', 'Joomla'],
+    items: ['WordPress', 'Drupal', 'Magento', 'AEM', 'Shopify'],
   },
   {
     category: 'Tools & DevOps',
@@ -19,11 +19,11 @@ const skillGroups = [
   },
   {
     category: 'Design',
-    items: ['Figma', 'Sketch', 'Adobe Photoshop', 'Adobe Illustrator', 'UI/UX Mockups', 'CorelDRAW'],
+    items: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'UI/UX Mockups'],
   },
   {
-    category: 'Services',
-    items: ['Jira', 'AWS', 'DigitalOcean', 'Mailchimp', 'Wrike', 'Redmine'],
+    category: 'Cloud & Workflow',
+    items: ['AWS', 'DigitalOcean', 'Cloudflare', 'WP Engine', 'Jira', 'Mailchimp'],
   },
 ]
 

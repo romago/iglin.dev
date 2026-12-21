@@ -37,7 +37,7 @@ export default function About() {
                 <span>→</span> DevOps: Linux / Apache / Nginx / MySQL server setup
               </li>
               <li>
-                <span>→</span> Performance: raised a Lighthouse score from 30 to 90
+                <span>→</span> Page speed and Core Web Vitals tuning
               </li>
               <li>
                 <span>→</span> GTM, GA4 and localization with Smartling

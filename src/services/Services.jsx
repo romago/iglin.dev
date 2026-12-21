@@ -3,6 +3,7 @@ import Footer from '../components/Footer'
 import HeroArt from '../components/HeroArt'
 import ServiceArt from './ServiceArt'
 import SpeedGauges from './SpeedGauges'
+import ClosingCta from './ClosingCta'
 import { heading } from './heading'
 import { formatPrice, services } from './packages'
 import '../components/Hero.css'
@@ -130,6 +131,12 @@ export default function Services() {
             </div>
           ))}
         </section>
+
+        <ClosingCta
+          text="Tell me what you need built, fixed or moved. You get a ballpark price and timeline in about 20 seconds, and a reply from me within one business day."
+          label="Get an estimate"
+          href="/#estimate"
+        />
       </main>
       <Footer />
     </>

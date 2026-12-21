@@ -37,6 +37,8 @@
   margin-bottom: 20px;
   font-size: 1rem;
   line-height: 1.8;
+  max-width: 70ch;
+  text-wrap: pretty;
 }
 
 .about__text strong { color: var(--text-primary); }

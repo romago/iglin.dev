@@ -33,10 +33,10 @@
   margin-top: 4px;
   position: relative;
   z-index: 1;
-  box-shadow: 0 0 10px rgba(168, 255, 62, 0.3);
 }
 
 .exp__content {
+  text-wrap: pretty;
   flex: 1;
   background: var(--bg-card);
   border: 1px solid var(--border);
