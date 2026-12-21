@@ -1,0 +1,6 @@
+/* The site header is fixed, so the hero starts below it (as on /services/). */
+.work-hero { padding-top: 168px; }
+
+@media (max-width: 768px) {
+  .work-hero { padding-top: 132px; }
+}

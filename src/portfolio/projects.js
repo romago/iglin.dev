@@ -1,5 +1,5 @@
-// Case studies for portfolio.iglin.dev. Facts come from public/projects.md;
-// keep them in sync and never add contact details here.
+// Case studies for iglin.dev/work/ and portfolio.iglin.dev. Facts come from public/projects.md;
+// keep them in sync and never add contact details here (the portfolio has none).
 import pmHome from './shots/peoplemovers-home-mobile.webp'
 import pmWhiteGlove from './shots/peoplemovers-wg-full.webp'
 import flsFull from './shots/fls-full.webp'

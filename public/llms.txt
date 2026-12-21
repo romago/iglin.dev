@@ -4,12 +4,12 @@
 
 ## Work
 
+- [Case studies](https://iglin.dev/work/): selected client projects with screenshots and results.
 - [Projects & work log](https://iglin.dev/projects.md): every project with role, period, stack, what was done and results.
 
 ## Contact
 
 - [Website and services](https://iglin.dev/)
-- [Portfolio](https://portfolio.iglin.dev/)
 - [LinkedIn](https://www.linkedin.com/in/roman-iglin/)
 - [GitHub](https://github.com/romago)
 - Email: roman@iglin.dev

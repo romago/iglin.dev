@@ -1,6 +1,6 @@
-// schema.org JSON-LD for iglin.dev, /services/ and portfolio.iglin.dev.
+// schema.org JSON-LD for iglin.dev, /services/, /work/ and portfolio.iglin.dev.
 // The home and services graphs are inlined into the HTML at build time (vite.config.js);
-// the portfolio graph is rendered by Portfolio.jsx because it needs the built image URLs.
+// the portfolio and /work/ graphs are rendered by Portfolio.jsx and Work.jsx because they need the built image URLs.
 
 import { findPackage, findService } from '../services/packages.js'
 
@@ -31,7 +31,6 @@ export const person = {
     'https://www.upwork.com/freelancers/~01804b6061bf805cfd',
     'https://partnernetwork.ionos.com/partner/roman.iglin',
     'https://contra.com/roman_iglin',
-    'https://portfolio.iglin.dev/',
   ],
 }
 
@@ -198,39 +197,51 @@ export function nicheGraph(page) {
 // The main screenshot of a case study: the desktop shot, or the first phone shot.
 const shotOf = (p) => (p.visual.browser || p.visual.phones?.[0] || p.visual.phone)?.src
 
+// The case studies as a CollectionPage of CreativeWorks, for a page at pageUrl.
+function caseStudiesPage(projects, imageUrl, pageUrl, name) {
+  return {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name,
+    description: 'Case studies of websites and apps Roman Iglin built, redesigned and sped up.',
+    author: personRef,
+    inLanguage: 'en',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: projects.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'CreativeWork',
+          '@id': `${pageUrl}#${p.id}`,
+          url: `${pageUrl}#${p.id}`,
+          name: p.title,
+          headline: p.tagline,
+          description: p.summary,
+          image: shotOf(p) && imageUrl(shotOf(p)),
+          creator: personRef,
+          keywords: p.stack.join(', '),
+          about: (p.links || (p.url ? [{ label: p.title, url: p.url }] : [])).map((l) => ({ '@type': 'WebSite', name: l.label === 'Visit live site' ? p.title : l.label, url: l.url })),
+        },
+      })),
+    },
+  }
+}
+
 // The portfolio carries no contacts, so its author has no email or profile links, in the markup either.
 export function portfolioGraph(projects, imageUrl) {
-  const pageUrl = 'https://portfolio.iglin.dev/'
   return graph([
     { ...person, email: undefined, sameAs: undefined },
-    {
-      '@type': 'CollectionPage',
-      '@id': `${pageUrl}#page`,
-      url: pageUrl,
-      name: 'Web Developer Portfolio — Selected Work',
-      description: 'Case studies of websites and apps Roman Iglin built, redesigned and sped up.',
-      author: personRef,
-      inLanguage: 'en',
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: projects.map((p, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          item: {
-            '@type': 'CreativeWork',
-            '@id': `${pageUrl}#${p.id}`,
-            url: `${pageUrl}#${p.id}`,
-            name: p.title,
-            headline: p.tagline,
-            description: p.summary,
-            image: shotOf(p) && imageUrl(shotOf(p)),
-            creator: personRef,
-            keywords: p.stack.join(', '),
-            about: (p.links || (p.url ? [{ label: p.title, url: p.url }] : [])).map((l) => ({ '@type': 'WebSite', name: l.label === 'Visit live site' ? p.title : l.label, url: l.url })),
-          },
-        })),
-      },
-    },
+    caseStudiesPage(projects, imageUrl, 'https://portfolio.iglin.dev/', 'Web Developer Portfolio — Selected Work'),
+  ])
+}
+
+// iglin.dev/work/: the same case studies on the main site, part of its graph.
+export function workGraph(projects, imageUrl) {
+  return graph([
+    person,
+    { ...caseStudiesPage(projects, imageUrl, `${SITE}work/`, 'Case Studies — Websites, Web Apps and CRMs'), isPartOf: { '@id': WEBSITE_ID } },
   ])
 }
 

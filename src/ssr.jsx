@@ -4,6 +4,7 @@ import { renderToString } from 'react-dom/server'
 import App from './App.jsx'
 import Services from './services/Services.jsx'
 import Portfolio from './portfolio/Portfolio.jsx'
+import Work from './work/Work.jsx'
 import NichePage from './services/NichePage.jsx'
 export { nichePages } from './services/pages.js'
 export { nicheNav } from './services/nav.js'
@@ -15,5 +16,6 @@ export const pages = {
   home: () => render(<App />),
   services: () => render(<Services />),
   portfolio: () => render(<Portfolio />),
+  work: () => render(<Work />),
   niche: (slug) => render(<NichePage slug={slug} />),
 }

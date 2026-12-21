@@ -7,10 +7,10 @@ import araksDesktop from './shots/araks-desktop.webp'
 import araksPhone from './shots/araks-phone.webp'
 import './Projects.css'
 
-const PORTFOLIO = 'https://portfolio.iglin.dev'
+const WORK = '/work/'
 
-// The strongest case studies from portfolio.iglin.dev, as short cards; the id is the anchor of the case there.
-// Shots are small top crops of src/portfolio/shots. Labels are shorter than in the portfolio, in the order of its metrics.
+// The strongest case studies from /work/, as short cards; the id is the anchor of the case there.
+// Shots are small top crops of src/portfolio/shots. Labels are shorter than on /work/, in the order of its metrics.
 const cards = [
   {
     id: 'signifyd',
@@ -34,7 +34,7 @@ const cards = [
 
 function WorkCard({ id, desktop, phone, labels, project }) {
   return (
-    <a className="work-card" href={`${PORTFOLIO}/#${id}`} target="_blank" rel="noopener noreferrer">
+    <a className="work-card" href={`${WORK}#${id}`}>
       <div className="work-card__visual" aria-hidden="true">
         <div className="work-card__devices">
           <div className="work-card__monitor">
@@ -75,8 +75,8 @@ export default function Projects() {
           <p>
             {projects.length - cards.length} more case studies with screenshots and results.
           </p>
-          <a href={PORTFOLIO} className="projects__more-btn" target="_blank" rel="noopener noreferrer">
-            View full portfolio ↗
+          <a href={WORK} className="projects__more-btn">
+            See all case studies
           </a>
         </div>
       </div>
