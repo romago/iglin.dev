@@ -34,7 +34,7 @@ One senior developer, working professionally since 2010, handles the whole job: 
 - Services cover WordPress (custom block themes, Figma to WordPress, migrations, speed), Drupal (7 to 11 migrations), React web apps, custom CRMs and B2B ordering portals, QuickBooks and Greenhouse integrations, AI automation, Linux VPS setup and Google Ads setup.
 - Freelance projects only. The site never says Roman is looking for a job, and it has no recruiter wording.
 - All communication is in writing (email or forms). The site never offers a call, a "short call" or call booking.
-- Not decided: the homepage H1 wording. It should name websites, web apps and CRMs and keep "fast, reliable".
+- Homepage H1 (trial since 2026-12-21): "Websites, web apps and CRMs" with "built to stay fast and reliable" under it. The name sits in the line above it.
 
 ## Brand Commitments
 

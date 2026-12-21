@@ -6,10 +6,10 @@ export default function Hero() {
     <section id="hero" className="hero">
       <HeroArt />
       <div className="hero__inner">
-        <p className="hero__greeting">Based in the USA · Working nationwide</p>
+        <p className="hero__greeting">Roman Iglin · Full stack developer · USA</p>
         <h1>
-          <span className="hero__name">Roman Iglin</span>
-          <span className="hero__title">Full Stack Developer</span>
+          <span className="hero__name">Websites, web apps and&nbsp;CRMs</span>
+          <span className="hero__title">built to stay fast and reliable</span>
         </h1>
         <p className="hero__desc">
           I build and rebuild custom WordPress and Drupal websites and React web apps for companies

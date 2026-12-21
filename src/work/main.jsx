@@ -1,0 +1,16 @@
+import { StrictMode } from 'react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import '../index.css'
+import '../lib/analytics'
+import Work from './Work.jsx'
+
+const root = document.getElementById('root')
+const app = (
+  <StrictMode>
+    <Work />
+  </StrictMode>
+)
+
+// Production HTML is prerendered (scripts/prerender.mjs), so hydrate it; the dev server serves an empty root.
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)
