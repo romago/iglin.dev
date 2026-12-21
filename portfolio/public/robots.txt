@@ -1,5 +1,4 @@
-# portfolio.iglin.dev is open to search engines and AI assistants.
+# portfolio.iglin.dev is for Upwork links only. Crawling stays open so search engines
+# can read the noindex tag in the page; the site has no sitemap on purpose.
 User-agent: *
 Allow: /
-
-Sitemap: https://portfolio.iglin.dev/sitemap.xml
