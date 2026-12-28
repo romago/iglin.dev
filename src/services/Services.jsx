@@ -28,18 +28,18 @@ const groups = [
     title: 'Integrations and custom tools',
     art: 'integrations',
     items: [
-      ['quickbooks-website-integration', 'QuickBooks Desktop integration', 'Products, prices, stock and orders sync with your site.'],
+      ['quickbooks-website-integration', 'QuickBooks integration', 'Products, prices, inventory and orders sync with your site or WooCommerce store.'],
       ['greenhouse-wordpress-integration', 'Greenhouse job board', 'Open jobs on your own careers page, always up to date.'],
       ['b2b-wholesale-ordering-portal', 'B2B ordering portal', 'Each store sees its own prices and orders online.'],
       ['custom-crm-development', 'Custom CRM', 'Customers, leads, orders and reports in one system.'],
-      ['ai-automation', 'AI automation', 'Product descriptions, SEO and translation, checked by you.'],
+      ['ai-automation', 'AI automation and integration', 'Product descriptions, translation and custom chatbots.'],
     ],
   },
   {
     title: 'Upgrades, migrations and support',
     art: 'upgrades',
     items: [
-      ['drupal-7-migration', 'Drupal 7 to Drupal 11', 'Content, users, files and URLs stay intact.'],
+      ['drupal-7-migration', 'Drupal migration', 'Drupal 7 to Drupal 11: content, users, files and URLs stay intact.'],
       ['drupal-support-maintenance', 'Drupal support and maintenance', 'Security updates, fixes and Drupal 10 to 11 upgrades.'],
       ['wpbakery-to-beaver-builder-migration', 'WPBakery migration', 'Pages rebuilt in Gutenberg, Elementor or Beaver Builder.'],
       ['legacy-php-upgrade', 'PHP 8 upgrade', 'From PHP 5 or 7, with backups and a rollback plan.'],
@@ -70,7 +70,7 @@ export default function Services() {
             <h2 className="svc-title">Fixed-price services</h2>
             <div className="svc-grid">
               <a className="svc-card svc-card--speed" href="/services/landing-page-speed-optimization/">
-                <h3>WordPress speed optimization</h3>
+                <h3>{heading('WordPress speed optimization')}</h3>
                 <p>I find what’s actually slowing your site down and fix it at the source, without breaking your forms or tracking.</p>
                 <SpeedGauges />
                 <p className="svc-card__note">Lighthouse mobile score of a moving company’s ad landing page</p>
@@ -82,7 +82,7 @@ export default function Services() {
               </a>
               <a className="svc-card svc-card--figma" href="/services/figma-to-wordpress/">
                 <div>
-                  <h3>Figma to WordPress</h3>
+                  <h3>{heading('Figma to WordPress')}</h3>
                   <p>A fast site that matches your design and is easy to edit.</p>
                   <strong className="svc-card__price">{from('figma-wordpress')}</strong>
                 </div>
