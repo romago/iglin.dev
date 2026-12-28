@@ -10,7 +10,7 @@ const isBot =
   typeof navigator !== 'undefined' &&
   (navigator.webdriver ||
     // "Cubot" is a phone brand, not a bot. No lookbehind here: Safari before 16.4 fails to parse it.
-    /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|phantomjs|selenium|puppeteer|playwright/i.test(
+    /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|inspectiontool|googleother|gtmetrix|pingdom|phantomjs|selenium|puppeteer|playwright/i.test(
       navigator.userAgent.replace(/cubot/gi, ''),
     ))
 // Own visits: open any page with ?notrack=1 once per browser to stop counting it (?notrack=0 undoes it).
