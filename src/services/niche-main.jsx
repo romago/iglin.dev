@@ -3,18 +3,23 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import '../index.css'
 import '../lib/analytics'
 import NichePage from './NichePage.jsx'
-import { findNichePage, nichePages } from './pages'
-
-// Live pages are /services/<slug>/; on the dev server the template is /services/page/?p=<slug>.
-const fromPath = window.location.pathname.split('/').filter(Boolean)[1]
-const slug = findNichePage(fromPath)?.slug || new URLSearchParams(window.location.search).get('p') || nichePages[0].slug
 
 const root = document.getElementById('root')
-const app = (
+const app = (page) => (
   <StrictMode>
-    <NichePage slug={slug} />
+    <NichePage page={page} />
   </StrictMode>
 )
 
-if (root.hasChildNodes()) hydrateRoot(root, app)
-else createRoot(root).render(app)
+// Live pages at /services/<slug>/ carry their own copy as JSON (scripts/prerender.mjs).
+const data = document.getElementById('page-data')
+if (data) {
+  hydrateRoot(root, app(JSON.parse(data.textContent)))
+} else if (import.meta.env.DEV) {
+  // The dev server serves an empty template, so take the page from the full list: by path or ?p=<slug>.
+  import('./pages').then(({ findNichePage, nichePages }) => {
+    const slug = window.location.pathname.split('/').filter(Boolean)[1]
+    const query = new URLSearchParams(window.location.search).get('p')
+    createRoot(root).render(app(findNichePage(slug) || findNichePage(query) || nichePages[0]))
+  })
+}

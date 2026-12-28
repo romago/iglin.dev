@@ -11,6 +11,7 @@ import CaseStudies, { useCaseStudyTracking } from '../portfolio/CaseStudies'
 import '../components/Hero.css'
 import '../components/Estimate.css'
 import '../portfolio/Portfolio.css'
+import { caseServices } from './caseServices'
 import './Work.css'
 
 const skills = [
@@ -69,7 +70,7 @@ export default function Work() {
           </ul>
         </section>
 
-        <CaseStudies onOpen={openScreenshot} />
+        <CaseStudies onOpen={openScreenshot} services={caseServices} />
 
         <ClosingCta
           text="Tell me what you need built, fixed or moved. You get a ballpark price and timeline in about 20 seconds, and a reply from me within one business day."

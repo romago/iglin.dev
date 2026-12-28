@@ -272,7 +272,7 @@ export const nichePages = [
       { q: 'What happens to my email when I change hosts?', a: 'That’s the part people forget. If your mailboxes are with the old host, they need a new home before you cancel the plan. If they’re with Google or Microsoft, the DNS records have to move along with the site. The Full move package includes those records.' },
       { q: 'Will my site be faster on a new host?', a: 'Only if the old server was the problem. Huge images and heavy plugins move along with the site. If you’re not sure, start with my [free speed audit](/services/landing-page-speed-optimization/#speed) before you pay for a new plan.' },
       { q: 'Can you update PHP during the move?', a: 'Yes, and it’s a good time to do it. It’s included in the Store or large site package and in the top VPS package. If old plugins or custom code don’t run on a current version, that’s a separate [PHP 8 upgrade](/services/legacy-php-upgrade/).' },
-      { q: 'Who looks after the VPS once it’s set up?', a: 'You own it, with the logins and setup notes in your hands. The top package comes with off-site backups, monitoring and 30 days of support. After that you can take over or [ask me](#contact) to keep an eye on it.' },
+      { q: 'Who looks after the VPS once it’s set up?', a: 'You own it, with the logins and setup notes in your hands. The top package comes with off-site backups, monitoring and 30 days of support. After that you can take over or [ask me](#contact) to keep an eye on it. If the site runs on Drupal, that’s part of my [Drupal website maintenance](/services/drupal-support-maintenance/).' },
     ],
   },
   {
@@ -435,7 +435,7 @@ export const nichePages = [
     },
     faq: [
       { q: 'Is Drupal 7 still supported?', a: 'No. Official Drupal 7 support, including security updates, ended on January 5, 2025. Paid extended support exists from a few vendors, but your site gets no new core security releases from the Drupal project.' },
-      { q: 'Should I migrate from Drupal 7 to Drupal 10 or Drupal 11?', a: 'Drupal 11. Drupal 10 reached end of life on December 11, 2026, so there’s no reason to move to it now. Drupal 11 is supported until December 2028, and moving on to Drupal 12 later is a regular upgrade, not a rebuild.' },
+      { q: 'Should I migrate from Drupal 7 to Drupal 10 or Drupal 11?', a: 'Drupal 11. Drupal 10 reached end of life on December 11, 2026, so there’s no reason to move to it now. Drupal 11 is supported until December 2028, and moving on to Drupal 12 later is a regular upgrade, not a rebuild. If your site is already on Drupal 10, see [Drupal support and upgrades](/services/drupal-support-maintenance/).' },
       { q: 'Can I migrate from Drupal 7 straight to Drupal 12?', a: 'No. Drupal 12 came out in December 2026 without the modules that import Drupal 6 and 7 sites, so the path is Drupal 7 to Drupal 11 first, then a regular upgrade to Drupal 12.' },
       { q: 'Can I upgrade Drupal 7 to Drupal 11 in place?', a: 'No. Drupal 8 and later are a different codebase, so there’s no in-place upgrade. Content, users and files are moved into a new Drupal 11 site with the core Migrate API, and the theme and custom modules are rebuilt.' },
       { q: 'Will I lose my SEO when I migrate from Drupal 7?', a: 'Not if every old URL keeps working. I map old paths to new ones with 301 redirects and carry over titles and metadata. On the [Drupal site above](#case) about 3,900 old URLs redirect automatically.' },
@@ -443,6 +443,80 @@ export const nichePages = [
       { q: 'Can I keep Drupal 7 a bit longer?', a: 'For a limited time, if it’s kept patched and you [upgrade PHP](/services/legacy-php-upgrade/) to a supported version. I moved the [Drupal 7 site above](#case) from PHP 7.4 to 8.5 with backups, a rollback plan and 12 seconds of maintenance mode. It buys time; it doesn’t replace the migration.' },
       { q: 'Should I move from Drupal 7 to WordPress instead?', a: 'If the site is mostly pages, news and forms, WordPress is often cheaper to run and easier for editors. For complex data, permissions or custom workflows, Drupal 11 is the better fit. The audit will show which one suits your site. If you already have a new design, see my [Figma to WordPress](/services/figma-to-wordpress/) prices.' },
       { q: 'How much does a Drupal 7 migration cost?', a: 'It depends on content types, custom modules and the number of unique page layouts. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
+    ],
+  },
+  {
+    slug: 'drupal-support-maintenance',
+    draft: false,
+    metaTitle: 'Drupal Support & Maintenance Services | Roman Iglin',
+    metaDescription:
+      'Drupal support and maintenance services from one senior developer: security updates, bug fixes, tested backups and Drupal 10 to 11 upgrades.',
+    service: 'Drupal support and maintenance',
+    eyebrow: 'Drupal care and upgrades',
+    // Last item of the BreadcrumbList schema; not shown on the page.
+    crumb: 'Drupal support',
+    h1: 'Drupal support and maintenance',
+    // Section headings (H2), written as searches. Drupal 7 searches belong to the drupal-7-migration page.
+    headings: {
+      problems: 'Signs your Drupal website needs support',
+      compare: 'Drupal maintenance, an upgrade or a one-time fix?',
+      steps: 'How Drupal website maintenance works',
+      case: 'Case study: Drupal support for a wholesaler since 2017',
+      pricing: 'Drupal maintenance cost',
+      faq: 'Drupal support FAQ',
+    },
+    lead:
+      'I provide Drupal support and maintenance for sites that have lost their developer or fallen behind on updates. I install security releases, fix bugs, keep backups you can restore, and upgrade Drupal 10 to Drupal 11.',
+    proof: 'I’ve been building and maintaining Drupal sites since 2010.',
+    problems: [
+      'Your site is on Drupal 10, which stopped getting security updates on December 11, 2026.',
+      'The status report is full of red warnings, and nobody wants to be the one who clicks Update.',
+      'The developer or agency that built the site is gone, and there’s no documentation.',
+      'Backups are supposed to run every night, but no one has ever tried to restore one.',
+    ],
+    compare: {
+      intro: 'Most Drupal sites need one of these three. If you’re not sure which, describe what’s going on and I’ll tell you.',
+      items: [
+        { title: 'Monthly maintenance', fit: 'Best for a site your business depends on', text: 'Core and module updates, backup checks, bug fixes and small changes every month, handled by a developer who already knows your site.' },
+        { title: 'Drupal 10 to 11 upgrade', fit: 'Best if you’re still on Drupal 10', text: 'I check every module and your custom code for Drupal 11, fix or replace what isn’t ready, and rehearse the upgrade on a copy before touching the live site.' },
+        { title: 'One-time fix', fit: 'Best for a single, clear problem', text: 'A broken form, a failed update, an error after a hosting change or a page that takes ten seconds to open. I find the cause, fix it and explain what happened.' },
+      ],
+    },
+    steps: [
+      { title: 'Review the site', text: 'I go through the core and module versions, open security advisories, custom code, error logs, the server and the backups. You get a written list of what’s urgent and what can wait.' },
+      { title: 'Make it safe to change', text: 'I set up a staging copy, put the code in Git if it isn’t there yet, and restore a backup to prove it works.' },
+      { title: 'Catch up on updates', text: 'Overdue security releases go first, then the remaining modules. Each update is tested on staging, and I check your key pages and forms before and after it goes live.' },
+      { title: 'Keep it current', text: 'From then on I install new security releases, check the backups and work through your list of fixes and small changes. Every month you get a short written summary.' },
+    ],
+    caseStudy: {
+      projectId: 'araks',
+      intro: 'A Los Angeles food distributor takes its store orders on a Drupal Commerce site, so downtime costs it sales. I’ve been its developer and server administrator since 2017, through Drupal 7 and now Drupal 11.',
+      points: [
+        'Nightly backups had been failing without anyone noticing. I fixed them, added encrypted copies stored off the server, and tested a full restore.',
+        'The site used to hang when database queries blocked one another. I tracked down the cause and fixed it.',
+        'When its PHP version ran out of security fixes, I upgraded it on the live site, which spent 12 seconds in maintenance mode.',
+      ],
+    },
+    review: {
+      text: 'Roman has been our web developer since 2017. He built and maintains our wholesale ordering site and the server it runs on. […] He is responsive, explains things clearly, and keeps the site secure and backed up.',
+      author: 'Aram Arutyunyan',
+      role: 'Araks Inc (wholesale food distributor)',
+      source: { label: 'IONOS', url: 'https://partnernetwork.ionos.com/partner/roman.iglin#ratings' },
+    },
+    offer: {
+      kind: 'estimate',
+      text: 'Monthly maintenance depends on how many modules and how much custom code the site has, and how often you need changes. An upgrade or a one-time fix gets its own quote. Tell me your Drupal version and what’s bothering you, and I’ll reply by email with a ballpark price.',
+    },
+    faq: [
+      { q: 'What do Drupal maintenance services include?', a: 'Core and module security updates, a staging copy to test them on, backups with a restore test, error log checks, bug fixes and small changes to content types, views, forms and templates. Server updates can be included if you manage your own server.' },
+      { q: 'Is Drupal 10 still supported?', a: 'No. Support ended on December 11, 2026, and the Drupal project no longer releases security fixes for version 10. The site won’t stop working, but new vulnerabilities will stay open until you upgrade to Drupal 11.' },
+      { q: 'Is upgrading from Drupal 10 to 11 a full migration?', a: 'No. The site is upgraded in place with Composer, so you don’t rebuild it or move the content. It has to be on Drupal 10.3 or later and PHP 8.3 or later first. Most of the work goes into modules and custom code that aren’t ready for Drupal 11.' },
+      { q: 'Can I skip Drupal 11 and go straight to Drupal 12?', a: 'Not from Drupal 10. The supported path is Drupal 11 first, then Drupal 12, which also needs PHP 8.5. For most sites Drupal 11 is the right place to be now: it’s supported until December 2028, and more modules are ready for it.' },
+      { q: 'Do you support Drupal 7 sites?', a: 'I can keep one running while we plan the way out, but official security updates for it ended in January 2025. The long-term answer is a [Drupal 7 to Drupal 11 migration](/services/drupal-7-migration/), which is a bigger job than an upgrade from Drupal 10.' },
+      { q: 'Can you take over a Drupal site someone else built?', a: 'Yes, even when little is left of it. A foundation once gave me nothing but database backups of its old Drupal 9 site: no code, no theme, no images. I rebuilt the code from the versions recorded in the database and recovered the design from the Internet Archive, and 108 of 109 pages opened without errors on a private copy.' },
+      { q: 'How often does Drupal need security updates?', a: 'Drupal core has a security release window once a month, usually on the third Wednesday, though not every window brings a release. Contributed modules publish their own fixes in between, so a site should be checked more than once a month.' },
+      { q: 'Do you offer 24/7 Drupal support?', a: 'No. I’m an independent developer and reply within one business day. What you get is the same developer every time, one who knows your code and your server. If you need someone on call around the clock with a guaranteed response time, an agency is a better fit.' },
+      { q: 'How much does Drupal maintenance cost per month?', a: 'It depends on the size of the site and how many changes you ask for. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
     ],
   },
   {
@@ -553,7 +627,7 @@ export const nichePages = [
       { q: 'Which PHP 8 version should I upgrade to?', a: 'For most sites, PHP 8.4 or 8.5. PHP 8.1 is already out of support, and security fixes for PHP 8.2 end on December 31, 2026. PHP 8.4 gets them through 2028 and PHP 8.5 through 2029. PHP 8.6 came out in November 2026, so some plugins and modules may need time to catch up.' },
       { q: 'Can you upgrade a site from PHP 5 to PHP 8?', a: 'Yes. It takes more code changes than a move from PHP 7.4, because older functions such as mysql_query() are gone. Automated converters handle part of it; the rest is fixed by hand and tested on a staging copy.' },
       { q: 'Will upgrading to PHP 8 break my WordPress site?', a: 'Current WordPress core runs on PHP 8, so problems usually come from old plugins, themes or custom code. That’s why the fixes happen on a staging copy first.' },
-      { q: 'Can Drupal 7 run on PHP 8?', a: 'Yes, with up-to-date core and modules. The [store above](#case) ran Drupal 7 on PHP 8.5 until its move to Drupal 11. It buys time, but Drupal 7 itself no longer gets official updates, so plan the [move to Drupal 11](/services/drupal-7-migration/) too.' },
+      { q: 'Can Drupal 7 run on PHP 8?', a: 'Yes, with up-to-date core and modules. The [store above](#case) ran Drupal 7 on PHP 8.5 until its move to Drupal 11. It buys time, but Drupal 7 itself no longer gets official updates, so plan the [move to Drupal 11](/services/drupal-7-migration/) too. For newer versions, PHP updates are part of my [Drupal maintenance](/services/drupal-support-maintenance/).' },
       { q: 'Will PHP 8 make my site faster?', a: 'Usually, yes. In the project above, uncached product pages went from 7.9 to 10.9 requests per second, 38% more, after the switch from PHP 7.4 to 8.5.' },
       { q: 'How much downtime does a PHP upgrade need?', a: 'With a rehearsed switch, seconds to minutes. The project above needed 12 seconds of maintenance mode; the backup and the rollback were scripted beforehand.' },
       { q: 'Can you upgrade a custom PHP application, not just a CMS?', a: 'Yes. The steps are the same: find the code that’s incompatible with PHP 8, fix it on a copy, rehearse and switch. [Describe the application](/#estimate) and get a ballpark price.' },
@@ -733,7 +807,7 @@ export const nichePages = [
       { q: 'Can sales reps place orders on behalf of customers?', a: 'Yes. Sales reps sign in with their own role and place orders for their stores; the order belongs to the store, so history and reports stay correct.' },
       { q: 'Does a B2B portal work with QuickBooks Desktop?', a: 'Yes, through the QuickBooks Web Connector: items, prices and inventory sync from QuickBooks, and web orders go back as Sales Orders. Read more about the [QuickBooks Desktop integration](/services/quickbooks-website-integration/).' },
       { q: 'How do new wholesale buyers get access?', a: 'They fill in a wholesale request form; you approve them, and the portal emails a one-time link to the price list. That’s how leads are handled in the project above.' },
-      { q: 'Can the portal be built on WooCommerce?', a: 'Yes. The project above runs on Drupal Commerce, but customer price levels, rep ordering and the QuickBooks connection can be built on WooCommerce or a custom PHP app too.' },
+      { q: 'Can the portal be built on WooCommerce?', a: 'Yes. The project above runs on Drupal Commerce, but customer price levels, rep ordering and the QuickBooks connection can be built on WooCommerce or a custom PHP app too. If you already have a Drupal store, I also take on [Drupal support and maintenance](/services/drupal-support-maintenance/).' },
       { q: 'How much does a B2B ordering portal cost?', a: 'It depends on the catalog, the pricing rules and the integrations. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
   },

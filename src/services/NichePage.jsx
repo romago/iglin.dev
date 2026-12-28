@@ -11,7 +11,6 @@ import RequestDialog from '../components/RequestDialog'
 import ReviewSource from '../components/ReviewSource'
 import { heading } from './heading'
 import { findPackage, findService, formatPrice } from './packages'
-import { findNichePage } from './pages'
 import '../components/Hero.css'
 import '../components/Estimate.css'
 import '../components/Reviews.css'
@@ -173,8 +172,8 @@ function Pricing({ page, band = false, onRequest }) {
   )
 }
 
-export default function NichePage({ slug }) {
-  const page = findNichePage(slug)
+// `page` is one object from pages.js. The browser gets it from the HTML (see niche-main.jsx).
+export default function NichePage({ page }) {
   const [openShot, setOpenShot] = useState(null)
   const [request, setRequest] = useState(null)
   const project = projects.find((p) => p.id === page.caseStudy.projectId)

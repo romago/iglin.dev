@@ -21,7 +21,8 @@ export function useCaseStudyTracking() {
   }, [])
 }
 
-export default function CaseStudies({ onOpen }) {
+// `services` maps a case id to its service pages; the portfolio leaves it out.
+export default function CaseStudies({ onOpen, services = {} }) {
   return (
     <>
       <section id="work" className="section pf-work">
@@ -35,7 +36,7 @@ export default function CaseStudies({ onOpen }) {
         </nav>
         <div className="pf-projects">
           {projects.map((p, i) => (
-            <CaseStudy key={p.id} project={p} index={i} onOpen={onOpen} showGallery />
+            <CaseStudy key={p.id} project={p} index={i} onOpen={onOpen} services={services[p.id]} showGallery />
           ))}
         </div>
       </section>

@@ -76,8 +76,10 @@ if (target === 'portfolio') {
       .replace(/<meta name="description" content="" \/>\s*<meta property="og:title" content="" \/>\s*<meta property="og:description" content="" \/>/, '')
       .replace(/<title>.*?<\/title>/, head)
     const file = `dist/services/${page.slug}/index.html`
+    // Only this page's copy, for hydration, so no page downloads the text of all the others.
+    const data = `  <script type="application/json" id="page-data">${ssr.toJsonLd(page)}</script>`
     await mkdir(resolve(root, `dist/services/${page.slug}`), { recursive: true })
-    await writeFile(resolve(root, file), fill(html, ssr.pages.niche(page.slug), file))
+    await writeFile(resolve(root, file), fill(html, ssr.pages.niche(page), file).replace('</body>', `${data}\n  </body>`))
     console.log(`prerendered ${file}${page.draft ? ' (draft, noindex)' : ''}`)
   }
   await rm(resolve(root, 'dist/services/page'), { recursive: true, force: true })

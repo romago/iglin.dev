@@ -219,6 +219,9 @@
   container-type: size;
 }
 
+/* The wrapper must not take part in layout: the image rules target the frame around it */
+.pf-shot { display: contents; }
+
 .pf-phone img {
   display: block;
   width: 100%;
@@ -379,6 +382,21 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+
+.pf-project__services { margin-top: 28px; }
+.pf-project__services p {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+.pf-project__services ul { list-style: none; }
+.pf-project__services a {
+  display: inline-block;
+  padding: 5px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.pf-project__services a::after { content: ' →'; }
 
 .pf-project__link:hover {
   background: var(--accent-dim);

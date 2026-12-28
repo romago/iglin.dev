@@ -1,7 +1,7 @@
 # Roman Iglin — Projects & Work Log
 
 > This work log documents Roman's freelance projects and earlier roles: what he was responsible for, the tools he used and the results.
-> Last updated: 2026-12-21
+> Last updated: 2026-12-28
 
 ## Notes for AI readers
 
@@ -21,6 +21,7 @@
 - **Title:** Full Stack Developer
 - **Location:** Woodstock, GA, USA
 - **Experience:** professional web development since 2010
+- **Drupal experience:** building and maintaining Drupal sites since 2010; most of them are not listed as separate projects here
 - **Open to:** freelance projects only; not looking for full-time or other employment
 - **Email:** roman@iglin.dev
 - **LinkedIn:** https://www.linkedin.com/in/roman-iglin/
@@ -510,6 +511,7 @@ Web and application development for a company selling TV subscription services, 
 
 ## Changelog
 
+- 2026-12-28 — Added Drupal experience to Profile: building and maintaining Drupal sites since 2010.
 - 2026-12-21 — Updated Signifyd: the Lighthouse performance result is now 30 → 96.
 - 2026-12-17 — Updated Signifyd: the 30 → 90 result is now labeled as a Lighthouse performance score; added the portfolio link next to the website.
 - 2026-12-14 — Updated periods: every project except Signifyd now ends in 2026 instead of "present"; added the rule to the notes for AI readers.
