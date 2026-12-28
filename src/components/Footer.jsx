@@ -55,7 +55,7 @@ const custom = nicheNav.filter((p) => !p.fixed)
 
 function ServiceLinks({ pages, className }) {
   return (
-    <ul className={className}>
+    <ul className={className} style={{ '--footer-rows': Math.ceil(pages.length / 2) }}>
       {pages.map((p) => (
         <li key={p.slug}><a href={`/services/${p.slug}/`}>{p.label}</a></li>
       ))}

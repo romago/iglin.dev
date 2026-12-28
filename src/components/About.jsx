@@ -29,7 +29,7 @@ export default function About() {
             <p>
               Projects I take on include{' '}
               <a href="/services/figma-to-wordpress/">Figma to WordPress builds</a>,{' '}
-              <a href="/services/landing-page-speed-optimization/">landing page speed optimization</a>,{' '}
+              <a href="/services/landing-page-speed-optimization/">website speed optimization</a>,{' '}
               <a href="/services/drupal-support-maintenance/">Drupal support</a>,{' '}
               <a href="/services/legacy-php-upgrade/">PHP upgrades</a>,{' '}
               <a href="/services/custom-crm-development/">custom CRM development</a>,{' '}

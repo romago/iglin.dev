@@ -6,24 +6,25 @@ export const nichePages = [
   {
     slug: 'quickbooks-website-integration',
     draft: false,
-    metaTitle: 'QuickBooks Desktop Website Integration | Roman Iglin',
+    metaTitle: 'Website & WooCommerce QuickBooks Integration | Roman Iglin',
     metaDescription:
-      'QuickBooks Desktop integration for your website or WooCommerce store: products, prices, inventory, customers and orders sync through the Web Connector.',
-    service: 'QuickBooks Desktop website integration',
+      'Custom QuickBooks integration for your website or WooCommerce store: orders, products, prices, inventory and customers sync with QuickBooks Desktop.',
+    service: 'QuickBooks integration for websites and online stores',
     eyebrow: 'Order and inventory sync',
     // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'QuickBooks integration',
-    h1: 'QuickBooks Desktop integration for your website',
+    h1: 'QuickBooks integration for your WooCommerce store or website',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Why connect QuickBooks to your website',
-      steps: 'How the QuickBooks Web Connector sync works',
+      compare: 'WooCommerce QuickBooks integration: plugin or custom?',
+      steps: 'QuickBooks Desktop API: how the sync works',
       case: 'QuickBooks integration case study: a wholesale ordering site',
       pricing: 'QuickBooks integration cost',
-      faq: 'QuickBooks Desktop integration FAQ',
+      faq: 'QuickBooks integration FAQ',
     },
     lead:
-      'I connect your online store to QuickBooks Desktop, so orders flow into QuickBooks while prices and inventory stay current on your site. No more retyping orders or passing spreadsheets around.',
+      'I build custom QuickBooks integrations for websites and WooCommerce stores. Orders flow into QuickBooks Desktop, while prices and inventory stay current on your site. No more retyping orders or passing spreadsheets around.',
     proof: 'For one distributor, about 7,500 items sync every hour.',
     problems: [
       'Your team enters web orders in QuickBooks by hand every day.',
@@ -31,6 +32,14 @@ export const nichePages = [
       'Customers exist on the site but not in QuickBooks, or the other way around.',
       'You run QuickBooks Desktop, so connectors built for QuickBooks Online don’t fit.',
     ],
+    compare: {
+      intro: 'Some stores don’t need custom work. Look at a ready-made connector first, because it costs less.',
+      items: [
+        { title: 'Ready-made plugin', fit: 'Best for a standard WooCommerce store', text: 'Connectors cover the usual flow: orders, customers and stock levels. You work within the fields and rules they support. Make sure yours works with QuickBooks Desktop, because some support only QuickBooks Online.' },
+        { title: 'Custom integration', fit: 'Best for customer-specific prices, sales reps or your own rules', text: 'Every field follows the way you already work: price levels, vendors, sales orders and purchase orders. It runs on your own server, logs every job and doesn’t need a connector subscription.' },
+        { title: 'CSV export by hand', fit: 'Best for a few orders a week', text: 'It costs nothing and is fine while volume is low. Once prices change every day or someone spends hours retyping orders, a sync pays off.' },
+      ],
+    },
     steps: [
       { title: 'Map the data', text: 'We agree on what syncs in which direction: items, prices, inventory, customers, vendors and orders, and which QuickBooks fields each one maps to.' },
       { title: 'Build the Web Connector endpoint', text: 'A SOAP / qbXML service on your web server with a job queue. The Web Connector on your QuickBooks computer calls it on a schedule, so you don’t need to open an inbound connection to that computer for the sync.' },
@@ -56,10 +65,10 @@ export const nichePages = [
       { q: 'How do I connect my website to QuickBooks Desktop?', a: 'Through the QuickBooks Web Connector, the free Intuit app that runs next to QuickBooks Desktop. Your website gets a SOAP endpoint that speaks qbXML; the Web Connector calls it on a schedule and passes requests to QuickBooks and the answers back. That’s how the [Araks integration](#case) works.' },
       { q: 'Can I sync inventory and prices from QuickBooks Desktop to my online store?', a: 'Yes. In the project above, product names, prices and inventory for about 7,500 items sync from QuickBooks to the website every hour, and customers and vendors once a day.' },
       { q: 'Can website orders go into QuickBooks Desktop automatically?', a: 'Yes. Web orders are created in QuickBooks as Sales Orders, and restocking orders as Purchase Orders, with no CSV or Excel files in between. If you don’t take orders online yet, start with a [B2B ordering portal](/services/b2b-wholesale-ordering-portal/).' },
-      { q: 'Does it work with WooCommerce or WordPress?', a: 'Yes. The endpoint runs on any site with a server and a database: WordPress and WooCommerce, Drupal Commerce or custom PHP. The project above runs on Drupal Commerce. [Describe your setup](/#estimate) and get a ballpark price.' },
+      { q: 'Can you integrate QuickBooks Desktop with WooCommerce?', a: 'Yes. The Web Connector endpoint runs on any site with a server and a database: WordPress and WooCommerce, Drupal Commerce or custom PHP. The project above runs on Drupal Commerce. With WooCommerce, the QuickBooks side works the same way, and the products and orders are mapped to WooCommerce instead. [Describe your setup](/#estimate) and get a ballpark price.' },
       { q: 'Can you connect QuickBooks Desktop to Shopify?', a: 'Yes, with one extra piece. Shopify doesn’t let you run your own code on its servers, so the Web Connector endpoint lives on a small separate server that reads products and orders through the Shopify API. [Tell me what you need to sync](#contact).' },
       { q: 'Is there a QuickBooks Desktop API?', a: 'Not a web API like the one QuickBooks Online has. QuickBooks Desktop works through its SDK, which exchanges qbXML messages, and the Web Connector is how a website can use it. That’s what I build on.' },
-      { q: 'Can this be done with QuickBooks Online instead?', a: 'QuickBooks Online has its own REST API and doesn’t use the Web Connector, so it’s a different integration. [Send me a message](#contact) with your setup and I’ll tell you what it takes.' },
+      { q: 'Do you do QuickBooks Online API integration?', a: 'QuickBooks Online has its own REST API and doesn’t use the Web Connector, so it’s a separate build. The project above uses QuickBooks Desktop. If you’re on QuickBooks Online, [send me your setup](#contact) and I’ll tell you what it would take.' },
       { q: 'How much does a custom QuickBooks Desktop integration cost?', a: 'It depends on what syncs and in which direction: a one-way price and inventory sync is a smaller job than syncing orders and customers both ways. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
       { q: 'Do I have to open a port on the QuickBooks computer?', a: 'No. The Web Connector on the QuickBooks computer connects out to your website, so you don’t need to open an inbound connection to that computer. Syncs run while the computer and QuickBooks are available, and queued jobs catch up once they’re back.' },
     ],
@@ -67,34 +76,34 @@ export const nichePages = [
   {
     slug: 'landing-page-speed-optimization',
     draft: false,
-    metaTitle: 'WordPress Speed Optimization for Landing Pages | Roman Iglin',
+    metaTitle: 'Website Speed Optimization Service | Roman Iglin',
     metaDescription:
-      'WordPress speed optimization service for slow landing pages, Elementor included: fast on phones, with GA4, Google Ads and Meta Pixel tracking intact.',
-    service: 'WordPress speed optimization',
+      'Website speed optimization service for WordPress: I fix what slows your site down on phones and keep GA4, Google Ads and Meta Pixel tracking intact.',
+    service: 'Website speed optimization',
     eyebrow: 'Core Web Vitals and PageSpeed',
     // Last item of the BreadcrumbList schema; not shown on the page.
-    crumb: 'Landing page speed',
-    h1: 'WordPress speed optimization for ad landing pages',
+    crumb: 'Website speed optimization',
+    h1: 'Website speed optimization service for WordPress',
     // Section headings (H2), written as searches.
     headings: {
-      problems: 'Why your WordPress landing page is slow on phones',
-      steps: 'How I improve PageSpeed and Core Web Vitals',
-      case: 'Landing page speed case study: a moving company',
-      pricing: 'WordPress speed optimization pricing',
-      faq: 'Landing page speed FAQ',
+      problems: 'Why your website is slow on phones',
+      steps: 'How I speed up a WordPress site',
+      case: 'Page speed case study: a moving company',
+      pricing: 'Website speed optimization cost',
+      faq: 'WordPress speed optimization FAQ',
     },
     lead:
-      'I do WordPress speed optimization for landing pages: I find what’s slowing yours down, fix it at the source, then test your forms and ad tracking so you can still see which clicks turn into leads.',
-    proof: 'For a moving company, I cut a landing page from 17.7 MB to about 0.9 MB.',
+      'My website speed optimization service covers everything from one landing page to a whole WordPress site. I find what’s slowing it down, fix it at the source, then test your forms and tracking to make sure leads still come through.',
+    proof: 'At Signifyd, the Lighthouse performance score went from about 30 to 96.',
     problems: [
-      'Your Google Ads or Meta landing page takes several seconds to show anything on a phone.',
+      'Your pages take several seconds to show anything on a phone, so visitors give up and leave.',
       'PageSpeed Insights shows a red score and failing Core Web Vitals.',
       'Speed plugins either broke something or changed nothing.',
-      'You worry that touching tracking scripts will break conversions in Google Ads.',
+      'You pay for ad clicks that open a slow landing page, but you’re afraid that touching the scripts will break conversion tracking.',
     ],
     steps: [
-      { title: 'Measure', text: 'I run Lighthouse and PageSpeed Insights, Google’s speed tests, on the page the way a phone sees it and list what slows it down: images, video, fonts, third-party tags and the server response.' },
-      { title: 'Cut the weight', text: 'Resize and compress images, re-encode video and load it only near the screen, and remove plugins and assets the page doesn’t use.' },
+      { title: 'Measure', text: 'I run Lighthouse and PageSpeed Insights, Google’s speed tests, on your key pages the way a phone sees them and list what slows them down: images, video, fonts, third-party tags and the server response.' },
+      { title: 'Cut the weight', text: 'Resize and compress images, re-encode video and load it only near the screen, and remove plugins and assets the site doesn’t use.' },
       { title: 'Cache and defer', text: 'Make the HTML cacheable at the host and the CDN, and delay third-party tags until the visitor interacts, so the page itself paints first.' },
       { title: 'Check leads and tracking', text: 'Before and after, I compare GA4, Google Ads and Meta Pixel hits and test the quote form, click-to-call and in-app browsers, so nothing that brings you leads breaks.' },
     ],
@@ -110,11 +119,12 @@ export const nichePages = [
       ],
     },
     faq: [
-      { q: 'Why is my Elementor landing page so slow on mobile?', a: 'Usually because of heavy images and background videos, plugins and assets the page never uses, and third-party tags (chat widgets, pixels, heatmaps) that load before the page itself. The [People Movers page](#case) weighed 17.7 MB before the work.' },
+      { q: 'Why is my WordPress site so slow on mobile?', a: 'Usually because of heavy images and background videos, plugins and assets the page never uses, and third-party tags (chat widgets, pixels, heatmaps) that load before the page itself. The [People Movers page](#case) weighed 17.7 MB before the work.' },
       { q: 'Does Elementor slow down a WordPress site?', a: 'It adds its own CSS, scripts and markup, but it’s rarely the main problem. The [People Movers page](#case) stayed on Elementor and still went from 33 to 96–98 for mobile performance in Lighthouse.' },
-      { q: 'Will speeding up the page break my Google Ads or Meta Pixel tracking?', a: 'It should not, and I check it. In the project above, GA4, Google Ads, Meta Pixel and Clarity sent identical hits before and after the tags were delayed until the first interaction. If conversions aren’t tracked yet, that’s part of my [Google Ads setup](/services/google-ads-setup/).' },
-      { q: 'Do I need a new theme or a full rebuild to get a fast landing page?', a: 'Usually not. The People Movers page kept its Elementor design; the speed came from caching, lighter media and loading third-party tags later. If the server itself is slow, a [move to a better host](/services/wordpress-migration-service/) can be part of the fix.' },
-      { q: 'How fast can a WordPress landing page load on a phone?', a: 'The landing page in the case study went to 96–98 for Lighthouse mobile performance and about 0.9 MB, with desktop at 98–99.' },
+      { q: 'Will speeding up my site break my Google Ads or Meta Pixel tracking?', a: 'It should not, and I check it. In the project above, GA4, Google Ads, Meta Pixel and Clarity sent identical hits before and after the tags were delayed until the first interaction. If conversions aren’t tracked yet, that’s part of my [Google Ads setup](/services/google-ads-setup/).' },
+      { q: 'Do I need a new theme or a full rebuild to get a fast website?', a: 'Usually not. The People Movers page kept its Elementor design; the speed came from caching, lighter media and loading third-party tags later. If the server itself is slow, a [move to a better host](/services/wordpress-migration-service/) can be part of the fix.' },
+      { q: 'How fast can a WordPress site get on a phone?', a: 'The landing page in the case study now scores 96–98 for mobile performance in Lighthouse, weighs about 0.9 MB instead of 17.7 MB, and scores 98–99 on desktop.' },
+      { q: 'Do you speed up sites that aren’t on WordPress?', a: 'Yes. On a wholesale site that runs on Drupal Commerce, the homepage went from 60 to 95–100 for mobile performance in PageSpeed Insights, and its main content now appears in 1.3 seconds instead of 12.2. The prices above are for WordPress, so [tell me about your site](#contact) and I’ll send a quote.' },
       { q: 'How much does WordPress speed optimization cost?', a: 'Fixing one key page, like your homepage or an ad landing page, is a fixed-price package for $450 with before-and-after measurements. Speeding up the whole site is $900, and the [audit](#pricing) is free.' },
       { q: 'Can you audit my site first?', a: 'Yes, for free. You get an audit of the whole site with a written report and a prioritized fix list, with no obligation to order the fixes. [Order the free audit](#pricing).' },
     ],
@@ -388,24 +398,24 @@ export const nichePages = [
   {
     slug: 'drupal-7-migration',
     draft: false,
-    metaTitle: 'Drupal 7 to Drupal 11 Migration Service | Roman Iglin',
+    metaTitle: 'Drupal Migration Services: Drupal 7 to 11 | Roman Iglin',
     metaDescription:
-      'Drupal 7 lost official support in January 2025. My Drupal 7 migration service moves your site to Drupal 11 with content, users, files and URLs intact.',
-    service: 'Drupal 7 to Drupal 11 migration',
+      'Drupal migration services for sites still on Drupal 7: content, users, files and URLs move to Drupal 11, and custom modules are rebuilt and tested.',
+    service: 'Drupal migration services',
     eyebrow: 'End-of-life CMS upgrade',
     // Last item of the BreadcrumbList schema; not shown on the page.
-    crumb: 'Drupal 7 migration',
-    h1: 'Drupal 7 to Drupal 11 migration services',
+    crumb: 'Drupal migration',
+    h1: 'Drupal migration services: Drupal 7 to Drupal 11',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'Drupal 7 end of life: signs it’s time to move',
       steps: 'How I upgrade Drupal 7 to Drupal 11',
       case: 'Drupal 7 to 11 case study: a wholesale ordering platform',
-      pricing: 'Drupal 7 migration cost',
+      pricing: 'Drupal migration cost',
       faq: 'Drupal 7 migration FAQ',
     },
     lead:
-      'Drupal 7 stopped getting official security updates in January 2025. I move your content, users, files and URLs to Drupal 11, rebuild custom features and check the data before launch.',
+      'Drupal 7 stopped getting official security updates in January 2025. My Drupal migration services cover the whole move to Drupal 11: I bring over your content, users, files and URLs, rebuild custom features and check the data before launch.',
     proof: 'I migrated a wholesale ordering platform with about 19,000 orders.',
     problems: [
       'Your site still runs Drupal 7, and official security updates ended on January 5, 2025.',
@@ -577,14 +587,14 @@ export const nichePages = [
   {
     slug: 'legacy-php-upgrade',
     draft: false,
-    metaTitle: 'PHP 8 Upgrade Service for WordPress & Drupal | Roman Iglin',
+    metaTitle: 'PHP Developer for PHP 8 Upgrades & Old Sites | Roman Iglin',
     metaDescription:
-      'PHP upgrade service: I move WordPress, Drupal and custom sites from PHP 5 or 7 to PHP 8, with tested fixes, backups, a rollback plan and minimal downtime.',
-    service: 'PHP 8 upgrade service',
+      'Senior PHP developer for older websites: I move WordPress, Drupal and custom code from PHP 5 or 7 to PHP 8, with backups, tests and a rollback plan.',
+    service: 'PHP 8 upgrades and legacy PHP development',
     eyebrow: 'Legacy code modernization',
     // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'PHP 8 upgrade',
-    h1: 'PHP 8 upgrade service for older websites',
+    h1: 'PHP developer for PHP 8 upgrades and older websites',
     // Section headings (H2), written as searches.
     headings: {
       problems: 'PHP 7 end of life: signs your site needs an update',
@@ -594,7 +604,7 @@ export const nichePages = [
       faq: 'PHP 8 upgrade FAQ',
     },
     lead:
-      'Is your host retiring your PHP version? I upgrade WordPress, Drupal and custom PHP sites to PHP 8, fix what breaks before visitors see it, and test the rollback plan before launch.',
+      'I’m a PHP developer who takes on older sites. I upgrade WordPress, Drupal and custom PHP code to PHP 8, fix what breaks before visitors see it, and test the rollback plan before launch.',
     proof: 'I took a wholesale platform from PHP 7.4 to 8.5 with 12 seconds of maintenance mode.',
     problems: [
       'Your host sent a notice: the PHP version your site runs on is being retired.',
@@ -631,6 +641,7 @@ export const nichePages = [
       { q: 'Will PHP 8 make my site faster?', a: 'Usually, yes. In the project above, uncached product pages went from 7.9 to 10.9 requests per second, 38% more, after the switch from PHP 7.4 to 8.5.' },
       { q: 'How much downtime does a PHP upgrade need?', a: 'With a rehearsed switch, seconds to minutes. The project above needed 12 seconds of maintenance mode; the backup and the rollback were scripted beforehand.' },
       { q: 'Can you upgrade a custom PHP application, not just a CMS?', a: 'Yes. The steps are the same: find the code that’s incompatible with PHP 8, fix it on a copy, rehearse and switch. [Describe the application](/#estimate) and get a ballpark price.' },
+      { q: 'Can I hire you as a PHP developer after the upgrade?', a: 'Yes. I can stay on for bug fixes, new features and server updates, either per project or month to month. The wholesale distributor above has worked with me since 2017.' },
       { q: 'How much does a PHP upgrade cost?', a: 'It depends on the amount of custom code and how many add-ons need fixes or replacements. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
     ],
   },
@@ -922,23 +933,24 @@ export const nichePages = [
   {
     slug: 'ai-automation',
     draft: false,
-    metaTitle: 'AI Automation Services for Websites & Stores | Roman Iglin',
+    metaTitle: 'AI Automation & Integration Services | Roman Iglin',
     metaDescription:
-      'AI automation services for websites and online stores: product descriptions, article drafts, SEO meta, translation and lead handling, all checked by you.',
-    service: 'AI automation services',
+      'AI automation and integration services for your website or online store: product descriptions, translation, custom AI chatbots and lead handling.',
+    service: 'AI automation and integration services',
     eyebrow: 'Workflow integration',
     // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'AI automation',
-    h1: 'AI automation services for your website and online store',
+    h1: 'AI automation and integration services for your website',
     headings: {
       problems: 'Website work AI can take off your hands',
+      compare: 'AI automation, a custom chatbot or instant estimates?',
       steps: 'How AI integration works on your website',
       case: 'AI automation case study: 1,700 products',
       pricing: 'AI automation cost',
       faq: 'AI automation FAQ',
     },
     lead:
-      'I connect AI to your website and data, so your team can draft product descriptions, translate pages and answer routine inquiries faster. You review everything before it goes live.',
+      'My AI automation and integration services connect AI to your website and data, so your team can draft product descriptions, translate pages and answer routine questions faster. You review content before it goes live.',
     proof: 'For one distributor, I built a tool that turned raw QuickBooks item names into clean titles and descriptions for about 1,700 products.',
     problems: [
       'Hundreds of products have cryptic names from your accounting system and no descriptions.',
@@ -946,6 +958,14 @@ export const nichePages = [
       'You need the site in a second language, but translating every page by hand is slow and expensive.',
       'Every new inquiry needs the same first answer, and leads go cold while they wait.',
     ],
+    compare: {
+      intro: 'These are the three AI jobs that make the most sense on a business website. Start with the one that saves you the most time.',
+      items: [
+        { title: 'Content automation', fit: 'Best for a big catalog or a lot of pages', text: 'AI drafts product titles, descriptions, SEO tags and translations from your own data. Each result goes through automatic checks and waits for your approval.' },
+        { title: 'Custom AI chatbot', fit: 'Best if visitors keep asking the same questions', text: 'It answers from your own pages, policies and product data. When it doesn’t know, it says so and passes the question to you with the visitor’s contact details.' },
+        { title: 'Instant estimates', fit: 'Best if every job needs a quote', text: 'Visitors describe what they need and see a ballpark price in seconds, and you get the lead by email. The estimator on this site works this way.' },
+      ],
+    },
     steps: [
       { title: 'Pick the jobs worth automating', text: 'We look at where your team spends hours on repeatable text work and start with the one that pays back fastest.' },
       { title: 'Connect your data', text: 'The AI works from your catalog, accounting names, existing pages and brand rules, not from a blank prompt, so the output fits your business.' },
@@ -964,7 +984,8 @@ export const nichePages = [
       { q: 'Can AI write product descriptions for my whole catalog?', a: 'Yes. On the [catalog above](#case) a module rewrote about 1,700 raw item names into titles and descriptions, checked each result and kept a way to revert. You review before anything is published.' },
       { q: 'Can AI translate my website into another language?', a: 'Yes: pages, menus and SEO meta can be translated by AI and imported as drafts for a native speaker to review. Correct hreflang links then show each country its own version. See [multilingual WordPress sites](/services/multilingual-wordpress-sites/).' },
       { q: 'Can AI write blog articles for my site?', a: 'It can turn your topics, notes and existing pages into a first draft for you to edit. Facts, numbers and your own experience still come from you; that’s what makes an article worth ranking.' },
-      { q: 'Can you add an AI assistant to my website?', a: 'Yes. It can give visitors a first answer right away. The project estimator on this site is an example: a visitor describes a project and gets a structured price, timeline and questions from AI in seconds, and I get the lead by email. Leads can also go straight into a [custom CRM](/services/custom-crm-development/).' },
+      { q: 'Can you build a custom AI chatbot for my website?', a: 'Yes. It can give visitors a first answer right away, based on your own content. The closest example you can try is the [project estimator](/#estimate) on this site: a visitor describes a project and gets a structured price, timeline and questions from AI in seconds, and I get the lead by email. Leads can also go straight into a [custom CRM](/services/custom-crm-development/).' },
+      { q: 'What do AI integration services include?', a: 'Connecting an AI model to the tools you already use, such as your website, store, CRM or accounting data, so it works with your information instead of in a separate chat window. I build the connection, the checks, the review screen and the server side.' },
       { q: 'Which AI models do you use?', a: 'Google Gemini, Anthropic Claude and Cloudflare Workers AI, often with one as a fallback for another. The choice depends on cost, quality and where your data is allowed to go.' },
       { q: 'Is my data safe with AI?', a: 'I send only the data each job needs, keep keys on the server, and pick providers and settings that fit your rules. Nothing is published without a check.' },
       { q: 'How much does AI automation cost?', a: 'It depends on the job, the volume and the review flow. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
