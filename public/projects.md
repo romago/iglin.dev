@@ -42,7 +42,7 @@
 
 | Period | Company | Role | Location |
 | --- | --- | --- | --- |
-| Dec 2026 | Confidential client (UK consumer product brand) | PHP Developer / Payment & Marketing Integrations (freelance, Upwork) | United Kingdom (remote) |
+| Dec 2026 | Confidential client (UK consumer product brand) | PHP Developer / Payment & Marketing Integrations (freelance) | United Kingdom (remote) |
 | Dec 2026 | Confidential client (specialty furniture online store) | Google Workspace & Google Ads Specialist (freelance, Upwork) | remote |
 | Dec 2026 | Lenox SEO Solutions | Linux Server Administrator / WordPress Performance & Security (freelance, Upwork) | Georgia (remote) |
 | Oct 2026 — Dec 2026 | 4CornersWork | WordPress Developer (freelance, Upwork) | New Mexico (remote) |
@@ -63,7 +63,7 @@
 ### Confidential client (UK consumer product brand) — Stripe payment webhook repair, server-side conversion tracking and Mailchimp automation (PHP, Stripe, Meta Conversions API, GA4)
 
 - **Client:** Confidential client (UK consumer product brand taking paid preorders through its launch site)
-- **Role:** PHP Developer / Payment & Marketing Integrations (freelance, Upwork)
+- **Role:** PHP Developer / Payment & Marketing Integrations (freelance)
 - **Period:** Dec 2026
 - **Status:** completed
 - **Stack:** PHP 8.2, SQLite, Stripe (Payment Links, webhooks), Mailchimp API, Meta Conversions API, GA4 Measurement Protocol, Microsoft Graph API (email), cron, JavaScript, HTML5, CSS3, Cloudways, SSH / SFTP, Docker
