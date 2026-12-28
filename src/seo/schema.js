@@ -194,6 +194,62 @@ export function nicheGraph(page) {
   ])
 }
 
+// An article: who wrote it and when, and where it sits on the site.
+export function articleGraph(article) {
+  const pageUrl = `${SITE}articles/${article.slug}/`
+  return graph([
+    person,
+    website,
+    {
+      '@type': 'TechArticle',
+      '@id': `${pageUrl}#article`,
+      headline: article.h1,
+      description: article.metaDescription,
+      image: `${SITE}og.png`,
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      datePublished: article.published,
+      dateModified: article.updated || article.published,
+      author: personRef,
+      publisher: personRef,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: article.topic,
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'Articles', item: `${SITE}articles/` },
+        { '@type': 'ListItem', position: 3, name: article.h1, item: pageUrl },
+      ],
+    },
+  ])
+}
+
+// The list of articles at /articles/.
+export function articlesGraph(articles, { title, description }) {
+  const pageUrl = `${SITE}articles/`
+  return graph([
+    person,
+    website,
+    {
+      '@type': 'CollectionPage',
+      '@id': `${pageUrl}#page`,
+      url: pageUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': WEBSITE_ID },
+      author: personRef,
+      inLanguage: 'en',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.h1, url: `${pageUrl}${a.slug}/` })),
+      },
+    },
+  ])
+}
+
 // The main screenshot of a case study: the desktop shot, or the first phone shot.
 const shotOf = (p) => (p.visual.browser || p.visual.phones?.[0] || p.visual.phone)?.src
 

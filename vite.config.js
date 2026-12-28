@@ -8,19 +8,20 @@ import { homeGraph, servicesGraph, toJsonLd } from './src/seo/schema.js'
 const jsonLd = {
   name: 'json-ld',
   transformIndexHtml(html, ctx) {
-    // Niche pages get their JSON-LD per page in scripts/prerender.mjs; /work/ renders its own in Work.jsx.
-    if (ctx.filename.endsWith('services/page/index.html') || ctx.filename.endsWith('work/index.html')) return html
+    // Niche pages and articles get their JSON-LD per page in scripts/prerender.mjs; /work/ renders its own in Work.jsx.
+    if (ctx.filename.endsWith('/page/index.html') || ctx.filename.endsWith('work/index.html')) return html
     const data = ctx.filename.endsWith('services/index.html') ? servicesGraph(services) : homeGraph()
     return html.replace('</head>', `    <script type="application/ld+json">${toJsonLd(data)}</script>\n  </head>`)
   },
 }
 
-// On the dev server, /services/<slug>/ opens the niche page template, like the built pages on the live site.
+// On the dev server, /services/<slug>/ and /articles/ open their templates, like the built pages on the live site.
 const nicheRoutes = {
   name: 'niche-routes',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
       if (/^\/services\/(?!page\/)[a-z0-9-]+\/(\?.*)?$/.test(req.url)) req.url = '/services/page/index.html'
+      if (/^\/articles\/([a-z0-9-]+\/)?(\?.*)?$/.test(req.url)) req.url = '/articles/page/index.html'
       next()
     })
   },
@@ -30,13 +31,14 @@ const nicheRoutes = {
 export default defineConfig({
   base: './',
   plugins: [react(), jsonLd, nicheRoutes],
-  // The home page, the packages at /services/, the case studies at /work/ and the template for the niche pages at /services/<slug>/.
+  // The home page, the packages at /services/, the case studies at /work/, and the templates for /services/<slug>/ and /articles/.
   build: {
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         services: resolve(import.meta.dirname, 'services/index.html'),
         niche: resolve(import.meta.dirname, 'services/page/index.html'),
+        articles: resolve(import.meta.dirname, 'articles/page/index.html'),
         work: resolve(import.meta.dirname, 'work/index.html'),
       },
     },

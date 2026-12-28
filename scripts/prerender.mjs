@@ -1,6 +1,6 @@
 // Prerenders the built pages to static HTML, so search engines and AI crawlers get the content
 // without running JavaScript; the browser then hydrates it.
-// Usage: node scripts/prerender.mjs site       (after `vite build`: home, /services/, /work/, every /services/<slug>/, sitemap)
+// Usage: node scripts/prerender.mjs site       (after `vite build`: home, /services/, /work/, every /services/<slug>/, /articles/, sitemap, RSS)
 //        node scripts/prerender.mjs portfolio  (after the portfolio build: dist-portfolio/index.html)
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -84,6 +84,72 @@ if (target === 'portfolio') {
   }
   await rm(resolve(root, 'dist/services/page'), { recursive: true, force: true })
 
+  // Articles: one template for the list at /articles/ and every article, filled like the niche pages.
+  const articleTemplate = await readFile(resolve(root, 'dist/articles/page/index.html'), 'utf8')
+  const feedUrl = 'https://iglin.dev/articles/drupal.xml'
+  const writeArticle = async ({ path, title, description, type, graph, data, body, extra = [] }) => {
+    const url = `https://iglin.dev/${path}`
+    const head = [
+      `<title>${esc(title)}</title>`,
+      `<meta name="description" content="${esc(description)}" />`,
+      `<meta property="og:title" content="${esc(title)}" />`,
+      `<meta property="og:description" content="${esc(description)}" />`,
+      `<meta property="og:type" content="${type}" />`,
+      `<meta property="og:url" content="${url}" />`,
+      `<link rel="canonical" href="${url}" />`,
+      `<link rel="alternate" type="application/rss+xml" title="Roman Iglin: Drupal articles" href="${feedUrl}" />`,
+      ...extra,
+      `<script type="application/ld+json">${ssr.toJsonLd(graph)}</script>`,
+    ].join('\n    ')
+    const html = articleTemplate
+      .replace(/\s*<!-- Template[\s\S]*?-->/, '')
+      .replace(/<meta name="description" content="" \/>\s*<meta property="og:title" content="" \/>\s*<meta property="og:description" content="" \/>/, '')
+      .replace(/<title>.*?<\/title>/, () => head)
+    const file = `dist/${path}index.html`
+    await mkdir(resolve(root, `dist/${path}`), { recursive: true })
+    await writeFile(resolve(root, file), fill(html, body, file).replace('</body>', () => `  <script type="application/json" id="page-data">${ssr.toJsonLd(data)}</script>\n  </body>`))
+    console.log(`prerendered ${file}`)
+  }
+  for (const article of ssr.articles) {
+    await writeArticle({
+      path: `articles/${article.slug}/`,
+      title: article.metaTitle,
+      description: article.metaDescription,
+      type: 'article',
+      extra: [`<meta property="article:published_time" content="${article.published}" />`],
+      graph: ssr.articleGraph(article),
+      data: { article },
+      body: ssr.pages.article(article),
+    })
+  }
+  const list = { title: 'Web Development Articles and Case Notes | Roman Iglin', description: 'Notes from real web development projects by Roman Iglin: Drupal migrations, integrations and the problems that came up along the way.' }
+  const summaries = ssr.articles.map(ssr.summaryOf)
+  await writeArticle({ path: 'articles/', ...list, type: 'website', graph: ssr.articlesGraph(summaries, list), data: { articles: summaries }, body: ssr.pages.articles(summaries) })
+  await rm(resolve(root, 'dist/articles/page'), { recursive: true, force: true })
+
+  // RSS with the Drupal articles only, as Planet Drupal requires. It carries the description, not the full text.
+  const drupal = ssr.articles.filter((a) => a.drupal)
+  const rssDate = (iso) => new Date(`${iso}T12:00:00Z`).toUTCString()
+  await writeFile(resolve(root, 'dist/articles/drupal.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Roman Iglin: Drupal articles</title>
+    <link>https://iglin.dev/articles/</link>
+    <description>Notes from real Drupal projects by Roman Iglin, freelance web developer.</description>
+    <language>en-us</language>
+    <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />
+${drupal.map((a) => `    <item>
+      <title>${esc(a.h1)}</title>
+      <link>https://iglin.dev/articles/${a.slug}/</link>
+      <guid isPermaLink="true">https://iglin.dev/articles/${a.slug}/</guid>
+      <pubDate>${rssDate(a.published)}</pubDate>
+      <description>${esc(a.metaDescription)}</description>
+    </item>`).join('\n')}
+  </channel>
+</rss>
+`)
+  console.log(`wrote dist/articles/drupal.xml (${drupal.length} articles)`)
+
   // Sitemap of everything that should be indexed.
   const today = new Date().toISOString().slice(0, 10)
   const urls = [
@@ -91,6 +157,8 @@ if (target === 'portfolio') {
     'https://iglin.dev/services/',
     'https://iglin.dev/work/',
     ...ssr.nichePages.filter((p) => !p.draft).map((p) => `https://iglin.dev/services/${p.slug}/`),
+    'https://iglin.dev/articles/',
+    ...ssr.articles.map((a) => `https://iglin.dev/articles/${a.slug}/`),
     // portfolio.iglin.dev is noindex (Upwork links only), so it has no sitemap.
   ]
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -108,7 +176,8 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).joi
     '- [All services](https://iglin.dev/services/): fixed-price WordPress speed, Figma to WordPress, migration, VPS and Google Ads packages, and custom projects.',
     ...ssr.nichePages.filter((p) => !p.draft).map((p) => `- [${p.service}](https://iglin.dev/services/${p.slug}/): ${p.metaDescription}`),
   ].join('\n')
-  await writeFile(resolve(root, 'dist/llms.txt'), llms.replace('## Contact', `## Services\n\n${serviceList}\n\n## Contact`))
+  const articleList = ssr.articles.map((a) => `- [${a.h1}](https://iglin.dev/articles/${a.slug}/): ${a.metaDescription}`).join('\n')
+  await writeFile(resolve(root, 'dist/llms.txt'), llms.replace('## Contact', `## Services\n\n${serviceList}\n\n## Articles\n\n${articleList}\n\n## Contact`))
   console.log('wrote dist/llms.txt')
 }
 

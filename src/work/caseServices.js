@@ -29,6 +29,11 @@ const byCase = {
   'signifyd-latam': ['multilingual'],
 }
 
+// Articles about a case study, also shown on /work/ only.
+export const caseArticles = {
+  araks: [{ href: '/articles/drupal-commerce-order-migration/', label: 'How I migrated 19,000 Drupal Commerce orders' }],
+}
+
 export const caseServices = Object.fromEntries(
   Object.entries(byCase).map(([id, keys]) => [
     id,

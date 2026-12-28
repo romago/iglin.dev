@@ -76,8 +76,8 @@ function Visual({ visual, onOpen }) {
 }
 
 // The extra screenshots (project.gallery) show only with showGallery.
-// `services` are links to matching service pages; only /work/ passes them.
-export function CaseStudy({ project, index, onOpen, showGallery = false, services }) {
+// `services` and `articles` are links to pages of the main site; only /work/ passes them.
+export function CaseStudy({ project, index, onOpen, showGallery = false, services, articles }) {
   const number = String(index + 1).padStart(2, '0')
 
   return (
@@ -152,6 +152,16 @@ export function CaseStudy({ project, index, onOpen, showGallery = false, service
                   Visit live site ↗
                 </a>
               )}
+          {articles && (
+            <div className="pf-project__services">
+              <p>More about this project</p>
+              <ul>
+                {articles.map((a) => (
+                  <li key={a.href}><a href={a.href}>{a.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
           {services && (
             <div className="pf-project__services">
               <p>Need something similar?</p>
