@@ -120,20 +120,41 @@ export default {
 
 class UserError extends Error {}
 
+// Test tools and bots often look like a normal phone in the browser (PageSpeed Insights, Search Console's
+// live test), so the visit counter also skips cloud networks, where people don't browse from.
+const CLOUD_ASNS = new Set([
+  15169, 396982, 19527, // Google
+  8075, // Microsoft (Bing, Azure)
+  16509, 14618, // Amazon
+  32934, // Meta
+  14061, // DigitalOcean
+  16276, // OVH
+  24940, 213230, // Hetzner
+  63949, // Akamai Linode
+  20473, // Vultr
+  31898, // Oracle Cloud
+  45102, 37963, // Alibaba
+  132203, 45090, // Tencent
+])
+const BOT_UA = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|inspectiontool|googleother|gtmetrix|pingdom|python|curl|wget/i
+const isBotRequest = (request) =>
+  CLOUD_ASNS.has(request.cf?.asn) || BOT_UA.test((request.headers.get('User-Agent') || 'bot').replace(/cubot/gi, ''))
+
 // Footer visit counter: visits to iglin.dev since midnight in VISITS_TIMEZONE.
 // POST counts a visit (the site sends it once per browser session, never for bots, localhost or
 // the owner's ?notrack=1 browsers); GET only reads. One IP counts at most once per 30 minutes.
 async function handleVisits(request, env, ctx) {
   const now = Math.floor(Date.now() / 1000)
-  if (request.method === 'POST') {
+  if (request.method === 'POST' && !isBotRequest(request)) {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown'
     const { success } = await env.LIMITER.limit({ key: `/visits:${ip}` })
     if (success) {
       const day = new Date().toISOString().slice(0, 10)
       const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${ip}|${day}`))
       const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
-      const recent = await env.DB.prepare('SELECT 1 FROM visits WHERE ip = ? AND ts > ?').bind(hash, now - 1800).first()
-      if (!recent) await env.DB.prepare('INSERT INTO visits (ts, ip) VALUES (?, ?)').bind(now, hash).run()
+      // One statement, so two requests at the same moment can't both be counted.
+      await env.DB.prepare('INSERT INTO visits (ts, ip) SELECT ?, ? WHERE NOT EXISTS (SELECT 1 FROM visits WHERE ip = ? AND ts > ?)')
+        .bind(now, hash, hash, now - 1800).run()
       ctx.waitUntil(env.DB.prepare('DELETE FROM visits WHERE ts < ?').bind(now - 2 * 86400).run())
     }
   }
