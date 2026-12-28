@@ -32,7 +32,7 @@
 - **Partnerships:** IONOS Agency Partner since November 2026 (verified partner profile, level Partner Official), listed in the IONOS Partner Network: https://partnernetwork.ionos.com/partner/roman.iglin
 - **Tools & DevOps:** Git, Composer, Drush, Docker, Webpack, Node.js, SSH, Linux / Apache / Nginx (LAMP), DigitalOcean, IONOS, WP Engine, PHP-FPM, MariaDB tuning, HestiaCP, Puppeteer, Lighthouse, WP-CLI, ManageWP, atop, AlmaLinux, CWP (Control Web Panel), ffmpeg, Cloudflare, Cloudflare Workers, Cloudflare Turnstile, GitHub Actions, uv, pytest, mypy, PyPI publishing
 - **AI:** AI integration, LLM API integration (Google Gemini API, Claude API, Cloudflare Workers AI), structured JSON output, multi-provider fallback, AI-generated content with automated checks and human review
-- **Integrations:** REST API, JSON / XML, SOAP, Stripe, Google Maps Geocoding API, Greenhouse Job Board API, Marketo, GTM / GA4, Smartling, Google Places API, QuickBooks Desktop (qbXML / Web Connector), Google Gemini API, Meta Pixel, Microsoft Clarity
+- **Integrations:** REST API, JSON / XML, SOAP, Stripe (Payment Links, webhooks), Mailchimp API, Meta Conversions API, GA4 Measurement Protocol, Microsoft Graph API, Google Maps Geocoding API, Greenhouse Job Board API, Marketo, GTM / GA4, Smartling, Google Places API, QuickBooks Desktop (qbXML / Web Connector), Google Gemini API, Meta Pixel, Microsoft Clarity
 - **Business systems:** custom CRM and B2B ordering portals (customer price levels, sales reps ordering for their customers, vendors, lead pipelines with approval, customer emails, sales dashboards) connected to accounting (QuickBooks Desktop)
 - **SEO:** technical SEO, Core Web Vitals, schema.org / JSON-LD, Google Search Console
 - **Paid search & email:** Google Ads (Search campaigns, conversion tracking, policy review), Google Workspace administration, email authentication (SPF, DKIM, DMARC)
@@ -42,6 +42,7 @@
 
 | Period | Company | Role | Location |
 | --- | --- | --- | --- |
+| Dec 2026 | Confidential client (UK consumer product brand) | PHP Developer / Payment & Marketing Integrations (freelance, Upwork) | United Kingdom (remote) |
 | Dec 2026 | Confidential client (specialty furniture online store) | Google Workspace & Google Ads Specialist (freelance, Upwork) | remote |
 | Dec 2026 | Lenox SEO Solutions | Linux Server Administrator / WordPress Performance & Security (freelance, Upwork) | Georgia (remote) |
 | Oct 2026 — Dec 2026 | 4CornersWork | WordPress Developer (freelance, Upwork) | New Mexico (remote) |
@@ -58,6 +59,33 @@
 ---
 
 ## Projects
+
+### Confidential client (UK consumer product brand) — Stripe payment webhook repair, server-side conversion tracking and Mailchimp automation (PHP, Stripe, Meta Conversions API, GA4)
+
+- **Client:** Confidential client (UK consumer product brand taking paid preorders through its launch site)
+- **Role:** PHP Developer / Payment & Marketing Integrations (freelance, Upwork)
+- **Period:** Dec 2026
+- **Status:** completed
+- **Stack:** PHP 8.2, SQLite, Stripe (Payment Links, webhooks), Mailchimp API, Meta Conversions API, GA4 Measurement Protocol, Microsoft Graph API (email), cron, JavaScript, HTML5, CSS3, Cloudways, SSH / SFTP, Docker
+- **Last updated:** 2026-12-28
+
+**Summary**
+Restored and rebuilt the payment backend of a live preorder site whose Stripe webhook was failing, then connected paid orders to analytics, ad platforms and email marketing without interrupting sales.
+
+**What I did**
+- Diagnosed failing Stripe webhooks (503 errors) and missing confirmation emails from server code and logs, traced them to wrong folder permissions on the server, and restored the flow.
+- Rebuilt the webhook handling with signature verification, idempotent processing and a deferred event queue, so Stripe retries cannot create duplicate orders, emails or purchase events.
+- Reworked server-side purchase tracking for GA4 and the Meta Conversions API: events are sent only after a confirmed payment, with the correct value, ad attribution and respect for cookie consent.
+- Fixed the Stripe-to-Mailchimp sync that tags paying customers and starts their email flow: made it reliable under load, recovered missed payments, and preserved existing tags, unsubscribes and marketing consent.
+- Built an opt-in email capture step before checkout that prefills the customer's email in Stripe and never blocks the order if Mailchimp is down, plus an automated weekly email report of deposits by marketing campaign.
+- Redesigned the landing page's first screen for phones and desktop, and released new pricing and order terms that apply only to new customers.
+- Wrote automated PHP tests with an isolated Docker copy of the server, and shipped each release with a backup, rollback steps and live checks that needed no test charges.
+
+**Results**
+- Webhook and confirmation emails work again; the first real order after the fix was traced end to end with one confirmation email, one GA4 purchase and one Meta purchase, all with the correct value.
+- Past payments were reconciled with Mailchimp, and new paying customers now enter the right email flow automatically.
+
+**Keywords:** PHP, Stripe, Stripe webhooks, Stripe Payment Links, webhook signature verification, idempotency, event queue, payment integration, Mailchimp API, marketing automation, email capture, Meta Conversions API, server-side tracking, GA4, Measurement Protocol, conversion tracking, campaign attribution, UTM, cookie consent, Microsoft Graph API, SQLite, cron, Cloudways, Docker, automated testing, root cause analysis, landing page, responsive design, preorder, e-commerce
 
 ### Confidential client (specialty furniture online store) — business email on a new domain and Google Ads launch (Google Workspace, Squarespace, Google Ads)
 
@@ -511,6 +539,7 @@ Web and application development for a company selling TV subscription services, 
 
 ## Changelog
 
+- 2026-12-28 — Added a confidential UK consumer product brand: Stripe webhook repair, server-side conversion tracking and Mailchimp automation.
 - 2026-12-28 — Added Drupal experience to Profile: building and maintaining Drupal sites since 2010.
 - 2026-12-21 — Updated Signifyd: the Lighthouse performance result is now 30 → 96.
 - 2026-12-17 — Updated Signifyd: the 30 → 90 result is now labeled as a Lighthouse performance score; added the portfolio link next to the website.
