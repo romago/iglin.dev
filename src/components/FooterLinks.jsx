@@ -14,6 +14,7 @@ const links = [
   { label: 'Previous site (iglin.us)', href: 'https://iglin.us' },
   { label: 'Free speed audit', href: '/services/landing-page-speed-optimization/#speed' },
   { label: 'All services', href: '/services/' },
+  { label: 'Articles', href: '/articles/' },
 ]
 
 function CopyEmail() {

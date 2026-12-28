@@ -6,9 +6,11 @@ import Services from './services/Services.jsx'
 import Portfolio from './portfolio/Portfolio.jsx'
 import Work from './work/Work.jsx'
 import NichePage from './services/NichePage.jsx'
+import { ArticleList, ArticlePage } from './articles/ArticlePage.jsx'
 export { nichePages } from './services/pages.js'
 export { nicheNav } from './services/nav.js'
-export { nicheGraph, toJsonLd } from './seo/schema.js'
+export { articles, summaryOf } from './articles/articles.js'
+export { articleGraph, articlesGraph, nicheGraph, toJsonLd } from './seo/schema.js'
 
 const render = (page) => renderToString(<StrictMode>{page}</StrictMode>)
 
@@ -18,4 +20,6 @@ export const pages = {
   portfolio: () => render(<Portfolio />),
   work: () => render(<Work />),
   niche: (page) => render(<NichePage page={page} />),
+  article: (article) => render(<ArticlePage article={article} />),
+  articles: (articles) => render(<ArticleList articles={articles} />),
 }

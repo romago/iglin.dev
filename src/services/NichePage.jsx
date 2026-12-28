@@ -9,6 +9,7 @@ import AdsPlan from './AdsPlan'
 import ClosingCta from './ClosingCta'
 import RequestDialog from '../components/RequestDialog'
 import ReviewSource from '../components/ReviewSource'
+import { rich } from '../lib/rich'
 import { heading } from './heading'
 import { findPackage, findService, formatPrice } from './packages'
 import '../components/Hero.css'
@@ -23,15 +24,6 @@ const money = formatPrice
 // (a message is required, because there is no price or scope to answer about yet).
 const packageRequest = (service, pkg) => ({ kind: 'package', title: pkg.name, service, pkg })
 const projectRequest = (page) => ({ kind: 'project', title: page.service, slug: page.slug })
-
-// Turns [label](url) in page copy into links.
-function rich(text) {
-  const parts = text.split(/\[([^\]]+)\]\(([^)]+)\)/)
-  return parts.map((part, i) => {
-    if (i % 3 === 1) return <a key={i} href={parts[i + 1]}>{part}</a>
-    return i % 3 === 2 ? null : part
-  })
-}
 
 // All packages of a service side by side. A button opens a short request for that package.
 function PackageCards({ service, onRequest }) {
