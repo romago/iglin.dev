@@ -39,8 +39,9 @@ const groups = [
     title: 'Upgrades, migrations and support',
     art: 'upgrades',
     items: [
-      ['drupal-7-migration', 'Drupal migration', 'Drupal 7 to Drupal 11: content, users, files and URLs stay intact.'],
-      ['drupal-support-maintenance', 'Drupal support and maintenance', 'Security updates, fixes and Drupal 10 to 11 upgrades.'],
+      ['drupal-7-migration', 'Drupal migration', 'Drupal 7 to Drupal 11 with content, users and URLs intact.'],
+      ['drupal-10-to-11-upgrade', 'Drupal 10 to 11 upgrade', 'Modules, custom code and PHP, all tested on a copy.'],
+      ['drupal-support-maintenance', 'Drupal support and maintenance', 'Security updates, bug fixes and small changes every month.'],
       ['wpbakery-to-beaver-builder-migration', 'WPBakery migration', 'Pages rebuilt in Gutenberg, Elementor or Beaver Builder.'],
       ['legacy-php-upgrade', 'PHP 8 upgrade', 'From PHP 5 or 7, with backups and a rollback plan.'],
     ],

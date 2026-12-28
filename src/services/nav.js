@@ -17,6 +17,7 @@ export const nicheNav = [
   { slug: 'custom-crm-development', label: 'Custom CRM' },
   { slug: 'ai-automation', label: 'AI automation and integration' },
   { slug: 'drupal-7-migration', label: 'Drupal migration' },
+  { slug: 'drupal-10-to-11-upgrade', label: 'Drupal 11 upgrade' },
   { slug: 'drupal-support-maintenance', label: 'Drupal support' },
   { slug: 'wpbakery-to-beaver-builder-migration', label: 'WPBakery migration' },
   { slug: 'legacy-php-upgrade', label: 'PHP 8 upgrade' },

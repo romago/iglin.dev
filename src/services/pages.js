@@ -445,7 +445,7 @@ export const nichePages = [
     },
     faq: [
       { q: 'Is Drupal 7 still supported?', a: 'No. Official Drupal 7 support, including security updates, ended on January 5, 2025. Paid extended support exists from a few vendors, but your site gets no new core security releases from the Drupal project.' },
-      { q: 'Should I migrate from Drupal 7 to Drupal 10 or Drupal 11?', a: 'Drupal 11. Drupal 10 reached end of life on December 11, 2026, so there’s no reason to move to it now. Drupal 11 is supported until December 2028, and moving on to Drupal 12 later is a regular upgrade, not a rebuild. If your site is already on Drupal 10, see [Drupal support and upgrades](/services/drupal-support-maintenance/).' },
+      { q: 'Should I migrate from Drupal 7 to Drupal 10 or Drupal 11?', a: 'Drupal 11. Drupal 10 reached end of life on December 11, 2026, so there’s no reason to move to it now. Drupal 11 is supported until December 2028, and moving on to Drupal 12 later is a regular upgrade, not a rebuild. If your site is already on Drupal 10, you need a [Drupal 10 to 11 upgrade](/services/drupal-10-to-11-upgrade/) instead, which is a smaller job.' },
       { q: 'Can I migrate from Drupal 7 straight to Drupal 12?', a: 'No. Drupal 12 came out in December 2026 without the modules that import Drupal 6 and 7 sites, so the path is Drupal 7 to Drupal 11 first, then a regular upgrade to Drupal 12.' },
       { q: 'Can I upgrade Drupal 7 to Drupal 11 in place?', a: 'No. Drupal 8 and later are a different codebase, so there’s no in-place upgrade. Content, users and files are moved into a new Drupal 11 site with the core Migrate API, and the theme and custom modules are rebuilt.' },
       { q: 'Will I lose my SEO when I migrate from Drupal 7?', a: 'Not if every old URL keeps working. I map old paths to new ones with 301 redirects and carry over titles and metadata. On the [Drupal site above](#case) about 3,900 old URLs redirect automatically.' },
@@ -456,17 +456,92 @@ export const nichePages = [
     ],
   },
   {
+    slug: 'drupal-10-to-11-upgrade',
+    draft: false,
+    metaTitle: 'Drupal 11 Upgrade Service: Drupal 10 to 11 | Roman Iglin',
+    metaDescription:
+      'Drupal 10 reached end of life on December 11, 2026. I upgrade your site to Drupal 11 in place: modules, custom code and PHP, tested on a copy first.',
+    service: 'Drupal 10 to 11 upgrade',
+    eyebrow: 'Drupal 10 end of life',
+    // Last item of the BreadcrumbList schema; not shown on the page.
+    crumb: 'Drupal 10 to 11 upgrade',
+    h1: 'Drupal 10 to Drupal 11 upgrade service',
+    // Section headings (H2), written as searches. "Migration" belongs to the drupal-7-migration page, monthly care to drupal-support-maintenance.
+    headings: {
+      problems: 'Drupal 10 end of life: signs you need to upgrade',
+      compare: 'Drupal 11 requirements to check first',
+      steps: 'How I upgrade Drupal 10 to Drupal 11',
+      case: 'Case study: a wholesale platform running on Drupal 11',
+      pricing: 'Drupal 11 upgrade cost',
+      faq: 'Drupal 10 to 11 upgrade FAQ',
+    },
+    lead:
+      'Drupal 10 stopped getting security updates on December 11, 2026. I upgrade your site to Drupal 11 in place, so your content, users and URLs stay where they are. I get modules and custom code ready first, and test everything on a copy before touching the live site.',
+    proof: 'I’ve worked with Drupal since 2010, and I run a wholesale ordering platform on Drupal 11.',
+    problems: [
+      'Your site is still on Drupal 10, and new security holes in it will no longer be fixed.',
+      'The Upgrade Status report lists modules that aren’t ready for Drupal 11, and you don’t know which ones you can drop.',
+      'Someone already tried the upgrade, and Composer stopped with a wall of version conflicts.',
+      'The site has custom modules or a custom theme, and the developer who wrote them is gone.',
+    ],
+    compare: {
+      intro: 'Three things decide how big the job is. You can find the first two in your site’s status report, under Reports in the admin menu.',
+      items: [
+        { title: 'Drupal 10.3 or later', fit: 'Older versions need one more step', text: 'Drupal 11 only accepts upgrades from 10.3 and up. If your site is behind, I bring it to the last Drupal 10 release first, which also shows what else needs attention.' },
+        { title: 'PHP 8.3 or later', fit: 'Check it with your host', text: 'Drupal 10 also runs on PHP 8.1 and 8.2, but Drupal 11 doesn’t. The database has to be recent too: MySQL 8.0, MariaDB 10.6 or PostgreSQL 16 at the least.' },
+        { title: 'Modules and custom code', fit: 'Most of the work is here', text: 'Every contributed module needs a version that supports Drupal 11. Custom modules and themes have to stop using functions that Drupal 11 removed.' },
+      ],
+    },
+    steps: [
+      { title: 'Check what’s ready', text: 'I run Upgrade Status on a copy of your site and go through the modules, custom code, PHP and database versions. You get a written list: what’s ready, what needs work and what can be removed.' },
+      { title: 'Prepare on Drupal 10', text: 'The site moves to the last Drupal 10 release and a PHP version that both Drupal 10 and 11 support. Core modules that Drupal 11 dropped, such as Book and Forum, are replaced or removed.' },
+      { title: 'Fix the code and rehearse', text: 'I update or patch contributed modules, rewrite outdated calls in custom code, and run the whole upgrade on the copy. Then we compare the key pages, forms and user roles.' },
+      { title: 'Upgrade the live site', text: 'I take a fresh backup, repeat the rehearsed steps in a short maintenance window and check the site. If something goes wrong, the old version comes back from that backup.' },
+    ],
+    caseStudy: {
+      projectId: 'araks',
+      intro: 'In November 2026, I moved a Los Angeles food distributor’s ordering platform to Drupal 11. It came from Drupal 7, which is a harder road than an upgrade from Drupal 10, because the whole site has to be rebuilt. The parts that matter for your upgrade are the same: custom code, PHP and a safe switch.',
+      points: [
+        'Every custom module, including the QuickBooks sync, ordering and CRM, was rewritten to run on Drupal 11.',
+        'Automated checks compared about 19,000 orders between the old site and the new one.',
+        'Before the move, I upgraded PHP on the live site with a rollback plan ready, and it spent 12 seconds in maintenance mode.',
+      ],
+    },
+    review: {
+      text: 'Roman has been our web developer since 2017. He built and maintains our wholesale ordering site and the server it runs on. […] He is responsive, explains things clearly, and keeps the site secure and backed up.',
+      author: 'Aram Arutyunyan',
+      role: 'Araks Inc (wholesale food distributor)',
+      source: { label: 'IONOS', url: 'https://partnernetwork.ionos.com/partner/roman.iglin#ratings' },
+    },
+    offer: {
+      kind: 'estimate',
+      text: 'The cost depends on how many modules the site uses, how much custom code it has, and whether PHP or the server needs an upgrade too. Tell me what you know about your site, and I’ll reply by email with a ballpark price.',
+    },
+    faq: [
+      { q: 'Is Drupal 10 still supported?', a: 'No. Support ended on December 11, 2026, and the Drupal project no longer releases security fixes for version 10. The site won’t stop working, but new vulnerabilities will stay open until you upgrade to Drupal 11.' },
+      { q: 'Do I have to rebuild my site to go from Drupal 10 to 11?', a: 'No. The site is upgraded in place with Composer, so the content, users and URLs stay where they are. Most of the work goes into modules and custom code that aren’t ready for Drupal 11.' },
+      { q: 'Can I skip Drupal 11 and go straight to Drupal 12?', a: 'Not from Drupal 10. The supported path is Drupal 11 first, then Drupal 12, which also needs PHP 8.5. For most sites Drupal 11 is the right place to be now: it’s supported until December 2028, and more modules are ready for it.' },
+      { q: 'What if a module has no Drupal 11 version?', a: 'I look for a patch in the module’s issue queue first. If there isn’t one, I can make the module compatible, replace it with a maintained one, or remove it if nobody uses it. You’ll know which modules are affected before the main work starts.' },
+      { q: 'Which core modules did Drupal 11 remove?', a: 'Actions UI, Activity Tracker, Book, Forum, Statistics and Tour. If your site uses one of them, it has to be uninstalled or replaced with its contributed version while the site is still on Drupal 10.' },
+      { q: 'How long does a Drupal 10 to 11 upgrade take?', a: 'The upgrade itself is quick. Getting the modules and custom code ready takes most of the time, so a site with popular modules and no custom code is a much smaller job than one with ten custom modules. You get a timeline after the first check.' },
+      { q: 'Will my site go down during the upgrade?', a: 'Only for a short maintenance window while the code is switched and the database updates run. I rehearse the upgrade on a copy first, so we know how long it takes and can pick a quiet hour.' },
+      { q: 'My site is on Drupal 7, 8 or 9. Can you upgrade it too?', a: 'Yes. Drupal 8 and 9 sites go up one major version at a time until they reach Drupal 11. Drupal 7 can’t be upgraded in place, so it’s a [Drupal 7 to Drupal 11 migration](/services/drupal-7-migration/) into a new site.' },
+      { q: 'Can you look after the site once it’s on Drupal 11?', a: 'Yes. Drupal 11 needs security updates too, and I offer monthly [Drupal support and maintenance](/services/drupal-support-maintenance/). It’s optional: you can also hand the upgraded site back to your own team.' },
+      { q: 'How much does a Drupal 11 upgrade cost?', a: 'It depends on the modules, the custom code and the server. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
+    ],
+  },
+  {
     slug: 'drupal-support-maintenance',
     draft: false,
     metaTitle: 'Drupal Support & Maintenance Services | Roman Iglin',
     metaDescription:
-      'Drupal support and maintenance services from one senior developer: security updates, bug fixes, tested backups and Drupal 10 to 11 upgrades.',
+      'Drupal support and maintenance services from one senior developer: security updates, bug fixes, tested backups and small changes every month.',
     service: 'Drupal support and maintenance',
-    eyebrow: 'Drupal care and upgrades',
+    eyebrow: 'Monthly Drupal care',
     // Last item of the BreadcrumbList schema; not shown on the page.
     crumb: 'Drupal support',
     h1: 'Drupal support and maintenance',
-    // Section headings (H2), written as searches. Drupal 7 searches belong to the drupal-7-migration page.
+    // Section headings (H2), written as searches. Drupal 7 searches belong to drupal-7-migration, Drupal 10 and 11 to drupal-10-to-11-upgrade.
     headings: {
       problems: 'Signs your Drupal website needs support',
       compare: 'Drupal maintenance, an upgrade or a one-time fix?',
@@ -476,10 +551,10 @@ export const nichePages = [
       faq: 'Drupal support FAQ',
     },
     lead:
-      'I provide Drupal support and maintenance for sites that have lost their developer or fallen behind on updates. I install security releases, fix bugs, keep backups you can restore, and upgrade Drupal 10 to Drupal 11.',
+      'I provide Drupal support and maintenance for sites that have lost their developer or fallen behind on updates. I install security releases, fix bugs, make the small changes you ask for and keep backups that can be restored.',
     proof: 'I’ve been building and maintaining Drupal sites since 2010.',
     problems: [
-      'Your site is on Drupal 10, which stopped getting security updates on December 11, 2026.',
+      'Security updates keep coming out, and installing them isn’t anyone’s job.',
       'The status report is full of red warnings, and nobody wants to be the one who clicks Update.',
       'The developer or agency that built the site is gone, and there’s no documentation.',
       'Backups are supposed to run every night, but no one has ever tried to restore one.',
@@ -488,7 +563,7 @@ export const nichePages = [
       intro: 'Most Drupal sites need one of these three. If you’re not sure which, describe what’s going on and I’ll tell you.',
       items: [
         { title: 'Monthly maintenance', fit: 'Best for a site your business depends on', text: 'Core and module updates, backup checks, bug fixes and small changes every month, handled by a developer who already knows your site.' },
-        { title: 'Drupal 10 to 11 upgrade', fit: 'Best if you’re still on Drupal 10', text: 'I check every module and your custom code for Drupal 11, fix or replace what isn’t ready, and rehearse the upgrade on a copy before touching the live site.' },
+        { title: 'Version upgrade', fit: 'Best if your Drupal version is no longer supported', text: 'A one-time project that brings the site to Drupal 11. Once it’s done, monthly maintenance keeps it from falling behind again.' },
         { title: 'One-time fix', fit: 'Best for a single, clear problem', text: 'A broken form, a failed update, an error after a hosting change or a page that takes ten seconds to open. I find the cause, fix it and explain what happened.' },
       ],
     },
@@ -519,9 +594,7 @@ export const nichePages = [
     },
     faq: [
       { q: 'What do Drupal maintenance services include?', a: 'Core and module security updates, a staging copy to test them on, backups with a restore test, error log checks, bug fixes and small changes to content types, views, forms and templates. Server updates can be included if you manage your own server.' },
-      { q: 'Is Drupal 10 still supported?', a: 'No. Support ended on December 11, 2026, and the Drupal project no longer releases security fixes for version 10. The site won’t stop working, but new vulnerabilities will stay open until you upgrade to Drupal 11.' },
-      { q: 'Is upgrading from Drupal 10 to 11 a full migration?', a: 'No. The site is upgraded in place with Composer, so you don’t rebuild it or move the content. It has to be on Drupal 10.3 or later and PHP 8.3 or later first. Most of the work goes into modules and custom code that aren’t ready for Drupal 11.' },
-      { q: 'Can I skip Drupal 11 and go straight to Drupal 12?', a: 'Not from Drupal 10. The supported path is Drupal 11 first, then Drupal 12, which also needs PHP 8.5. For most sites Drupal 11 is the right place to be now: it’s supported until December 2028, and more modules are ready for it.' },
+      { q: 'Do you upgrade Drupal 10 sites to Drupal 11?', a: 'Yes. Drupal 10 no longer gets security updates, so I’d do that before anything else. See how a [Drupal 10 to 11 upgrade](/services/drupal-10-to-11-upgrade/) works and what your site needs for it.' },
       { q: 'Do you support Drupal 7 sites?', a: 'I can keep one running while we plan the way out, but official security updates for it ended in January 2025. The long-term answer is a [Drupal 7 to Drupal 11 migration](/services/drupal-7-migration/), which is a bigger job than an upgrade from Drupal 10.' },
       { q: 'Can you take over a Drupal site someone else built?', a: 'Yes, even when little is left of it. A foundation once gave me nothing but database backups of its old Drupal 9 site: no code, no theme, no images. I rebuilt the code from the versions recorded in the database and recovered the design from the Internet Archive, and 108 of 109 pages opened without errors on a private copy.' },
       { q: 'How often does Drupal need security updates?', a: 'Drupal core has a security release window once a month, usually on the third Wednesday, though not every window brings a release. Contributed modules publish their own fixes in between, so a site should be checked more than once a month.' },

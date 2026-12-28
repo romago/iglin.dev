@@ -13,6 +13,7 @@ const services = {
   portal: ['b2b-wholesale-ordering-portal', 'B2B ordering portals'],
   crm: ['custom-crm-development', 'Custom CRM development'],
   drupal7: ['drupal-7-migration', 'Drupal migration services'],
+  drupal11: ['drupal-10-to-11-upgrade', 'Drupal 11 upgrades'],
   drupal: ['drupal-support-maintenance', 'Drupal support and maintenance'],
   beaver: ['wpbakery-to-beaver-builder-migration', 'WPBakery to Beaver Builder'],
 }
@@ -20,7 +21,7 @@ const services = {
 const byCase = {
   signifyd: ['greenhouse', 'speed'],
   'people-movers': ['speed'],
-  araks: ['drupal7', 'drupal', 'quickbooks', 'portal', 'crm'],
+  araks: ['drupal7', 'drupal11', 'drupal', 'quickbooks', 'portal', 'crm'],
   fls: ['beaver', 'migration'],
   'arthur-ray': ['lawFirm'],
   fourcornerswork: ['jobBoard'],
