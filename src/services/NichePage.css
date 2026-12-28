@@ -12,8 +12,6 @@
   margin-top: 16px;
   color: var(--text-primary);
   font-size: 1.05rem;
-  font-style: italic;
-  font-synthesis: style; /* no italic Inter file is loaded */
   line-height: 1.6;
   text-wrap: pretty;
 }

@@ -1,24 +1,35 @@
 // Case studies for iglin.dev/work/ and portfolio.iglin.dev. Facts come from public/projects.md;
 // keep them in sync and never add contact details here (the portfolio has none).
+// The heaviest screenshots also have an AVIF; the WebP stays as the fallback for older browsers.
 import pmHome from './shots/peoplemovers-home-mobile.webp'
+import pmHomeAvif from './shots/peoplemovers-home-mobile.avif'
 import pmWhiteGlove from './shots/peoplemovers-wg-full.webp'
+import pmWhiteGloveAvif from './shots/peoplemovers-wg-full.avif'
 import flsFull from './shots/fls-full.webp'
+import flsFullAvif from './shots/fls-full.avif'
 import flsMobile from './shots/fls-mobile.webp'
 import araksHome from './shots/araks-home-full.webp'
+import araksHomeAvif from './shots/araks-home-full.avif'
 import araksCatalog from './shots/araks-catalog-mobile.webp'
+import araksCatalogAvif from './shots/araks-catalog-mobile.avif'
 import araksAdminSales from './shots/araks-admin-sales.webp'
 import araksAdminDashboard from './shots/araks-admin-dashboard.webp'
 import araksAdminCatalog from './shots/araks-admin-catalog.webp'
 import memphisFull from './shots/memphislaw-full.webp'
+import memphisFullAvif from './shots/memphislaw-full.avif'
 import memphisMobile from './shots/memphislaw-mobile.webp'
 import mxFull from './shots/signifyd-mx-full.webp'
+import mxFullAvif from './shots/signifyd-mx-full.avif'
 import brMobile from './shots/signifyd-br-mobile.webp'
 import signifydFull from './shots/signifyd-full.webp'
+import signifydFullAvif from './shots/signifyd-full.avif'
 import signifydMobile from './shots/signifyd-mobile.webp'
 import emeaImage from './shots/signifyd-emea.webp'
 import emeaVideo from './shots/signifyd-emea.mp4'
 import cullmanFull from './shots/cullman-full.webp'
+import cullmanFullAvif from './shots/cullman-full.avif'
 import cullmanMobile from './shots/cullman-mobile.webp'
+import cullmanMobileAvif from './shots/cullman-mobile.avif'
 import tickdownDesktop from './shots/tickdown-desktop.webp'
 import tickdownMobile from './shots/tickdown-mobile.webp'
 import subscribeasyTickets from './shots/subscribeasy-tickets.webp'
@@ -52,7 +63,7 @@ export const projects = [
     stack: ['WordPress', 'PHP', 'JavaScript', 'React', 'Chart.js', 'Beaver Builder', 'WP Engine', 'WP-CLI', 'REST API', 'Marketo', 'GTM', 'GA4', 'Smartling', 'Figma'],
     visual: {
       layout: 'browser',
-      browser: { src: signifydFull, width: 1200, height: 5000, alt: 'signifyd.com homepage, full page', domain: 'signifyd.com', scroll: true },
+      browser: { src: signifydFull, avif: signifydFullAvif, width: 1200, height: 5000, alt: 'signifyd.com homepage, full page', domain: 'signifyd.com', scroll: true },
       phone: { src: signifydMobile, width: 600, height: 5231, alt: 'signifyd.com on a phone' },
     },
   },
@@ -82,8 +93,8 @@ export const projects = [
     stack: ['WordPress', 'Elementor Pro', 'PHP', 'JavaScript', 'WP-CLI', 'Cloudflare', 'Puppeteer', 'Lighthouse', 'GA4', 'GTM'],
     visual: {
       layout: 'browser',
-      browser: { src: pmWhiteGlove, width: 792, height: 3500, alt: 'White glove moving page, full page', domain: 'peoplemoverscalifornia.com', scroll: true },
-      phone: { src: pmHome, width: 600, height: 5231, alt: 'People Movers homepage on a phone' },
+      browser: { src: pmWhiteGlove, avif: pmWhiteGloveAvif, width: 792, height: 3500, alt: 'White glove moving page, full page', domain: 'peoplemoverscalifornia.com', scroll: true },
+      phone: { src: pmHome, avif: pmHomeAvif, width: 600, height: 5231, alt: 'People Movers homepage on a phone' },
     },
   },
   {
@@ -139,8 +150,8 @@ export const projects = [
     stack: ['Drupal 11', 'Drupal Commerce', 'Migrate API', 'PHP 8.5', 'MariaDB', 'QuickBooks qbXML', 'SOAP', 'Gemini API', 'DigitalOcean', 'Nginx', 'Apache', 'HestiaCP'],
     visual: {
       layout: 'browser',
-      browser: { src: araksHome, width: 1200, height: 3348, alt: 'Araks homepage, full page', domain: 'araks.org', scroll: true },
-      phone: { src: araksCatalog, width: 600, height: 5231, alt: 'Araks wholesale catalog on a phone' },
+      browser: { src: araksHome, avif: araksHomeAvif, width: 1200, height: 3348, alt: 'Araks homepage, full page', domain: 'araks.org', scroll: true },
+      phone: { src: araksCatalog, avif: araksCatalogAvif, width: 600, height: 5231, alt: 'Araks wholesale catalog on a phone' },
     },
   },
   {
@@ -167,7 +178,7 @@ export const projects = [
     stack: ['WordPress', 'Beaver Builder', 'Custom BB modules', 'WPBakery', 'PHP', 'ACF', 'JavaScript', 'Yoast SEO', 'JSON-LD', 'hreflang', 'GA4', 'GTM', 'HubSpot'],
     visual: {
       layout: 'browser',
-      browser: { src: flsFull, width: 1200, height: 5000, alt: 'flstransport.com homepage, full page', domain: 'flstransport.com', scroll: true },
+      browser: { src: flsFull, avif: flsFullAvif, width: 1200, height: 5000, alt: 'flstransport.com homepage, full page', domain: 'flstransport.com', scroll: true },
       phone: { src: flsMobile, width: 600, height: 5231, alt: 'flstransport.com on a phone' },
     },
   },
@@ -198,7 +209,7 @@ export const projects = [
     stack: ['WordPress', 'Custom theme', 'ACF Pro', 'PHP', 'WP-CLI', 'WP Rocket', 'JSON-LD', 'Search Console', 'Places API'],
     visual: {
       layout: 'browser',
-      browser: { src: memphisFull, width: 1200, height: 4790, alt: 'memphislaw.com homepage, full page', domain: 'memphislaw.com', scroll: true },
+      browser: { src: memphisFull, avif: memphisFullAvif, width: 1200, height: 4790, alt: 'memphislaw.com homepage, full page', domain: 'memphislaw.com', scroll: true },
       phone: { src: memphisMobile, width: 600, height: 5231, alt: 'memphislaw.com on a phone' },
     },
   },
@@ -286,8 +297,8 @@ export const projects = [
     stack: ['WordPress', 'Block theme (FSE)', 'ACF blocks', '@wordpress/scripts', 'PHP', 'JavaScript', 'Alpine.js', 'Sass', 'Foundation', 'Gravity Forms', 'WP Engine', 'Figma'],
     visual: {
       layout: 'browser',
-      browser: { src: cullmanFull, width: 1200, height: 5000, alt: 'cullman.emfellows.com homepage, full page', domain: 'cullman.emfellows.com', scroll: true },
-      phone: { src: cullmanMobile, width: 600, height: 5231, alt: 'cullman.emfellows.com homepage on a phone' },
+      browser: { src: cullmanFull, avif: cullmanFullAvif, width: 1200, height: 5000, alt: 'cullman.emfellows.com homepage, full page', domain: 'cullman.emfellows.com', scroll: true },
+      phone: { src: cullmanMobile, avif: cullmanMobileAvif, width: 600, height: 5231, alt: 'cullman.emfellows.com homepage on a phone' },
     },
   },
   {
@@ -316,7 +327,7 @@ export const projects = [
     stack: ['WordPress', 'Beaver Builder', 'PHP', 'WP-CLI', 'Node.js', 'PostCSS', 'Python', 'Google Sheets API', 'Yoast SEO', 'hreflang', 'WP Engine'],
     visual: {
       layout: 'browser',
-      browser: { src: mxFull, width: 1200, height: 4880, alt: 'mx.signifyd.com homepage, full page', domain: 'mx.signifyd.com', scroll: true },
+      browser: { src: mxFull, avif: mxFullAvif, width: 1200, height: 4880, alt: 'mx.signifyd.com homepage, full page', domain: 'mx.signifyd.com', scroll: true },
       phone: { src: brMobile, width: 600, height: 5231, alt: 'br.signifyd.com on a phone' },
     },
   },

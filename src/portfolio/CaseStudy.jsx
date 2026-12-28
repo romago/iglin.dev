@@ -2,6 +2,18 @@
 import { useEffect, useRef } from 'react'
 import './CaseStudy.css'
 
+// A screenshot, in AVIF where there is one.
+function Shot({ shot, ...rest }) {
+  const img = <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} {...rest} />
+  if (!shot.avif) return img
+  return (
+    <picture className="pf-shot">
+      <source srcSet={shot.avif} type="image/avif" />
+      {img}
+    </picture>
+  )
+}
+
 function Browser({ shot, onOpen }) {
   return (
     <figure className={`pf-browser${shot.scroll ? ' pf-browser--scroll' : ''}`}>
@@ -24,7 +36,7 @@ function Browser({ shot, onOpen }) {
         </div>
       ) : (
         <button type="button" className="pf-browser__screen" onClick={() => onOpen(shot)} aria-label={`Open screenshot: ${shot.alt}`}>
-          <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+          <Shot shot={shot} loading="lazy" decoding="async" />
         </button>
       )}
     </figure>
@@ -36,7 +48,7 @@ function Phone({ shot, onOpen, className = '' }) {
     <button type="button" className={`pf-phone ${className}`} onClick={() => onOpen(shot)} aria-label={`Open screenshot: ${shot.alt}`}>
       <span className="pf-phone__notch" aria-hidden="true" />
       <span className="pf-phone__screen">
-        <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+        <Shot shot={shot} loading="lazy" decoding="async" />
       </span>
     </button>
   )
@@ -63,8 +75,9 @@ function Visual({ visual, onOpen }) {
   )
 }
 
-// The extra screenshots (project.gallery) show on the portfolio only, through showGallery.
-export function CaseStudy({ project, index, onOpen, showGallery = false }) {
+// The extra screenshots (project.gallery) show only with showGallery.
+// `services` are links to matching service pages; only /work/ passes them.
+export function CaseStudy({ project, index, onOpen, showGallery = false, services }) {
   const number = String(index + 1).padStart(2, '0')
 
   return (
@@ -139,6 +152,16 @@ export function CaseStudy({ project, index, onOpen, showGallery = false }) {
                   Visit live site ↗
                 </a>
               )}
+          {services && (
+            <div className="pf-project__services">
+              <p>Need something similar?</p>
+              <ul>
+                {services.map((s) => (
+                  <li key={s.href}><a href={s.href}>{s.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
         <div>
           <h4 className="pf-project__subtitle">What I did</h4>
@@ -181,7 +204,7 @@ export function Lightbox({ shot, onClose }) {
       {shot && (
         <>
           <button type="button" className="pf-lightbox__close" onClick={onClose} aria-label="Close">✕</button>
-          <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
+          <Shot shot={shot} />
         </>
       )}
     </dialog>

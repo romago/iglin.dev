@@ -26,6 +26,17 @@ export default function About() {
               cost in writing. I take on a <strong>limited number of projects</strong> at a time, so each
               one gets my full attention.
             </p>
+            <p>
+              Projects I take on include{' '}
+              <a href="/services/figma-to-wordpress/">Figma to WordPress builds</a>,{' '}
+              <a href="/services/landing-page-speed-optimization/">landing page speed optimization</a>,{' '}
+              <a href="/services/drupal-support-maintenance/">Drupal support</a>,{' '}
+              <a href="/services/legacy-php-upgrade/">PHP upgrades</a>,{' '}
+              <a href="/services/custom-crm-development/">custom CRM development</a>,{' '}
+              <a href="/services/ai-automation/">AI automation</a> and{' '}
+              <a href="/services/google-ads-setup/">Google Ads setup</a>.
+              See <a href="/services/">all services and prices</a>.
+            </p>
             <ul className="about__highlights">
               <li>
                 <span>→</span> WordPress, Drupal, Magento, AEM, Shopify

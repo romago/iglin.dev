@@ -28,6 +28,9 @@ button, input, textarea, select { font-family: inherit; }
 /* ── Reset ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* No italics anywhere on the site; browsers slant these tags by default */
+em, i, cite, address, dfn, var { font-style: normal; }
+
 html { scroll-behavior: smooth; }
 
 body {

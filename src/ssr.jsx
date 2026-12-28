@@ -17,5 +17,5 @@ export const pages = {
   services: () => render(<Services />),
   portfolio: () => render(<Portfolio />),
   work: () => render(<Work />),
-  niche: (slug) => render(<NichePage slug={slug} />),
+  niche: (page) => render(<NichePage page={page} />),
 }
