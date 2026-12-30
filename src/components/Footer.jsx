@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { API } from '../lib/api'
 import { countable } from '../lib/analytics'
-import { nicheNav } from '../services/nav'
 import ContactDialog from './ContactDialog'
 import FooterLinks from './FooterLinks'
 import './Footer.css'
@@ -50,37 +49,13 @@ function useCountUp(target, ms = 900) {
   return value
 }
 
-const fixed = nicheNav.filter((p) => p.fixed)
-const custom = nicheNav.filter((p) => !p.fixed)
-
-function ServiceLinks({ pages, className }) {
-  return (
-    <ul className={className} style={{ '--footer-rows': Math.ceil(pages.length / 2) }}>
-      {pages.map((p) => (
-        <li key={p.slug}><a href={`/services/${p.slug}/`}>{p.label}</a></li>
-      ))}
-    </ul>
-  )
-}
-
 export default function Footer() {
   const visits = useVisitsToday()
   const shown = useCountUp(visits)
   return (
     <footer className="footer">
       <div className="footer__inner">
-        <div className="footer__columns">
-          <nav className="footer__group" aria-label="Fixed-price services">
-            <p className="footer__label">Fixed-price services</p>
-            <ServiceLinks pages={fixed} />
-          </nav>
-          <nav className="footer__group footer__group--custom" aria-label="Custom development">
-            <p className="footer__label">Custom development</p>
-            <ServiceLinks pages={custom} className="footer__custom" />
-          </nav>
-          <FooterLinks />
-        </div>
-
+        <FooterLinks />
         <div className="footer__bottom">
           <p>© {new Date().getFullYear()} Roman Iglin</p>
           {visits != null && (

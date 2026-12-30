@@ -1,4 +1,4 @@
-/* Site footer: four columns of links and the bottom line; stacked sections on narrow screens. */
+/* Site footer: two rows of four link groups and the bottom line; two groups a row on phones. */
 .footer {
   --footer-line: #2c2c2c;
   --footer-link: #c4c4c4;
@@ -21,41 +21,29 @@
 /* Read aloud only */
 .footer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ── Columns ── */
-.footer__columns {
+/* ── Link groups ── */
+.footer__groups {
   display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  column-gap: 32px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 32px;
 }
 
-/* Custom development takes two of the four columns */
-.footer__group--custom { display: grid; grid-column: span 2; grid-template-columns: subgrid; align-content: start; }
-.footer__group--custom > * { grid-column: 1 / -1; }
+.footer__groups + .footer__groups { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--footer-line); }
 
 .footer__label {
   display: flex;
-  align-items: center;
   gap: 8px;
   margin-bottom: 11px;
   color: var(--text-primary);
   font-size: 1rem;
   font-weight: 700;
   line-height: 22px;
-  white-space: nowrap;
 }
 
-.footer__label::before { content: ''; width: 2px; height: 14px; background: var(--accent); }
+.footer__label::before { content: ''; flex: none; width: 2px; height: 14px; margin-top: 4px; background: var(--accent); }
 
 /* The padding doubles as the gap between links, so the whole row is clickable */
-.footer__columns a { display: inline-block; padding: 4px 0; font-size: 0.9375rem; line-height: 24px; }
-
-.footer__custom {
-  display: grid;
-  grid-template-columns: subgrid;
-  grid-template-rows: repeat(var(--footer-rows), auto);
-  grid-auto-flow: column;
-}
+.footer__groups a { display: inline-block; padding: 4px 0; font-size: 0.9375rem; line-height: 24px; }
 
 .footer__email { position: relative; display: flex; align-items: center; }
 
@@ -105,21 +93,17 @@
   from { opacity: 0; }
 }
 
-/* Four columns no longer fit: sections stack, each with its links in two columns */
 @media (max-width: 1019px) {
-  .footer__inner { padding-block: 26px 24px; }
+  .footer__groups { column-gap: 24px; }
+  .footer__label { margin-bottom: 6px; font-size: 0.9375rem; }
+  .footer__groups a { padding: 6px 0; font-size: 0.875rem; line-height: 20px; }
+}
 
-  .footer__columns { display: block; }
-  .footer__group { display: block; margin-top: 20px; padding-top: 24px; border-top: 1px solid var(--footer-line); }
-  .footer__group:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-
-  .footer__label { margin-bottom: 8px; }
-  .footer__columns a { font-size: 0.875rem; line-height: 22px; }
-
-  .footer__columns ul { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 16px; }
-  .footer__useful { grid-template-rows: repeat(3, auto); grid-auto-flow: column; }
-
-  .footer__bottom { margin-top: 20px; }
+@media (max-width: 767px) {
+  .footer__inner { padding-block: 32px 24px; }
+  .footer__groups { grid-template-columns: repeat(2, 1fr); column-gap: 16px; }
+  .footer__groups + .footer__groups { margin-top: 28px; padding-top: 28px; }
+  .footer__bottom { margin-top: 28px; }
 }
 
 @media (max-width: 600px) {
