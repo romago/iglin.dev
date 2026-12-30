@@ -9,7 +9,7 @@ const jsonLd = {
   name: 'json-ld',
   transformIndexHtml(html, ctx) {
     // Niche pages and articles get their JSON-LD per page in scripts/prerender.mjs; /work/ renders its own in Work.jsx.
-    if (ctx.filename.endsWith('/page/index.html') || ctx.filename.endsWith('work/index.html')) return html
+    if (ctx.filename.endsWith('/page/index.html') || ctx.filename.endsWith('work/index.html') || ctx.filename.endsWith('secret/index.html')) return html
     const data = ctx.filename.endsWith('services/index.html') ? servicesGraph(services) : homeGraph()
     return html.replace('</head>', `    <script type="application/ld+json">${toJsonLd(data)}</script>\n  </head>`)
   },
@@ -40,6 +40,7 @@ export default defineConfig({
         niche: resolve(import.meta.dirname, 'services/page/index.html'),
         articles: resolve(import.meta.dirname, 'articles/page/index.html'),
         work: resolve(import.meta.dirname, 'work/index.html'),
+        secret: resolve(import.meta.dirname, 'secret/index.html'),
       },
     },
   },
