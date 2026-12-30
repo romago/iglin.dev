@@ -78,8 +78,8 @@ function Create() {
           <p className="secret-note">It opens once and expires in {created.lifetime}. You won’t see it again after you leave this page.</p>
           <div className="secret-actions">
             <CopyButton text={created.url} label="Copy link" />
-            <button type="button" className="est-btn est-btn--ghost" onClick={() => setCreated(null)}>New secret</button>
           </div>
+          <NewSecretLink label="Create another secret link" onClick={() => setCreated(null)} />
         </div>
       )}
       <form className="est-form secret-box" onSubmit={submit} hidden={Boolean(created)} noValidate>
@@ -110,10 +110,10 @@ function Create() {
 }
 
 // A plain link, so it never competes with the one button that matters.
-function NewSecretLink({ onClick }) {
+function NewSecretLink({ onClick, label = 'Create your own secret link' }) {
   return (
     <p className="secret-own">
-      <a href="/secret/" onClick={(e) => { e.preventDefault(); onClick() }}>Create your own secret link</a>
+      <a href="/secret/" onClick={(e) => { e.preventDefault(); onClick() }}>{label}</a>
     </p>
   )
 }
