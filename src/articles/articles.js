@@ -9,7 +9,8 @@ export const articles = [
     // Feeds that take only Drupal content (Planet Drupal) read this flag.
     drupal: true,
     published: '2026-12-28',
-    minutes: 9,
+    updated: '2026-12-30',
+    minutes: 10,
     metaTitle: 'Drupal Commerce Migration: 19,000 Orders, Drupal 7 to 11',
     metaDescription:
       'How I moved 19,000 orders from Drupal 7 and Commerce 1 to Drupal 11 and Commerce 3: order IDs, line totals, a one-way sync, and a check of every total.',
