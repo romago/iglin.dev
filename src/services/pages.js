@@ -551,7 +551,7 @@ export const nichePages = [
     draft: false,
     metaTitle: 'Drupal Support & Maintenance Services | Roman Iglin',
     metaDescription:
-      'Drupal support and maintenance services from one senior developer: security updates, bug fixes, tested backups and small changes every month.',
+      'Drupal support and maintenance services from one senior developer: security updates, backup checks, bug fixes and small changes every month.',
     service: 'Drupal support and maintenance',
     eyebrow: 'Monthly Drupal care',
     // Last item of the BreadcrumbList schema; not shown on the page.
@@ -567,7 +567,7 @@ export const nichePages = [
       faq: 'Drupal support FAQ',
     },
     lead:
-      'I provide Drupal support and maintenance for sites that have lost their developer or fallen behind on updates. I install security releases, fix bugs, make the small changes you ask for and keep backups that can be restored.',
+      'I provide Drupal support and maintenance for sites that have lost their developer or fallen behind on updates. I install security releases, check your backups, fix bugs and make the small changes you ask for.',
     proof: 'I’ve been building and maintaining Drupal sites since 2010.',
     problems: [
       'Security updates keep coming out, and installing them isn’t anyone’s job.',
@@ -585,9 +585,9 @@ export const nichePages = [
     },
     steps: [
       { title: 'Review the site', text: 'I go through the core and module versions, open security advisories, custom code, error logs, the server and the backups. You get a written list of what’s urgent and what can wait.' },
-      { title: 'Make it safe to change', text: 'I set up a staging copy, put the code in Git if it isn’t there yet, and restore a backup to prove it works.' },
-      { title: 'Catch up on updates', text: 'Overdue security releases go first, then the remaining modules. Each update is tested on staging, and I check your key pages and forms before and after it goes live.' },
-      { title: 'Keep it current', text: 'From then on I install new security releases, check the backups and work through your list of fixes and small changes. Every month you get a short written summary.' },
+      { title: 'Make it safe to change', text: 'Nothing gets updated until there’s a backup that works. If backups are broken or the code isn’t in Git, I tell you what it takes to fix and quote it separately.' },
+      { title: 'Catch up on updates', text: 'Overdue security releases go first, then the remaining modules. I take a backup before updating and check your key pages and forms afterward. A long backlog gets its own quote.' },
+      { title: 'Keep it current', text: 'From then on I install new releases, check the backups and send you a short written summary every month. If your plan includes fixes and small changes, I work through your list too.' },
     ],
     caseStudy: {
       projectId: 'araks',
@@ -610,18 +610,18 @@ export const nichePages = [
       prices: [
         { price: 90, fixed: true, text: 'Core and module updates, backup checks and a short monthly report' },
         { price: 180, fixed: true, text: 'All of that, plus bug fixes and small changes' },
-        { price: 270, text: 'Online stores and complex sites' },
+        { price: 270, text: 'Online stores and complex sites, with updates tested on a staging copy first' },
       ],
-      text: 'The first review of your site is a one-time $90. An upgrade or a one-time fix gets its own quote. Tell me your Drupal version and what’s bothering you, and I’ll reply by email with the plan that fits.',
+      text: 'The first review of your site is a one-time $90. An upgrade, a long backlog of updates or a one-time fix gets its own quote. Tell me your Drupal version and what’s bothering you, and I’ll reply by email with the plan that fits.',
     },
     faq: [
-      { q: 'What do Drupal maintenance services include?', a: 'Core and module security updates, a staging copy to test them on, backups with a restore test, error log checks, bug fixes and small changes to content types, views, forms and templates. The $90 plan covers the updates and checks, and bug fixes and small changes come with the $180 plan. Server updates can be included if you manage your own server.' },
+      { q: 'What do Drupal maintenance services include?', a: 'The $90 plan covers core and module updates, backup and error log checks, a look at your key pages and forms, and a short monthly report. The $180 plan adds bug fixes and small changes to content types, views, forms and templates. On stores and complex sites, from $270, I test updates on a staging copy first. Setting up staging, fixing broken backups and server updates are quoted separately.' },
       { q: 'Do you upgrade Drupal 10 sites to Drupal 11?', a: 'Yes. Drupal 10 no longer gets security updates, so I’d do that before anything else. See how a [Drupal 10 to 11 upgrade](/services/drupal-10-to-11-upgrade/) works and what your site needs for it.' },
       { q: 'Do you support Drupal 7 sites?', a: 'I can keep one running while we plan the way out, but official security updates for it ended in January 2025. The long-term answer is a [Drupal 7 to Drupal 11 migration](/services/drupal-7-migration/), which is a bigger job than an upgrade from Drupal 10.' },
       { q: 'Can you take over a Drupal site someone else built?', a: 'Yes, even when little is left of it. A foundation once gave me nothing but database backups of its old Drupal 9 site: no code, no theme, no images. I rebuilt the code from the versions recorded in the database and recovered the design from the Internet Archive, and 108 of 109 pages opened without errors on a private copy.' },
       { q: 'How often does Drupal need security updates?', a: 'Drupal core has a security release window once a month, usually on the third Wednesday, though not every window brings a release. Contributed modules publish their own fixes in between, so a site should be checked more than once a month.' },
       { q: 'Do you offer 24/7 Drupal support?', a: 'No. I’m an independent developer and reply within one business day. What you get is the same developer every time, one who knows your code and your server. If you need someone on call around the clock with a guaranteed response time, an agency is a better fit.' },
-      { q: 'How much does Drupal maintenance cost per month?', a: 'Drupal maintenance costs $90 a month for updates, backup checks and a short report, or $180 with bug fixes and small changes. Stores and complex sites start at $270 a month. The first review of your site is a one-time $90. Upgrades and bigger jobs are quoted separately.' },
+      { q: 'How much does Drupal maintenance cost per month?', a: 'Drupal maintenance costs $90 a month for updates, backup checks and a short report, or $180 with bug fixes and small changes. Stores and complex sites start at $270 a month, with updates tested on a staging copy first. The first review of your site is a one-time $90. Upgrades and bigger jobs are quoted separately.' },
     ],
   },
   {
