@@ -2,7 +2,7 @@
 // without running JavaScript; the browser then hydrates it.
 // Usage: node scripts/prerender.mjs site       (after `vite build`: home, /services/, /work/, every /services/<slug>/ and /work/<id>/, /articles/, sitemap, RSS)
 //        node scripts/prerender.mjs portfolio  (after the portfolio build: dist-portfolio/index.html)
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
@@ -39,6 +39,20 @@ async function prerender(file, body) {
   const path = resolve(root, file)
   await writeFile(path, fill(await readFile(path, 'utf8'), body, file))
   console.log(`prerendered ${file}`)
+}
+
+// Links to other people's sites must not pass ranking, so the build stops at one without rel="nofollow".
+async function checkOutboundLinks(dir) {
+  const own = /^https?:\/\/([a-z0-9-]+\.)*iglin\.(dev|us)([/?#]|$)/
+  const open = []
+  for (const file of (await readdir(resolve(root, dir), { recursive: true })).filter((f) => f.endsWith('.html'))) {
+    for (const [tag] of (await readFile(resolve(root, dir, file), 'utf8')).matchAll(/<a\b[^>]*>/g)) {
+      const href = tag.match(/\shref="((?:https?:)?\/\/[^"]*)"/)?.[1]
+      if (href && !own.test(href) && !/\srel="[^"]*\bnofollow\b/.test(tag)) open.push(`${file}: ${href}`)
+    }
+  }
+  if (open.length) throw new Error(`External links without rel="nofollow":\n  ${open.join('\n  ')}`)
+  console.log(`checked external links in ${dir}: all nofollow`)
 }
 
 if (target === 'portfolio') {
@@ -209,4 +223,5 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).joi
   console.log('wrote dist/llms.txt')
 }
 
+await checkOutboundLinks(target === 'portfolio' ? 'dist-portfolio' : 'dist')
 await rm(outDir, { recursive: true, force: true })

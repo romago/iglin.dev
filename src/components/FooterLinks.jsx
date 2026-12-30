@@ -6,12 +6,8 @@ const EMAIL = 'roman@iglin.dev'
 const links = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/roman-iglin/' },
   { label: 'GitHub', href: 'https://github.com/romago' },
-  {
-    label: 'IONOS Agency Partner',
-    href: 'https://partnernetwork.ionos.com/partner/roman.iglin?origin=PartnerBadge',
-    rel: 'nofollow noopener noreferrer',
-  },
-  { label: 'Previous site (iglin.us)', href: 'https://iglin.us' },
+  { label: 'IONOS Agency Partner', href: 'https://partnernetwork.ionos.com/partner/roman.iglin?origin=PartnerBadge' },
+  { label: 'Previous site (iglin.us)', href: 'https://iglin.us', rel: 'noopener noreferrer' },
   { label: 'Free speed audit', href: '/services/landing-page-speed-optimization/#speed' },
   { label: 'All services', href: '/services/' },
   { label: 'Articles', href: '/articles/' },
@@ -52,7 +48,7 @@ export default function FooterLinks() {
         <CopyEmail />
       </div>
       <ul className="footer__useful">
-        {links.map(({ label, href, rel = 'noopener noreferrer' }) => (
+        {links.map(({ label, href, rel = 'nofollow noopener noreferrer' }) => (
           <li key={label}>
             <a href={href} {...(href.startsWith('http') && { target: '_blank', rel })}>{label}</a>
           </li>
