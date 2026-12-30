@@ -19,7 +19,7 @@ export async function post(path, data, expect = 'ok') {
     throw new Error(err.name === 'TimeoutError' ? 'The request took too long. Please try again.' : 'Couldn’t reach the server. Please try again.')
   })
   const out = await res.json().catch(() => null)
-  if (!res.ok) throw new Error(out?.error || GENERIC_ERROR)
+  if (!res.ok) throw Object.assign(new Error(out?.error || GENERIC_ERROR), { status: res.status })
   const valid = out && (expect === 'ok' ? out.ok === true : out[expect] != null)
   if (!valid) throw new Error(GENERIC_ERROR)
   return out

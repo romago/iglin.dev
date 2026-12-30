@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Header from '../components/Header'
-import Footer from '../components/Footer'
+import ContactDialog from '../components/ContactDialog'
 import BotCheckNote from '../components/BotCheckNote'
 import { apiEnabled, post, useTurnstile } from '../lib/api'
 import { decrypt, encrypt } from './crypto'
@@ -85,7 +85,7 @@ function Create() {
       <form className="est-form secret-box" onSubmit={submit} hidden={Boolean(created)} noValidate>
         <label className="est-field">
           <span>Your secret</span>
-          <textarea rows={7} maxLength={MAX} value={text} onChange={(e) => setText(e.target.value)}
+          <textarea rows={4} maxLength={MAX} value={text} onChange={(e) => setText(e.target.value)}
             placeholder="A password, a key or a private note" autoComplete="off" spellCheck="false" />
           <small className="est-count">{text.length.toLocaleString('en-US')} / {MAX.toLocaleString('en-US')}</small>
         </label>
@@ -109,7 +109,16 @@ function Create() {
   )
 }
 
-function Reveal({ link, onDone }) {
+// A plain link, so it never competes with the one button that matters.
+function NewSecretLink({ onClick }) {
+  return (
+    <p className="secret-own">
+      <a href="/secret/" onClick={(e) => { e.preventDefault(); onClick() }}>Create your own secret link</a>
+    </p>
+  )
+}
+
+function Reveal({ link, onDone, onGone }) {
   const [secret, setSecret] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -123,12 +132,17 @@ function Reveal({ link, onDone }) {
     try {
       const { data } = await post('/secret/open', { id: link.id }, 'data')
       const text = await decrypt(data, link.key).catch(() => {
-        throw new Error('The link is incomplete or was changed, so the secret can’t be decrypted.')
+        // The server has already deleted it, so there is nothing to try again.
+        onGone('The link was incomplete or changed, so the secret couldn’t be decrypted.')
+        return null
       })
+      if (text === null) return
       setSecret(text)
       window.history.replaceState(null, '', window.location.pathname)
     } catch (err) {
-      setError(err.message)
+      // 404: already viewed or expired. Other errors (no connection, rate limit) can be retried.
+      if (err.status === 404) onGone('It was already viewed, it expired, or the link is wrong.')
+      else setError(err.message)
     } finally {
       setBusy(false)
     }
@@ -142,8 +156,8 @@ function Reveal({ link, onDone }) {
           {error && <p className="est-error" role="alert">{error}</p>}
           <div className="secret-actions">
             <button type="button" className="est-btn" onClick={reveal} disabled={busy}>{busy ? 'Decrypting…' : 'Show secret'}</button>
-            <button type="button" className="est-btn est-btn--ghost" onClick={onDone}>Create your own</button>
           </div>
+          <NewSecretLink onClick={onDone} />
         </>
       ) : (
         <>
@@ -154,8 +168,8 @@ function Reveal({ link, onDone }) {
           <p className="secret-note">It has been deleted from the server. Save it now: it’s gone when you close this page.</p>
           <div className="secret-actions">
             <CopyButton text={secret} label="Copy secret" />
-            <button type="button" className="est-btn est-btn--ghost" onClick={onDone}>Create your own</button>
           </div>
+          <NewSecretLink onClick={onDone} />
         </>
       )}
     </div>
@@ -164,12 +178,16 @@ function Reveal({ link, onDone }) {
 
 export default function SecretPage() {
   const [link, setLink] = useState(readLink)
+  // Why the current link can't be shown, once we know it can't.
+  const [gone, setGone] = useState('')
 
   useEffect(() => {
     // Another secret link pasted into the same tab. Other hash changes leave the page as it is.
     const onHash = () => {
       const next = readLink()
-      if (next) setLink(next)
+      if (!next) return
+      setLink(next)
+      setGone('')
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
@@ -178,23 +196,35 @@ export default function SecretPage() {
   const startOver = () => {
     window.history.replaceState(null, '', window.location.pathname)
     setLink(null)
+    setGone('')
+  }
+
+  let title = 'Share a secret once'
+  let lead = 'Send a password or a private note as a link that works only once. It’s encrypted in your browser, so the server never sees the text.'
+  if (link) {
+    title = 'You have a secret'
+    lead = 'It was encrypted in the sender’s browser and is decrypted in yours.'
+  }
+  if (gone) {
+    title = 'This secret is gone'
+    lead = `${gone} Ask the sender for a new link.`
   }
 
   return (
-    <>
+    <div className="secret-page">
       <Header home="/" />
       <main>
         <section className="secret">
-          <h1>{link ? 'You have a secret' : 'Share a secret once'}</h1>
-          <p className="secret-lead">
-            {link
-              ? 'It was encrypted in the sender’s browser and is decrypted in yours.'
-              : 'Send a password or a private note as a link that works only once. It’s encrypted in your browser, so the server never sees the text.'}
-          </p>
-          {link ? <Reveal key={link.id} link={link} onDone={startOver} /> : <Create />}
+          <h1>{title}</h1>
+          <p className="secret-lead">{lead}</p>
+          {!link && <Create />}
+          {link && !gone && <Reveal key={link.id} link={link} onDone={startOver} onGone={setGone} />}
+          {gone && <NewSecretLink onClick={startOver} />}
         </section>
       </main>
-      <Footer />
-    </>
+      {/* A one-line footer instead of the site's large one, so the page fits the screen. */}
+      <p className="secret-copyright">© {new Date().getFullYear()} Roman Iglin</p>
+      <ContactDialog />
+    </div>
   )
 }
