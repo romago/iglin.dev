@@ -31,7 +31,10 @@ const byCase = {
 
 // Articles about a case study, also shown on its page only.
 export const caseArticles = {
-  araks: [{ href: '/articles/drupal-commerce-order-migration/', label: 'How I migrated 19,000 Drupal Commerce orders' }],
+  araks: [
+    { href: '/articles/drupal-commerce-order-migration/', label: 'How I migrated 19,000 Drupal Commerce orders' },
+    { href: '/articles/quickbooks-web-connector-drupal/', label: 'How the QuickBooks Web Connector works with Drupal' },
+  ],
 }
 
 export const caseServices = Object.fromEntries(
