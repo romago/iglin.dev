@@ -52,8 +52,8 @@ function Block({ block }) {
 function Meta({ article }) {
   return (
     <p className="art-meta">
-      <span>Roman Iglin</span>
-      <time dateTime={article.published}>{formatDate(article.published)}</time>
+      <span>Roman Iglin</span>{' '}
+      <time dateTime={article.published}>{formatDate(article.published)}</time>{' '}
       <span>{article.minutes} min read</span>
     </p>
   )

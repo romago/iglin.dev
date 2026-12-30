@@ -92,7 +92,7 @@ function Create() {
       <ol className="secret-steps">
         {STEPS.map((step, i) => (
           <li key={step}>
-            <b aria-hidden="true">{`0${i + 1}`}</b>
+            <b aria-hidden="true">{`0${i + 1}`}</b>{' '}
             {step}
           </li>
         ))}

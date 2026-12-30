@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="hero__inner">
         <p className="hero__greeting">Roman Iglin · Full stack developer · USA</p>
         <h1>
-          <span className="hero__name">Websites, web apps and&nbsp;CRMs</span>
+          <span className="hero__name">Websites, web apps and&nbsp;CRMs</span>{' '}
           <span className="hero__title">built to stay fast and reliable</span>
         </h1>
         <p className="hero__desc">

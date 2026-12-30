@@ -37,7 +37,7 @@ function PackageCards({ service, onRequest }) {
           <span className="svc-pkg__price">{money(p.price)}</span>
           <p className="svc-pkg__summary">{p.summary}</p>
           <span className="svc-pkg__terms">
-            <span>⏱ Delivery in {p.days} {p.days === 1 ? 'day' : 'days'}</span>
+            <span>⏱ Delivery in {p.days} {p.days === 1 ? 'day' : 'days'}</span>{' '}
             {hasRevisions && <span>↺ {p.revisions || 'No'} revision{p.revisions === 1 ? '' : 's'}</span>}
           </span>
           <ul className="svc-pkg__features">
@@ -146,6 +146,14 @@ function Offer({ page, onRequest }) {
   return (
     <div className="np-offer">
       {title}
+      <ul className="np-prices">
+        {offer.prices.map((p) => (
+          <li key={p.text}>
+            <strong>{!p.fixed && <small>from </small>}{money(p.price)}{offer.monthly && <small> a month</small>}</strong>{' '}
+            <span>{p.text}</span>
+          </li>
+        ))}
+      </ul>
       <p className="np-offer__text">{offer.text}</p>
       <div className="np-offer__actions">
         <button type="button" className="est-btn" onClick={() => onRequest(projectRequest(page))} aria-haspopup="dialog">Tell me about your project →</button>
@@ -170,7 +178,7 @@ export default function NichePage({ page }) {
   const [request, setRequest] = useState(null)
   const project = projects.find((p) => p.id === page.caseStudy.projectId)
   const pricesFirst = page.offer.kind === 'packages'
-  // One button in the hero. Custom work has no prices to show, so it points to the case study instead.
+  // One button in the hero. Custom work has only starting prices, so it points to the case study instead.
   const action = page.action || (pricesFirst
     ? { label: 'See pricing', href: '#pricing' }
     : { label: 'View case study ↓', href: '#case' })
@@ -194,8 +202,8 @@ export default function NichePage({ page }) {
           </div>
         </section>
 
-        {/* Prices come right after the hero: that is what visitors look for first. Without a price list
-            the offer is one button, so it goes below the problems, away from the hero button. */}
+        {/* Prices come right after the hero: that is what visitors look for first. Without packages
+            the offer is starting prices and one button, so it goes below the problems, away from the hero button. */}
         {pricesFirst && <Pricing page={page} band onRequest={openRequest} />}
 
         <div className={pricesFirst ? undefined : 'np-band'}>
@@ -267,9 +275,9 @@ export default function NichePage({ page }) {
               <blockquote className="rev__quote"><p>{page.review.text}</p></blockquote>
               <figcaption className="rev__meta">
                 <span className="rev__author">
-                  <strong>{page.review.author}</strong>
+                  <strong>{page.review.author}</strong>{' '}
                   <span>{page.review.role}</span>
-                </span>
+                </span>{' '}
                 <ReviewSource href={page.review.source.url} label={page.review.source.label} />
               </figcaption>
             </figure>

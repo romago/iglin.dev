@@ -58,6 +58,10 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
+      prices: [
+        { price: 2000, text: 'One-way sync: prices and inventory from QuickBooks to your site' },
+        { price: 6000, text: 'Two-way sync: orders and customers too' },
+      ],
       text: 'The price depends on what syncs, in which direction, and which website platform you use. Tell me about your setup, and I’ll reply by email with a ballpark price.',
     },
     // Questions phrased the way people search for them. [label](url) becomes a link on the page.
@@ -69,7 +73,7 @@ export const nichePages = [
       { q: 'Can you connect QuickBooks Desktop to Shopify?', a: 'Yes, with one extra piece. Shopify doesn’t let you run your own code on its servers, so the Web Connector endpoint lives on a small separate server that reads products and orders through the Shopify API. [Tell me what you need to sync](#contact).' },
       { q: 'Is there a QuickBooks Desktop API?', a: 'Not a web API like the one QuickBooks Online has. QuickBooks Desktop works through its SDK, which exchanges qbXML messages, and the Web Connector is how a website can use it. That’s what I build on.' },
       { q: 'Do you do QuickBooks Online API integration?', a: 'QuickBooks Online has its own REST API and doesn’t use the Web Connector, so it’s a separate build. The project above uses QuickBooks Desktop. If you’re on QuickBooks Online, [send me your setup](#contact) and I’ll tell you what it would take.' },
-      { q: 'How much does a custom QuickBooks Desktop integration cost?', a: 'It depends on what syncs and in which direction: a one-way price and inventory sync is a smaller job than syncing orders and customers both ways. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a custom QuickBooks Desktop integration cost?', a: 'A one-way sync of prices and inventory starts at $2,000. A two-way sync that also covers orders and customers starts at $6,000. The final price depends on your website platform and pricing rules. [Get a quick estimate](/#estimate) in about 20 seconds, then leave your email for a firm quote.' },
       { q: 'Do I have to open a port on the QuickBooks computer?', a: 'No. The Web Connector on the QuickBooks computer connects out to your website, so you don’t need to open an inbound connection to that computer. Syncs run while the computer and QuickBooks are available, and queued jobs catch up once they’re back.' },
     ],
   },
@@ -325,6 +329,10 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
+      prices: [
+        { price: 1500, text: 'Up to 10 pages with the same design' },
+        { price: 3000, text: 'About 20 pages with a new design' },
+      ],
       text: 'The cost depends on how many pages and unique layouts your site has, and whether you also need a server move or a second language. Tell me about your site, and I’ll reply by email with a ballpark price.',
     },
     faq: [
@@ -337,7 +345,7 @@ export const nichePages = [
       { q: 'Will I lose my SEO when switching page builders?', a: 'Not if URLs, titles and meta descriptions carry over. On the FLS rebuild I also improved titles, meta descriptions and schema.org JSON-LD with Yoast SEO.' },
       { q: 'Can you add a second language at the same time?', a: 'Yes. For FLS I built a custom localization plugin and added a French (Canada) version with /fr/ URLs, a language switcher and hreflang links (en-US, fr-CA, x-default).' },
       { q: 'Can you move the site to a new server too?', a: 'Yes. FLS moved from its previous hosting to a custom server as part of the same project. Prices for a move on its own are on the [WordPress migration](/services/wordpress-migration-service/) page.' },
-      { q: 'How much does a WPBakery migration cost?', a: 'It depends on the number of pages and unique layouts, not on the editor you move to. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a WPBakery migration cost?', a: 'Moving up to 10 pages with the same design starts at $1,500. A site of about 20 pages with a new design starts at $3,000. The price depends on the number of pages and unique layouts, not on the editor you move to. [Get a quick estimate](/#estimate), then leave your email for a firm quote.' },
     ],
   },
   {
@@ -441,7 +449,10 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'The cost depends on how many content types, custom modules and unique page layouts you have, and whether there’s a store. Tell me about your site, and I’ll reply by email with a ballpark price.',
+      prices: [
+        { price: 3000, text: 'A site without a store or custom modules' },
+      ],
+      text: 'Stores and custom modules are quoted individually. The price depends on how many content types, modules and unique page layouts you have. Tell me about your site, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'Is Drupal 7 still supported?', a: 'No. Official Drupal 7 support, including security updates, ended on January 5, 2025. Paid extended support exists from a few vendors, but your site gets no new core security releases from the Drupal project.' },
@@ -453,7 +464,7 @@ export const nichePages = [
       { q: 'How long does a Drupal 7 to Drupal 11 migration take?', a: 'A brochure site with a few content types takes a few weeks. Sites with many custom modules, a store or a lot of user data take longer. The audit in the first step gives you a timeline before the main work starts.' },
       { q: 'Can I keep Drupal 7 a bit longer?', a: 'For a limited time, if it’s kept patched and you [upgrade PHP](/services/legacy-php-upgrade/) to a supported version. I moved the [Drupal 7 site above](#case) from PHP 7.4 to 8.5 with backups, a rollback plan and 12 seconds of maintenance mode. It buys time; it doesn’t replace the migration.' },
       { q: 'Should I move from Drupal 7 to WordPress instead?', a: 'If the site is mostly pages, news and forms, WordPress is often cheaper to run and easier for editors. For complex data, permissions or custom workflows, Drupal 11 is the better fit. The audit will show which one suits your site. If you already have a new design, see my [Figma to WordPress](/services/figma-to-wordpress/) prices.' },
-      { q: 'How much does a Drupal 7 migration cost?', a: 'It depends on content types, custom modules and the number of unique page layouts. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a Drupal 7 migration cost?', a: 'Moving a site without a store or custom modules to Drupal 11 starts at $3,000. Stores and sites with custom modules are quoted individually, because their data and code take most of the work. [Get a quick estimate](/#estimate) in about 20 seconds, then leave your email for a firm quote.' },
     ],
   },
   {
@@ -516,6 +527,10 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
+      prices: [
+        { price: 600, text: 'Popular modules and no custom code' },
+        { price: 1500, text: 'Custom modules or a custom theme' },
+      ],
       text: 'The cost depends on how many modules the site uses, how much custom code it has, and whether PHP or the server needs an upgrade too. Tell me what you know about your site, and I’ll reply by email with a ballpark price.',
     },
     faq: [
@@ -528,7 +543,7 @@ export const nichePages = [
       { q: 'Will my site go down during the upgrade?', a: 'Only for a short maintenance window while the code is switched and the database updates run. I rehearse the upgrade on a copy first, so we know how long it takes and can pick a quiet hour.' },
       { q: 'My site is on Drupal 7, 8 or 9. Can you upgrade it too?', a: 'Yes. Drupal 8 and 9 sites go up one major version at a time until they reach Drupal 11. Drupal 7 can’t be upgraded in place, so it’s a [Drupal 7 to Drupal 11 migration](/services/drupal-7-migration/) into a new site.' },
       { q: 'Can you look after the site once it’s on Drupal 11?', a: 'Yes. Drupal 11 needs security updates too, and I offer monthly [Drupal support and maintenance](/services/drupal-support-maintenance/). It’s optional: you can also hand the upgraded site back to your own team.' },
-      { q: 'How much does a Drupal 11 upgrade cost?', a: 'It depends on the modules, the custom code and the server. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a Drupal 11 upgrade cost?', a: 'Upgrading a site with popular modules and no custom code starts at $600. With custom modules or a custom theme, it starts at $1,500. You get a firm quote once I’ve checked the site. [Get a quick estimate](/#estimate) in about 20 seconds to see where yours might land.' },
     ],
   },
   {
@@ -563,7 +578,7 @@ export const nichePages = [
     compare: {
       intro: 'Most Drupal sites need one of these three. If you’re not sure which, describe what’s going on and I’ll tell you.',
       items: [
-        { title: 'Monthly maintenance', fit: 'Best for a site your business depends on', text: 'Core and module updates, backup checks, bug fixes and small changes every month, handled by a developer who already knows your site.' },
+        { title: 'Monthly maintenance', fit: 'Best for a site your business depends on', text: 'Core and module updates and backup checks every month, plus bug fixes and small changes if you need them, handled by a developer who already knows your site.' },
         { title: 'Version upgrade', fit: 'Best if your Drupal version is no longer supported', text: 'A one-time project that brings the site to Drupal 11. Once it’s done, monthly maintenance keeps it from falling behind again.' },
         { title: 'One-time fix', fit: 'Best for a single, clear problem', text: 'A broken form, a failed update, an error after a hosting change or a page that takes ten seconds to open. I find the cause, fix it and explain what happened.' },
       ],
@@ -591,16 +606,22 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'Monthly maintenance depends on how many modules and how much custom code the site has, and how often you need changes. An upgrade or a one-time fix gets its own quote. Tell me your Drupal version and what’s bothering you, and I’ll reply by email with a ballpark price.',
+      monthly: true,
+      prices: [
+        { price: 90, fixed: true, text: 'Core and module updates, backup checks and a short monthly report' },
+        { price: 180, fixed: true, text: 'All of that, plus bug fixes and small changes' },
+        { price: 270, text: 'Online stores and complex sites' },
+      ],
+      text: 'The first review of your site is a one-time $90. An upgrade or a one-time fix gets its own quote. Tell me your Drupal version and what’s bothering you, and I’ll reply by email with the plan that fits.',
     },
     faq: [
-      { q: 'What do Drupal maintenance services include?', a: 'Core and module security updates, a staging copy to test them on, backups with a restore test, error log checks, bug fixes and small changes to content types, views, forms and templates. Server updates can be included if you manage your own server.' },
+      { q: 'What do Drupal maintenance services include?', a: 'Core and module security updates, a staging copy to test them on, backups with a restore test, error log checks, bug fixes and small changes to content types, views, forms and templates. The $90 plan covers the updates and checks, and bug fixes and small changes come with the $180 plan. Server updates can be included if you manage your own server.' },
       { q: 'Do you upgrade Drupal 10 sites to Drupal 11?', a: 'Yes. Drupal 10 no longer gets security updates, so I’d do that before anything else. See how a [Drupal 10 to 11 upgrade](/services/drupal-10-to-11-upgrade/) works and what your site needs for it.' },
       { q: 'Do you support Drupal 7 sites?', a: 'I can keep one running while we plan the way out, but official security updates for it ended in January 2025. The long-term answer is a [Drupal 7 to Drupal 11 migration](/services/drupal-7-migration/), which is a bigger job than an upgrade from Drupal 10.' },
       { q: 'Can you take over a Drupal site someone else built?', a: 'Yes, even when little is left of it. A foundation once gave me nothing but database backups of its old Drupal 9 site: no code, no theme, no images. I rebuilt the code from the versions recorded in the database and recovered the design from the Internet Archive, and 108 of 109 pages opened without errors on a private copy.' },
       { q: 'How often does Drupal need security updates?', a: 'Drupal core has a security release window once a month, usually on the third Wednesday, though not every window brings a release. Contributed modules publish their own fixes in between, so a site should be checked more than once a month.' },
       { q: 'Do you offer 24/7 Drupal support?', a: 'No. I’m an independent developer and reply within one business day. What you get is the same developer every time, one who knows your code and your server. If you need someone on call around the clock with a guaranteed response time, an agency is a better fit.' },
-      { q: 'How much does Drupal maintenance cost per month?', a: 'It depends on the size of the site and how many changes you ask for. [Get a quick estimate](/#estimate) in about 20 seconds. Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does Drupal maintenance cost per month?', a: 'Drupal maintenance costs $90 a month for updates, backup checks and a short report, or $180 with bug fixes and small changes. Stores and complex sites start at $270 a month. The first review of your site is a one-time $90. Upgrades and bigger jobs are quoted separately.' },
     ],
   },
   {
@@ -643,7 +664,11 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A full redesign, a technical SEO cleanup and a speed fix are different jobs. Tell me what you have and what isn’t working, and I’ll reply by email with what I’d do first and a ballpark price.',
+      prices: [
+        { price: 2500, text: 'A new site of up to 5 pages, design included' },
+        { price: 4000, text: 'A full redesign of an existing site' },
+      ],
+      text: 'A technical SEO cleanup or a speed fix is a smaller job than a new site. Tell me what you have and what isn’t working, and I’ll reply by email with what I’d do first and a ballpark price.',
     },
     faq: [
       { q: 'What should a law firm website include?', a: 'A separate page for each practice area, attorney profiles, client reviews, answers to common questions, and a phone number and form that are easy to reach on a phone. Fast, stable pages matter just as much.' },
@@ -655,7 +680,7 @@ export const nichePages = [
       { q: 'Is my law firm website accessible?', a: 'An automated score doesn’t prove ADA compliance, but it catches common problems: contrast, link names, tap target size. The firm’s bankruptcy site went from 80 to 100 on Lighthouse accessibility after those fixes.' },
       { q: 'Do law firms need local landing pages?', a: 'If you serve several cities or neighborhoods, yes: people search for a lawyer “near me” or in their city. For the [Memphis firm](#case) I added new landing pages for local searches on its bankruptcy site, each with its own content, not copies with a city name swapped in.' },
       { q: 'Do I need a new website, or can you fix the one I have?', a: 'Often a fix is enough: structure, speed and markup. A rebuild makes sense when the theme fights every change. I tell you which one after the audit. [Describe your site](/#estimate) to get a ballpark price.' },
-      { q: 'How much does a law firm website cost?', a: 'It depends on the number of practice areas, pages and locations, and on whether the theme is rebuilt. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a law firm website cost?', a: 'A new law firm website of up to 5 pages, design included, starts at $2,500. A full redesign starts at $4,000. The final price depends on the number of practice areas, attorneys and locations. [Get a quick estimate](/#estimate), then leave your email for a firm quote.' },
     ],
   },
   {
@@ -704,7 +729,11 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A small WordPress site with current plugins takes far less work than a custom PHP application. Tell me about the site and its hosting, or paste the host’s notice, and I’ll reply by email with what it means for you and a ballpark price.',
+      prices: [
+        { price: 300, text: 'A small WordPress site with current plugins' },
+        { price: 1000, text: 'Outdated plugins or a custom theme' },
+      ],
+      text: 'Custom PHP applications are quoted after I look at the code. Tell me about the site and its hosting, or paste the host’s notice, and I’ll reply by email with what it means for you and a ballpark price.',
     },
     faq: [
       { q: 'What happens if I don’t upgrade PHP?', a: 'The site keeps working until your host removes the old version, which often happens on a fixed date. Until then it runs on a PHP release with no security fixes: PHP 7.4, for example, lost security support in November 2022. If the host itself is the problem, I can [move the site to a new one](/services/wordpress-migration-service/).' },
@@ -716,7 +745,7 @@ export const nichePages = [
       { q: 'How much downtime does a PHP upgrade need?', a: 'With a rehearsed switch, seconds to minutes. The project above needed 12 seconds of maintenance mode; the backup and the rollback were scripted beforehand.' },
       { q: 'Can you upgrade a custom PHP application, not just a CMS?', a: 'Yes. The steps are the same: find the code that’s incompatible with PHP 8, fix it on a copy, rehearse and switch. [Describe the application](/#estimate) and get a ballpark price.' },
       { q: 'Can I hire you as a PHP developer after the upgrade?', a: 'Yes. I can stay on for bug fixes, new features and server updates, either per project or month to month. The wholesale distributor above has worked with me since 2017.' },
-      { q: 'How much does a PHP upgrade cost?', a: 'It depends on the amount of custom code and how many add-ons need fixes or replacements. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a PHP upgrade cost?', a: 'Moving a small WordPress site with current plugins to PHP 8 starts at $300. With outdated plugins or a custom theme, it starts at $1,000. Custom PHP applications are quoted after I look at the code. [Get a quick estimate](/#estimate), then leave your email for a firm quote.' },
     ],
   },
   {
@@ -765,7 +794,11 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A plain synced job list is a small job; filters, office pages and custom roles add to it. Tell me about your careers page, and I’ll reply by email with a ballpark price.',
+      prices: [
+        { price: 800, text: 'A synced job list on your careers page' },
+        { price: 2000, text: 'Filters, office pages and an HR role' },
+      ],
+      text: 'The price depends on the filters, pages and roles you need. Tell me about your careers page, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'How do I add Greenhouse jobs to my WordPress site?', a: 'Either embed Greenhouse’s own job board, or have a plugin read the Greenhouse Job Board API and store the jobs in WordPress. The second option gives you your own design, filters and pages; that’s how the [Signifyd careers site](#case) works.' },
@@ -775,7 +808,7 @@ export const nichePages = [
       { q: 'Where do candidates apply?', a: 'On the Greenhouse posting, so applications land in Greenhouse exactly as before and your recruiting process doesn’t change.' },
       { q: 'Is there a Greenhouse plugin for WordPress?', a: 'Yes. The Signifyd Jobs plugin I wrote is open source, so you can see how it works: [github.com/romago/jobs](https://github.com/romago/jobs).' },
       { q: 'Can you do the same with Lever, Workable or another ATS?', a: 'Most applicant tracking systems publish jobs through an API, so the approach is the same, with a different connector. [Tell me which one you use](#contact). If you want a board where other employers post jobs, see [job board websites](/services/wordpress-job-board-developer/).' },
-      { q: 'How much does a Greenhouse WordPress integration cost?', a: 'It depends on the filters, pages and roles you need. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a Greenhouse WordPress integration cost?', a: 'A synced job list on your careers page starts at $800. With filters, office pages and a separate HR role, it starts at $2,000. [Get a quick estimate](/#estimate), then leave your email for a firm quote.' },
     ],
   },
   {
@@ -824,6 +857,10 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
+      prices: [
+        { price: 1200, text: 'A second language for up to 10 pages, with your translations' },
+        { price: 3000, text: 'A separate regional site' },
+      ],
       text: 'The cost depends on the number of languages, pages and templates, and on how you get your translations to me. Tell me about your site and markets, and I’ll reply by email with a ballpark price.',
     },
     faq: [
@@ -834,7 +871,7 @@ export const nichePages = [
       { q: 'Can you translate the content?', a: 'I work with your translators or translation agency and import their text, including menus and SEO meta. On the [Mexico site](#case) the redesigned pages came from the localization team’s translation sheet.' },
       { q: 'Will a translated site hurt my main site’s SEO?', a: 'No, when each language version has its own URL, a self-referencing canonical tag and hreflang links. Without them, versions can compete with each other in search.' },
       { q: 'How do you update a live regional site without breaking it?', a: 'On the Mexico and Brazil redesign, old and new pages ran side by side behind page tags, and a go-live script with a dry run, snapshots and a rollback swapped them in one step.' },
-      { q: 'How much does a multilingual WordPress site cost?', a: 'It depends on the number of languages, pages and templates. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a multilingual WordPress site cost?', a: 'Adding a second language to a site of up to 10 pages starts at $1,200 if your translations are ready. A separate regional site starts at $3,000. The final price depends on the number of languages, pages and templates. [Get a quick estimate](/#estimate), then leave your email for a firm quote.' },
     ],
   },
   {
@@ -883,7 +920,10 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'The cost depends on the size of the catalog, how prices are set per customer, the staff tools you need and the accounting connection. Tell me how you take orders today, and I’ll reply by email with a ballpark price.',
+      prices: [
+        { price: 3000, text: 'Catalog, customer-specific prices and online ordering' },
+      ],
+      text: 'A QuickBooks sync is priced separately and starts at $2,000. The rest depends on the size of the catalog, how prices are set and the staff tools you need. Tell me how you take orders today, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'What is a B2B ordering portal?', a: 'A private website where your wholesale customers sign in, see your catalog at their own prices and place orders on their own. You may also hear it called a wholesale ordering system or a B2B customer portal.' },
@@ -893,7 +933,7 @@ export const nichePages = [
       { q: 'Does a B2B portal work with QuickBooks Desktop?', a: 'Yes, through the QuickBooks Web Connector: items, prices and inventory sync from QuickBooks, and web orders go back as Sales Orders. Read more about the [QuickBooks Desktop integration](/services/quickbooks-website-integration/).' },
       { q: 'How do new wholesale buyers get access?', a: 'They fill in a wholesale request form; you approve them, and the portal emails a one-time link to the price list. That’s how leads are handled in the project above.' },
       { q: 'Can the portal be built on WooCommerce?', a: 'Yes. The project above runs on Drupal Commerce, but customer price levels, rep ordering and the QuickBooks connection can be built on WooCommerce or a custom PHP app too. If you already have a Drupal store, I also take on [Drupal support and maintenance](/services/drupal-support-maintenance/).' },
-      { q: 'How much does a B2B ordering portal cost?', a: 'It depends on the catalog, the pricing rules and the integrations. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a B2B ordering portal cost?', a: 'A portal with a catalog, customer-specific prices and online ordering starts at $3,000. A [QuickBooks sync](/services/quickbooks-website-integration/) is priced separately and starts at $2,000. Tools for sales reps and staff add to the total. [Get a quick estimate](/#estimate), then leave your email for a firm quote.' },
     ],
   },
   {
@@ -941,7 +981,10 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A focused CRM for one team is a different job from a full system with a customer portal, accounting sync and reports. Tell me how you sell today, and I’ll reply by email with a ballpark price.',
+      prices: [
+        { price: 1500, text: 'Customers, leads and orders for one team' },
+      ],
+      text: 'Roles, automations, reports and an accounting sync add to the price. Tell me how you sell today, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'When is a custom CRM better than Pipedrive or HubSpot?', a: 'When the CRM has to be the same system as your [wholesale ordering portal](/services/b2b-wholesale-ordering-portal/) and pricing, when per-seat fees grow with the team, or when your process doesn’t fit their pipeline model. For a simple sales pipeline, an off-the-shelf CRM is often enough.' },
@@ -951,7 +994,7 @@ export const nichePages = [
       { q: 'Can website leads go straight into the CRM?', a: 'Yes. In the project above a wholesale request form creates a lead, staff approve it, and the buyer gets a one-time link to the price list by email.' },
       { q: 'Who owns the CRM and the data?', a: 'You do. It runs on your server or hosting, and the code and the database are yours, with no per-user subscription.' },
       { q: 'What reports can a custom CRM show?', a: 'Whatever you look at today in spreadsheets: sales by year, top customers, sales by rep, open carts, low-margin items. The dashboard in the project above is rebuilt every night, so it opens instantly.' },
-      { q: 'How much does a custom CRM cost?', a: 'It depends on the records, roles, automations and integrations. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a custom CRM cost?', a: 'A simple CRM with customers, leads and orders for one team starts at $1,500. Roles, automations, reports and integrations add to the price. [Get a quick estimate](/#estimate), then leave your email for a firm quote.' },
     ],
   },
   {
@@ -993,7 +1036,11 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A free job board with simple search is a smaller project than paid postings, resumes and an employer dashboard. Tell me about your board, and I’ll reply by email with a ballpark price.',
+      prices: [
+        { price: 2000, text: 'Free job posts, search and applications' },
+        { price: 4500, text: 'Paid job posts and an employer dashboard' },
+      ],
+      text: 'Resumes and a custom design add to the price. Tell me about your board, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'How do I create a job board website with WordPress?', a: 'Start with a job board plugin. WP Job Manager is a solid base: jobs are WordPress posts, and paid listings, resumes and applications are add-ons. Design and user experience are what set a board apart, so I build those in a custom child theme.' },
@@ -1001,7 +1048,7 @@ export const nichePages = [
       { q: 'Can employers pay to post jobs?', a: 'Yes. Job packages are sold through WooCommerce with Stripe, and a job goes live when the order is paid; the project above was tested with a real order.' },
       { q: 'Can candidates apply without creating an account?', a: 'Yes. Quick Apply takes a name, contact details and a resume and emails them to the employer, with spam protection.' },
       { q: 'Can you connect jobs from an applicant tracking system instead?', a: 'Yes, for company careers pages. I built a plugin that syncs a careers site with Greenhouse: [Greenhouse jobs in WordPress](/services/greenhouse-wordpress-integration/).' },
-      { q: 'How much does a WordPress job board cost?', a: 'It depends on paid postings, resumes, the employer dashboard and design. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does a WordPress job board cost?', a: 'A job board with free posts, search and applications starts at $2,000. With paid posts and an employer dashboard, it starts at $4,500. [Get a quick estimate](/#estimate), then leave your email for a firm quote.' },
     ],
   },
   {
@@ -1052,7 +1099,11 @@ export const nichePages = [
     },
     offer: {
       kind: 'estimate',
-      text: 'A one-time catalog rewrite is a smaller project than an ongoing content or translation pipeline built into your admin. Tell me what work you want off your hands, and I’ll reply by email with a ballpark price.',
+      prices: [
+        { price: 1000, text: 'A one-time rewrite of up to 500 product descriptions' },
+        { price: 2000, text: 'A chatbot or an AI tool in your admin' },
+      ],
+      text: 'The price depends on the job, the volume and how you review the results. Tell me what work you want off your hands, and I’ll reply by email with a ballpark price.',
     },
     faq: [
       { q: 'Can AI write product descriptions for my whole catalog?', a: 'Yes. On the [catalog above](#case) a module rewrote about 1,700 raw item names into titles and descriptions, checked each result and kept a way to revert. You review before anything is published.' },
@@ -1062,7 +1113,7 @@ export const nichePages = [
       { q: 'What do AI integration services include?', a: 'Connecting an AI model to the tools you already use, such as your website, store, CRM or accounting data, so it works with your information instead of in a separate chat window. I build the connection, the checks, the review screen and the server side.' },
       { q: 'Which AI models do you use?', a: 'Google Gemini, Anthropic Claude and Cloudflare Workers AI, often with one as a fallback for another. The choice depends on cost, quality and where your data is allowed to go.' },
       { q: 'Is my data safe with AI?', a: 'I send only the data each job needs, keep keys on the server, and pick providers and settings that fit your rules. Nothing is published without a check.' },
-      { q: 'How much does AI automation cost?', a: 'It depends on the job, the volume and the review flow. [Get a quick estimate](/#estimate). Then leave your email, and I’ll send a firm quote.' },
+      { q: 'How much does AI automation cost?', a: 'A one-time rewrite of up to 500 product descriptions starts at $1,000. A chatbot or an AI tool built into your admin starts at $2,000. [Get a quick estimate](/#estimate), then leave your email for a firm quote.' },
     ],
   },
   {

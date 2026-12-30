@@ -54,7 +54,7 @@ export default function About() {
                 <span>→</span> GTM, GA4 and localization with Smartling
               </li>
               <li>
-                <span>→</span>
+                <span>→</span>{' '}
                 <a className="about__partner" href="https://partnernetwork.ionos.com/partner/roman.iglin?origin=PartnerBadge" rel="nofollow noopener" target="_blank">
                   Official IONOS Agency Partner
                 </a>

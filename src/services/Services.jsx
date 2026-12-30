@@ -90,7 +90,7 @@ export default function Services() {
                 <ServiceArt name="figma" />
               </a>
               <a className="svc-card svc-card--small" href="/services/wordpress-migration-service/">
-                <h3>Migration,<br />hosting and VPS</h3>
+                <h3>Migration, <br />hosting and VPS</h3>
                 <ServiceArt name="servers" />
                 <strong className="svc-card__price">{from('migration')}</strong>
                 <p className="svc-card__note">Your own server {from('vps')}</p>
@@ -98,8 +98,8 @@ export default function Services() {
               <a className="svc-card svc-card--small" href="/services/google-ads-setup/">
                 <h3>Google Ads setup</h3>
                 <div className="svc-ad" aria-hidden="true">
-                  <b>Sponsored</b>
-                  <span>Your ad, in the right search</span>
+                  <b>Sponsored</b>{' '}
+                  <span>Your ad, in the right search</span>{' '}
                   <small>Calls, forms and orders tracked from day one.</small>
                 </div>
                 <strong className="svc-card__price">{from('google-ads')}</strong>
@@ -121,9 +121,9 @@ export default function Services() {
                     <li key={slug}>
                       <a href={`/services/${slug}/`}>
                         <span>
-                          <strong>{name}</strong>
+                          <strong>{name}</strong>{' '}
                           {text}
-                        </span>
+                        </span>{' '}
                         <i aria-hidden="true">→</i>
                       </a>
                     </li>

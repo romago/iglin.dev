@@ -42,8 +42,8 @@ function Signifyd({ item }) {
       <div className="wk-feature">
         <div className="wk-feature__text">
           <Head item={item} />
-          <p className="wk-big"><strong><Value>{score.value}</Value></strong><span>{score.label}</span></p>
-          <p className="wk-line"><strong>{years.value}</strong><span>of continuous work since April 2021</span></p>
+          <p className="wk-big"><strong><Value>{score.value}</Value></strong> <span>{score.label}</span></p>
+          <p className="wk-line"><strong>{years.value}</strong> <span>of continuous work since April 2021</span></p>
           <More item={item} />
         </div>
         <Devices item={item} />
@@ -68,10 +68,10 @@ function Araks({ item }) {
         </div>
       </div>
       <ul className="wk-metrics">
-        <li><strong>{orders.value}</strong><span>orders moved from Drupal 7 to Drupal 11</span></li>
-        <li><strong>{items.value}</strong><span>items synced hourly from QuickBooks</span></li>
-        <li><strong><Value>{lcp.value}</Value></strong><span>main content on a phone, homepage</span></li>
-        <li><strong><Value>{score.value}</Value></strong><span>homepage mobile PageSpeed score</span></li>
+        <li><strong>{orders.value}</strong> <span>orders moved from Drupal 7 to Drupal 11</span></li>
+        <li><strong>{items.value}</strong> <span>items synced hourly from QuickBooks</span></li>
+        <li><strong><Value>{lcp.value}</Value></strong> <span>main content on a phone, homepage</span></li>
+        <li><strong><Value>{score.value}</Value></strong> <span>homepage mobile PageSpeed score</span></li>
       </ul>
       <Quote quote={item.quote} className="wk-quote--box" />
     </>
@@ -88,8 +88,8 @@ function PeopleMovers({ item }) {
           <SpeedGauges beforeColor="#ff6b35" />
           <p>Lighthouse mobile score, ad landing page</p>
         </div>
-        <p className="wk-line"><strong><Value>{weight.value}</Value></strong><span>landing page weight</span></p>
-        <p className="wk-line"><strong><Value>{accessibility.value}</Value></strong><span>accessibility score</span></p>
+        <p className="wk-line"><strong><Value>{weight.value}</Value></strong> <span>landing page weight</span></p>
+        <p className="wk-line"><strong><Value>{accessibility.value}</Value></strong> <span>accessibility score</span></p>
         <More item={item} />
       </div>
       <Devices item={item} />
@@ -134,9 +134,9 @@ export default function Showcase({ items: all, intro, skills }) {
         <HeroArt />
         {intro}
         <ul className="wk-facts">
-          <li><strong>{years}+</strong><span>years in web development</span></li>
-          <li className="wk-facts__score"><strong><Value>30 → 100</Value></strong><span>biggest Lighthouse gain</span></li>
-          <li><strong>{all.length}</strong><span>case studies on this page</span></li>
+          <li><strong>{years}+</strong> <span>years in web development</span></li>
+          <li className="wk-facts__score"><strong><Value>30 → 100</Value></strong> <span>biggest Lighthouse gain</span></li>
+          <li><strong>{all.length}</strong> <span>case studies on this page</span></li>
         </ul>
         <div className="wk-filters" role="group" aria-label="Filter projects">
           {filters.map((f) => (

@@ -52,7 +52,7 @@ function WorkCard({ id, desktop, phone, labels, project }) {
       <ul className="work-card__metrics">
         {labels.map((label, i) => (
           <li key={label}>
-            <strong>{project.metrics[i].value}</strong>
+            <strong>{project.metrics[i].value}</strong>{' '}
             <span>{label}</span>
           </li>
         ))}

@@ -25,7 +25,7 @@ function Bar({ shot }) {
   return (
     <span className="wk-browser__bar" aria-hidden="true">
       <i /><i /><i />
-      <span className="wk-browser__domain">{shot.domain}</span>
+      <span className="wk-browser__domain">{shot.domain}</span>{' '}
       {hint && (
         <span className="wk-hint">
           <svg viewBox="0 0 12 18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
@@ -75,7 +75,7 @@ export function Quote({ quote, className = '' }) {
   return (
     <figure className={`wk-quote ${className}`}>
       <blockquote><p>“{quote.text}”</p></blockquote>
-      <figcaption><strong>{quote.author}</strong><span>{quote.role}</span></figcaption>
+      <figcaption><strong>{quote.author}</strong> <span>{quote.role}</span></figcaption>
     </figure>
   )
 }
@@ -128,7 +128,7 @@ export function Card({ item, span }) {
         <h3>{item.href ? <a {...linkOf(item)}>{heading(item.title)}</a> : heading(item.title)}</h3>
         <p>{item.short}</p>
         <div className="wk-card__foot">
-          {item.stat && <p className="wk-card__stat"><strong><Value>{item.stat[0]}</Value></strong><span>{item.stat[1]}</span></p>}
+          {item.stat && <p className="wk-card__stat"><strong><Value>{item.stat[0]}</Value></strong> <span>{item.stat[1]}</span></p>}
           {item.tags && <Tags items={item.tags} label="Tech stack" />}
           {item.links
             ? <div className="wk-card__links">{item.links.map((l) => <More key={l.href} item={l} />)}</div>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { track } from '../lib/analytics'
@@ -43,7 +43,9 @@ export default function ProjectPage({ item }) {
                 {links.length > 0 && (
                   <p className="wk-visit">
                     {links.map((l) => (
-                      <a key={l.url} href={l.url} target="_blank" rel="nofollow noopener noreferrer">{l.label} <span aria-hidden="true">↗</span></a>
+                      <Fragment key={l.url}>
+                        <a href={l.url} target="_blank" rel="nofollow noopener noreferrer">{l.label} <span aria-hidden="true">↗</span></a>{' '}
+                      </Fragment>
                     ))}
                   </p>
                 )}
@@ -69,7 +71,7 @@ export default function ProjectPage({ item }) {
           {project.metrics.length > 0 && (
             <section className="wk-band" aria-label="Results">
               <ul className="wk-wrap wk-metrics wk-metrics--band">
-                {project.metrics.map((m) => <li key={m.label}><strong><Value>{m.value}</Value></strong><span>{m.label}</span></li>)}
+                {project.metrics.map((m) => <li key={m.label}><strong><Value>{m.value}</Value></strong> <span>{m.label}</span></li>)}
               </ul>
             </section>
           )}
