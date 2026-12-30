@@ -41,14 +41,16 @@ async function prerender(file, body) {
   console.log(`prerendered ${file}`)
 }
 
-// Links to other people's sites must not pass ranking, so the build stops at one without rel="nofollow".
+// Links to other sites must not pass ranking (see CLAUDE.md), so the build stops at one without rel="nofollow".
+// Exceptions are added here only when Roman names the link: its exact href.
+const RANKED_LINKS = []
 async function checkOutboundLinks(dir) {
-  const own = /^https?:\/\/([a-z0-9-]+\.)*iglin\.(dev|us)([/?#]|$)/
+  const own = /^https?:\/\/iglin\.dev([/?#]|$)/
   const open = []
   for (const file of (await readdir(resolve(root, dir), { recursive: true })).filter((f) => f.endsWith('.html'))) {
     for (const [tag] of (await readFile(resolve(root, dir, file), 'utf8')).matchAll(/<a\b[^>]*>/g)) {
       const href = tag.match(/\shref="((?:https?:)?\/\/[^"]*)"/)?.[1]
-      if (href && !own.test(href) && !/\srel="[^"]*\bnofollow\b/.test(tag)) open.push(`${file}: ${href}`)
+      if (href && !own.test(href) && !RANKED_LINKS.includes(href) && !/\srel="[^"]*\bnofollow\b/.test(tag)) open.push(`${file}: ${href}`)
     }
   }
   if (open.length) throw new Error(`External links without rel="nofollow":\n  ${open.join('\n  ')}`)
