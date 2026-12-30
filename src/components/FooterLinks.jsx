@@ -1,17 +1,40 @@
 import { useState } from 'react'
 import { track } from '../lib/analytics'
+import { serviceGroups } from '../services/nav'
 
 const EMAIL = 'roman@iglin.dev'
 
-const links = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/roman-iglin/' },
-  { label: 'GitHub', href: 'https://github.com/romago' },
-  { label: 'IONOS Agency Partner', href: 'https://partnernetwork.ionos.com/partner/roman.iglin?origin=PartnerBadge' },
-  { label: 'Previous site (iglin.us)', href: 'https://iglin.us' },
-  { label: 'Free speed audit', href: '/services/landing-page-speed-optimization/#speed' },
-  { label: 'All services', href: '/services/' },
-  { label: 'Articles', href: '/articles/' },
+const siteGroups = [
+  {
+    label: 'Free tools',
+    links: [
+      { label: 'Free speed audit', href: '/services/landing-page-speed-optimization/#speed' },
+      { label: 'One-time secret link', href: '/secret/' },
+    ],
+  },
+  {
+    label: 'Explore',
+    links: [
+      { label: 'Projects', href: '/work/' },
+      { label: 'All services', href: '/services/' },
+      { label: 'Articles', href: '/articles/' },
+      { label: 'Previous site (iglin.us)', href: 'https://iglin.us' },
+    ],
+  },
+  {
+    label: 'Profiles',
+    links: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/roman-iglin/' },
+      { label: 'GitHub', href: 'https://github.com/romago' },
+      { label: 'IONOS Agency Partner', href: 'https://partnernetwork.ionos.com/partner/roman.iglin?origin=PartnerBadge' },
+    ],
+  },
 ]
+
+const serviceLinks = serviceGroups.map(({ label, pages }) => ({
+  label,
+  links: pages.map((p) => ({ label: p.label, href: `/services/${p.slug}/` })),
+}))
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false)
@@ -38,22 +61,39 @@ function CopyEmail() {
   )
 }
 
-// Email, profiles and site links in the footer of every page of the main site. The portfolio has its own footer without them.
-export default function FooterLinks() {
+function Group({ label, links }) {
   return (
-    <div className="footer__group">
-      <p className="footer__label">Useful links</p>
-      <div className="footer__email">
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        <CopyEmail />
-      </div>
-      <ul className="footer__useful">
-        {links.map(({ label, href }) => (
-          <li key={label}>
-            <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'nofollow noopener noreferrer' })}>{label}</a>
+    <nav aria-label={label}>
+      <p className="footer__label">{label}</p>
+      <ul>
+        {links.map(({ label: text, href }) => (
+          <li key={text}>
+            <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'nofollow noopener noreferrer' })}>{text}</a>
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
+  )
+}
+
+// Two rows of link groups in the footer of every page of the main site: the services, then the rest of the site and the contacts.
+// The portfolio has its own footer without them.
+export default function FooterLinks() {
+  return (
+    <>
+      <div className="footer__groups">
+        {serviceLinks.map((g) => <Group key={g.label} {...g} />)}
+      </div>
+      <div className="footer__groups">
+        {siteGroups.map((g) => <Group key={g.label} {...g} />)}
+        <div>
+          <p className="footer__label">Contact</p>
+          <div className="footer__email">
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <CopyEmail />
+          </div>
+        </div>
+      </div>
+    </>
   )
 }
