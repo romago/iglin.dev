@@ -5,12 +5,14 @@ import App from './App.jsx'
 import Services from './services/Services.jsx'
 import Portfolio from './portfolio/Portfolio.jsx'
 import Work from './work/Work.jsx'
+import ProjectPage from './work/ProjectPage.jsx'
 import NichePage from './services/NichePage.jsx'
 import { ArticleList, ArticlePage } from './articles/ArticlePage.jsx'
 export { nichePages } from './services/pages.js'
 export { nicheNav } from './services/nav.js'
+export { casePages } from './work/cases.js'
 export { articles, summaryOf } from './articles/articles.js'
-export { articleGraph, articlesGraph, nicheGraph, toJsonLd } from './seo/schema.js'
+export { articleGraph, articlesGraph, caseGraph, nicheGraph, toJsonLd } from './seo/schema.js'
 
 const render = (page) => renderToString(<StrictMode>{page}</StrictMode>)
 
@@ -19,6 +21,7 @@ export const pages = {
   services: () => render(<Services />),
   portfolio: () => render(<Portfolio />),
   work: () => render(<Work />),
+  project: (item) => render(<ProjectPage item={item} />),
   niche: (page) => render(<NichePage page={page} />),
   article: (article) => render(<ArticlePage article={article} />),
   articles: (articles) => render(<ArticleList articles={articles} />),

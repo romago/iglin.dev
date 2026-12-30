@@ -1,4 +1,4 @@
-// Service pages that match each case study, shown under it on iglin.dev/work/ only.
+// Service pages that match each case study, shown on its page at iglin.dev/work/<id>/ only.
 // portfolio.iglin.dev must not link to the rest of the site, so this list stays out of projects.js.
 const services = {
   speed: ['landing-page-speed-optimization', 'Website speed optimization'],
@@ -29,7 +29,7 @@ const byCase = {
   'signifyd-latam': ['multilingual'],
 }
 
-// Articles about a case study, also shown on /work/ only.
+// Articles about a case study, also shown on its page only.
 export const caseArticles = {
   araks: [{ href: '/articles/drupal-commerce-order-migration/', label: 'How I migrated 19,000 Drupal Commerce orders' }],
 }

@@ -9,7 +9,7 @@ import './Projects.css'
 
 const WORK = '/work/'
 
-// The strongest case studies from /work/, as short cards; the id is the anchor of the case there.
+// The strongest case studies from /work/, as short cards; the id is the page of the case there.
 // Shots are small top crops of src/portfolio/shots. Labels are shorter than on /work/, in the order of its metrics.
 const cards = [
   {
@@ -34,7 +34,7 @@ const cards = [
 
 function WorkCard({ id, desktop, phone, labels, project }) {
   return (
-    <a className="work-card" href={`${WORK}#${id}`}>
+    <a className="work-card" href={`${WORK}${id}/`}>
       <div className="work-card__visual" aria-hidden="true">
         <div className="work-card__devices">
           <div className="work-card__monitor">

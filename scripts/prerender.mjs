@@ -1,6 +1,6 @@
 // Prerenders the built pages to static HTML, so search engines and AI crawlers get the content
 // without running JavaScript; the browser then hydrates it.
-// Usage: node scripts/prerender.mjs site       (after `vite build`: home, /services/, /work/, every /services/<slug>/, /articles/, sitemap, RSS)
+// Usage: node scripts/prerender.mjs site       (after `vite build`: home, /services/, /work/, every /services/<slug>/ and /work/<id>/, /articles/, sitemap, RSS)
 //        node scripts/prerender.mjs portfolio  (after the portfolio build: dist-portfolio/index.html)
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -84,6 +84,33 @@ if (target === 'portfolio') {
   }
   await rm(resolve(root, 'dist/services/page'), { recursive: true, force: true })
 
+  // Project pages: one built template, copied per case with its own head, JSON-LD and content.
+  // The browser takes the case from the path, so the page carries no data of its own.
+  const projectTemplate = await readFile(resolve(root, 'dist/work/page/index.html'), 'utf8')
+  for (const item of ssr.casePages) {
+    const url = `https://iglin.dev${item.href}`
+    const { metaTitle, metaDescription } = item.page
+    const head = [
+      `<title>${esc(metaTitle)}</title>`,
+      `<meta name="description" content="${esc(metaDescription)}" />`,
+      `<meta property="og:title" content="${esc(metaTitle)}" />`,
+      `<meta property="og:description" content="${esc(metaDescription)}" />`,
+      `<meta property="og:type" content="article" />`,
+      `<meta property="og:url" content="${url}" />`,
+      `<link rel="canonical" href="${url}" />`,
+      `<script type="application/ld+json">${ssr.toJsonLd(ssr.caseGraph(item, (src) => new URL(src, 'https://iglin.dev/').href))}</script>`,
+    ].join('\n    ')
+    const html = projectTemplate
+      .replace(/\s*<!-- Template[\s\S]*?-->/, '')
+      .replace(/<meta name="description" content="" \/>\s*<meta property="og:title" content="" \/>\s*<meta property="og:description" content="" \/>/, '')
+      .replace(/<title>.*?<\/title>/, () => head)
+    const file = `dist/work/${item.id}/index.html`
+    await mkdir(resolve(root, `dist/work/${item.id}`), { recursive: true })
+    await writeFile(resolve(root, file), fill(html, ssr.pages.project(item), file))
+    console.log(`prerendered ${file}`)
+  }
+  await rm(resolve(root, 'dist/work/page'), { recursive: true, force: true })
+
   // Articles: one template for the list at /articles/ and every article, filled like the niche pages.
   const articleTemplate = await readFile(resolve(root, 'dist/articles/page/index.html'), 'utf8')
   const feedUrl = 'https://iglin.dev/articles/drupal.xml'
@@ -156,6 +183,7 @@ ${drupal.map((a) => `    <item>
     'https://iglin.dev/',
     'https://iglin.dev/services/',
     'https://iglin.dev/work/',
+    ...ssr.casePages.map((c) => `https://iglin.dev${c.href}`),
     ...ssr.nichePages.filter((p) => !p.draft).map((p) => `https://iglin.dev/services/${p.slug}/`),
     'https://iglin.dev/articles/',
     ...ssr.articles.map((a) => `https://iglin.dev/articles/${a.slug}/`),

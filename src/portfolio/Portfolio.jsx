@@ -1,11 +1,5 @@
-import { useState } from 'react'
-import HeroArt from '../components/HeroArt'
-import { track } from '../lib/analytics'
-import { portfolioGraph, toJsonLd } from '../seo/schema'
-import { projects } from './projects'
-import { Lightbox } from './CaseStudy'
-import CaseStudies, { useCaseStudyTracking } from './CaseStudies'
-import '../components/Hero.css'
+import Showcase from '../work/Showcase'
+import { showcase } from '../work/projectList'
 import './Portfolio.css'
 
 const skills = [
@@ -14,56 +8,49 @@ const skills = [
   'GA4 / GTM', 'Linux / Nginx', 'DigitalOcean', 'WP Engine', 'WP-CLI', 'Puppeteer',
 ]
 
-export default function Portfolio() {
-  const [openShot, setOpenShot] = useState(null)
-  const yearsExperience = Math.max(0, new Date().getFullYear() - 2010)
-
-  useCaseStudyTracking()
-
-  const openScreenshot = (shot) => {
-    setOpenShot(shot)
-    track('open_screenshot', { screenshot: shot.alt })
+// A project here has no page of its own: it leads to the live site, in a new tab. GitHub is left out, since the profile
+// there links to iglin.dev.
+const items = showcase.map((c) => {
+  const { url, links = [] } = c.project
+  const live = links.filter((l) => !l.url.startsWith('https://github.com/'))
+    .map((l) => ({ href: l.url, more: l.label, title: c.title, external: true }))
+  return {
+    ...c,
+    external: true,
+    href: url || live[0]?.href,
+    more: live.length === 1 ? live[0].more : 'Visit site',
+    links: live.length > 1 ? live : undefined,
   }
+})
 
+// portfolio.iglin.dev, shared on Upwork: the same list as iglin.dev/work/ with no header, contacts or links to the site.
+export default function Portfolio() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: toJsonLd(portfolioGraph(projects, (src) => new URL(src, 'https://portfolio.iglin.dev/').href)) }}
-      />
+    <div className="wk pf">
       <main id="top">
-        <section className="pf-hero">
-          <HeroArt />
-          <p className="hero__greeting">Roman Iglin &middot; Portfolio</p>
-          <h1 className="pf-hero__title">
-            Websites I&rsquo;ve built, redesigned <span>and made fast.</span>
-          </h1>
-          <p className="pf-hero__desc">
-            Hi, I&rsquo;m Roman, a web developer with {yearsExperience}+ years of experience. Every project
-            on this page is my own work: WordPress and Drupal development for real clients, redesigns,
-            integrations, performance and technical SEO with measured results, plus a full-stack app of my own.
-          </p>
-          <ul className="pf-hero__stats">
-            <li><strong>{yearsExperience}+</strong><span>years in web development</span></li>
-            <li><strong>33 → 98</strong><span>biggest Lighthouse mobile gain</span></li>
-            <li><strong>{projects.length}</strong><span>case studies below</span></li>
-          </ul>
-          <ul className="pf-tags pf-hero__skills" aria-label="Skills">
-            {skills.map((s) => <li key={s}>{s}</li>)}
-          </ul>
-        </section>
-
-        <CaseStudies onOpen={openScreenshot} />
+        <Showcase
+          items={items}
+          skills={skills}
+          intro={(
+            <>
+              <p className="hero__greeting">Roman Iglin &middot; Portfolio</p>
+              <h1><b>Websites I’ve built, redesigned</b> <span>and made fast.</span></h1>
+              <p className="wk-lead">
+                WordPress and Drupal development for real clients, integrations and technical SEO, plus a full-stack app of my own.
+                Every project on this page is my own work.
+              </p>
+            </>
+          )}
+        />
       </main>
 
-      {/* No links on the portfolio: it has its own plain footer, not the site's. */}
+      {/* Its own plain footer: the site's has contacts and links. */}
       <footer className="pf-footer">
-        <p>© {new Date().getFullYear()} Roman Iglin</p>
-        {/* Same-page anchor only: the case studies run long and the portfolio has no header nav. */}
-        <a className="pf-footer__top" href="#top">Back to top ↑</a>
+        <div className="wk-wrap">
+          <p>© {new Date().getFullYear()} Roman Iglin</p>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </footer>
-
-      <Lightbox shot={openShot} onClose={() => setOpenShot(null)} />
-    </>
+    </div>
   )
 }
