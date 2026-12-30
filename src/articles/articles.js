@@ -1,8 +1,312 @@
 // Articles at /articles/<slug>/, newest first. scripts/prerender.mjs builds the pages, the list at
 // /articles/, the sitemap entries and the RSS feed of the Drupal articles (/articles/drupal.xml).
-// Body blocks: h2, p, list, steps (numbered), table, code. Text accepts [label](url) and `code`.
+// Body blocks: h2, h3, p, list, steps (numbered), table, code, figure (an SVG from public/articles/img/).
+// `image` is the 1200x630 picture for link previews; without it, a page uses og.png.
+// Text accepts [label](url) and `code`.
 // Every h2 has an id, so a section can be linked to directly.
 export const articles = [
+  {
+    slug: 'quickbooks-web-connector-drupal',
+    topic: 'Drupal',
+    drupal: true,
+    published: '2026-12-30',
+    minutes: 10,
+    image: { src: '/articles/img/quickbooks-web-connector-polling.png', alt: 'A courier knocks on a website’s door and asks for orders' },
+    metaTitle: 'QuickBooks Web Connector and Drupal: Setup and Errors',
+    metaDescription:
+      'How the QuickBooks Web Connector talks to a Drupal store, what the Drupal side needs, and the errors I ran into: QBWC1039, 0x80040408, 0x80040400 and 3180.',
+    eyebrow: 'QuickBooks integration notes',
+    h1: 'QuickBooks Web Connector with Drupal: how it works and what goes wrong',
+    lead:
+      'Your website can’t call QuickBooks Desktop. It has to wait for QuickBooks to call, and the one making the call is a small Windows program named the Web Connector. In October 2026, I connected a food distributor’s Drupal store this way, and a month later I moved the connection to Drupal 11. Here’s how it works, plus the night it failed 262 times and the order that got stuck on an apostrophe.',
+    body: [
+      {
+        type: 'figure',
+        first: true,
+        src: '/articles/img/quickbooks-web-connector-polling.svg',
+        width: 800,
+        height: 400,
+        alt: 'Cartoon: a courier shaped like a small Windows program knocks on the door of a website and asks “Orders?” The website answers “No.” Tally marks by the door count the earlier visits.',
+        caption: 'The Web Connector asks every three minutes. It has never taken the hint.',
+      },
+      { type: 'h2', id: 'short-version', text: 'The short version' },
+      {
+        type: 'list',
+        items: [
+          'The Web Connector runs on a Windows PC with QuickBooks Desktop. It calls your site on a schedule and asks for work.',
+          'Drupal needs an HTTPS endpoint that answers eight SOAP calls, and a queue of jobs for QuickBooks.',
+          'Before you add an order, look its number up in QuickBooks. Otherwise, a lost reply can turn into a duplicate order.',
+          'Let only the live site write to QuickBooks. A staging copy should be able to read and nothing else.',
+          'Many of the errors are fixed at the office PC, not in the code. Check whether QuickBooks opens before you start debugging.',
+        ],
+      },
+
+      { type: 'h2', id: 'how-it-works', text: 'How the QuickBooks Web Connector works' },
+      {
+        type: 'p',
+        text: 'QuickBooks Desktop keeps its data in a file on an office computer. Your site can’t reach that file, and you wouldn’t want it to. So the Web Connector sits next to QuickBooks and makes all the calls itself. Nobody has to [open a port in the firewall](https://developer.intuit.com/app/developer/qbdesktop/docs/get-started/get-started-with-quickbooks-web-connector).',
+      },
+      {
+        type: 'p',
+        text: 'Each visit is a short conversation in SOAP, with the actual requests written in Intuit’s own XML format, qbXML. Loosely translated, it goes like this:',
+      },
+      {
+        type: 'table',
+        head: ['Call', 'What it means'],
+        rows: [
+          ['authenticate', '“It’s me. Any work today?”'],
+          ['sendRequestXML', '“What should I ask QuickBooks?”'],
+          ['receiveResponseXML', '“Here’s what it said. Are we done?”'],
+          ['connectionError', '“QuickBooks isn’t opening the door.”'],
+          ['getLastError', '“So what went wrong?”'],
+          ['closeConnection', '“Okay. See you in three minutes.”'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The other two, `serverVersion` and `clientVersion`, are the small talk at the beginning. If there’s a lot of work, the middle part repeats: a full read of this store’s 7,500 items takes a long string of requests, 100 items at a time.',
+      },
+      {
+        type: 'p',
+        text: 'It also means nothing is instant. Here’s one real order from the first week on Drupal 11. A store placed it at 12:18:48 p.m. The Web Connector picked it up at 12:23:21, and QuickBooks confirmed it at 12:23:25. That’s four and a half minutes of waiting and four seconds of work. If someone in the office says an order “didn’t go through,” ask them how long ago it was placed.',
+      },
+      {
+        type: 'p',
+        text: 'And yes, the interval was three minutes, not four and a half. Sometimes the Web Connector skips a turn. Its log explains this with “Object reference not set to an instance of an object,” which clears everything up.',
+      },
+
+      { type: 'h2', id: 'drupal-modules', text: 'Is there a Drupal module for this?' },
+      {
+        type: 'p',
+        text: 'For QuickBooks Desktop and Drupal 11, I didn’t find one I could use. This is what drupal.org had when I checked in December 2026:',
+      },
+      {
+        type: 'table',
+        head: ['Module', 'State'],
+        rows: [
+          ['Quickbooks Webconnector (qbwc)', 'Drupal 7 only, releases marked unsupported'],
+          ['Quickbooks XML (qbxml)', 'Drupal 7 only, releases marked unsupported'],
+          ['Drupal Commerce Quickbooks Webconnect', 'Drupal 8 and 9, no supported stable release'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Newer modules exist, but the ones I found are for QuickBooks Online, which is a different product with a different API. So I wrote a custom module. If you’re on Drupal 8 or 9, [Quickbooks Webconnect](https://www.drupal.org/project/commerce_qb_webconnect) is still worth reading before you write your own.',
+      },
+
+      { type: 'h2', id: 'drupal-side', text: 'What the Drupal side needs' },
+      {
+        type: 'p',
+        text: 'Less than it sounds. The endpoint is one route that accepts a POST and returns XML. I skipped PHP’s SOAP extension and the WSDL file and built the replies with DOMDocument. With eight known calls, that’s easier to debug.',
+      },
+      {
+        type: 'p',
+        text: 'The first real decision is what `authenticate` returns. It’s always two strings, a session ticket and an answer, and the answer decides what happens next:',
+      },
+      {
+        type: 'code',
+        label: 'What authenticate() can answer',
+        code: `if (!$this->credentialsAreValid($name, $password)) {
+  return ['', 'nvu'];            // not a valid user
+}
+
+$ticket = bin2hex(random_bytes(16));
+
+if (!$this->queue->hasPendingJobs()) {
+  return [$ticket, 'none'];      // no work, come back later
+}
+
+$this->openSession($ticket);
+
+return [$ticket, $companyFile];  // start work in this company file`,
+      },
+      {
+        type: 'p',
+        text: 'Most visits end at “none.” QuickBooks isn’t even touched, so frequent checks cost next to nothing.',
+      },
+      {
+        type: 'p',
+        text: 'The second piece is the queue. Placing an order in Drupal only adds a job. When the Web Connector shows up, the job builds its qbXML from the order as it is at that moment, so a last-minute edit still makes it in. If the connection drops halfway, the job goes back into the queue and starts over.',
+      },
+      {
+        type: 'p',
+        text: 'The third is a log of every request and reply. You’ll need it for everything below. Just don’t keep it forever: reading the item list every hour adds up to about 100 MB of XML a day. I keep the full text for one day, and errors for thirty.',
+      },
+
+      { type: 'h2', id: 'staging', text: 'Keep staging away from the books' },
+      {
+        type: 'p',
+        text: 'There’s usually no test QuickBooks. There’s the real company file, and your staging site can reach it just as well as the live one. A test order for 500 cases of cookies would land in the real books, where someone might ship it.',
+      },
+      {
+        type: 'p',
+        text: 'So the module checks each request before it leaves. Anything that changes data is refused unless the site is running on the live domain:',
+      },
+      {
+        type: 'code',
+        label: 'Refuse writes anywhere but the live site',
+        code: `$isWrite = preg_match('/<\\w+(Add|Mod|Del|Void)Rq\\b/', $qbxml);
+
+if ($isWrite && !$this->isLiveSite()) {
+  return $this->refuse($job, 'This copy of the site is read-only.');
+}`,
+      },
+
+      { type: 'h2', id: 'duplicates', text: 'Don’t send the same order twice' },
+      {
+        type: 'p',
+        text: 'Say QuickBooks saves the order and then the connection drops before Drupal hears about it. As far as Drupal knows, the order was never sent. Send it again, and the store gets two pallets of the same thing.',
+      },
+      {
+        type: 'p',
+        text: 'The fix is to look before you add. In this store, the Drupal order ID is also the sales order number, so each job starts by asking QuickBooks for that number. If it’s already there, the job records it and stops.',
+      },
+      {
+        type: 'p',
+        text: 'There’s a catch. When I look up a sales order that doesn’t exist, QuickBooks replies with status code 500. On the web, that means the server fell over. Here, it’s good news: no such order, go ahead. Check the severity too. It says “Warn,” not “Error.”',
+      },
+
+      { type: 'h2', id: 'errors', text: 'QuickBooks Web Connector errors I ran into' },
+      { type: 'h3', text: 'QBWC1039: Unable to add FileID' },
+      {
+        type: 'p',
+        text: 'I wanted to be careful, so I marked the app as read-only in the `.qwc` file, the small XML file that adds your site to the Web Connector. The setup failed right there. When you add an app, the Web Connector writes an ID into the company file, and a read-only app isn’t allowed to write one. I took `IsReadOnly` out and kept the read-only check in Drupal.',
+      },
+      { type: 'h3', text: 'BeginSession must include the name of the data file' },
+      {
+        type: 'p',
+        text: 'If `authenticate` returns an empty string for the company file, that means “use whatever is open.” It works all day, until someone closes QuickBooks and goes home. Return the full path to the file instead. QuickBooks reports it during a normal session, so the site can remember it. Intuit lists this one [under QBWC1039](https://quickbooks.intuit.com/learn-support/en-us/help-article/multi-user-mode/fix-error-qbwc1039/L2WqXx5LW_US_en_US) as well.',
+      },
+      { type: 'h3', text: '0x80040408: Could not start QuickBooks' },
+      {
+        type: 'figure',
+        src: '/articles/img/quickbooks-asleep.svg',
+        width: 800,
+        height: 396,
+        alt: 'Cartoon: an office computer sleeps at night under a crescent moon. The courier stands beside it with two orders in hand. A sign on the wall says “Try 262.”',
+        caption: 'Try number 262. QuickBooks is still asleep.',
+      },
+      {
+        type: 'p',
+        text: 'Two days after the Drupal 11 launch, QuickBooks stopped answering at 4:29 in the afternoon. The Web Connector kept calling the site, got the job, tried to start QuickBooks, failed, and tried again. By 7:49 the next morning it had failed 262 times. I’ve never seen that kind of dedication from a Windows program.',
+      },
+      {
+        type: 'p',
+        text: 'Two orders were waiting. When someone opened QuickBooks, both went in at 8:11, with no code changed and nobody pressing “send again.” That’s what the queue is for.',
+      },
+      {
+        type: 'p',
+        text: 'If you see this error, go to the office PC, or call someone who sits near it. Open QuickBooks as the same Windows user that runs the Web Connector. Look for an update window waiting for a click, and for a colleague who has the file open in single-user mode. Then check that your app is allowed to log in when QuickBooks isn’t running.',
+      },
+      {
+        type: 'p',
+        text: 'One more lesson from that night: the status card on the site said “online” the whole time. Technically, it was right. The Web Connector was online. Show the time of the last reply from QuickBooks instead.',
+      },
+      { type: 'h3', text: '0x80040400: error when parsing the provided XML text stream' },
+      {
+        type: 'p',
+        text: 'A customer asked for delivery on Tuesday, “if it’s possible.” QuickBooks refused the entire order.',
+      },
+      {
+        type: 'p',
+        text: 'The XML was valid. Orders with non-English letters in the notes had gone through without trouble. The difference was the apostrophe in “it’s.” The curly kind, which phones type by default. I swapped it for a straight one, and the same order went in on the next visit.',
+      },
+      {
+        type: 'code',
+        label: 'Plain punctuation for QuickBooks',
+        code: `$plain = [
+  "\\u{2018}" => "'", "\\u{2019}" => "'",
+  "\\u{201C}" => '"', "\\u{201D}" => '"',
+  "\\u{2013}" => '-', "\\u{2014}" => '-',
+  "\\u{2026}" => '...', "\\u{00A0}" => ' ',
+];
+
+$note = htmlspecialchars(strtr($note, $plain), ENT_XML1 | ENT_QUOTES, 'UTF-8');`,
+      },
+      {
+        type: 'p',
+        text: 'The note on the site stays the way the customer typed it. Only the copy for QuickBooks gets the plain version.',
+      },
+      { type: 'h3', text: '3180: in use by another user' },
+      {
+        type: 'p',
+        text: 'QuickBooks was open in multi-user mode, and someone in the office had the data locked at that moment. The first two times, the order had to be sent again by hand. Now the job tries again every three minutes, up to ten times, and only then asks for a human.',
+      },
+      { type: 'h3', text: 'Other codes' },
+      {
+        type: 'p',
+        text: 'I haven’t run into these, but they come up a lot. The explanations are from [Intuit’s list of Web Connector errors](https://quickbooks.intuit.com/learn-support/en-us/help-article/open-programs/fix-common-web-connector-errors-quickbooks-desktop/L9slolvg0_US_en_US):',
+      },
+      {
+        type: 'table',
+        head: ['Code', 'What to check'],
+        rows: [
+          ['QBWC1012', 'The problem is on the website’s server. If the site is yours, so is the problem.'],
+          ['QBWC1040, QBWC1041', 'The password in the Web Connector is wrong or missing.'],
+          ['QBWC1048', 'The site’s certificate couldn’t be verified.'],
+          ['QBWC1053', 'A dialog window is open in QuickBooks. Close it.'],
+          ['QBWC1085', 'The Web Connector can’t write to its log. Rename QWCLOG.TXT to QWCLOGOLD.TXT and restart.'],
+        ],
+      },
+
+      { type: 'h2', id: 'drupal-bugs', text: 'And two that were Drupal’s fault' },
+      {
+        type: 'p',
+        text: 'Okay, mine. When an item is made inactive in QuickBooks, its product should disappear from the store. The sync log said it had: “status 1 → 0,” seventeen times. The client could still see the products. Here’s the line that did it:',
+      },
+      {
+        type: 'code',
+        label: 'This publishes the product',
+        code: `$product->setPublished(FALSE);   // Drupal 11 ignores the argument
+$product->setUnpublished();      // this is the one you want`,
+      },
+      {
+        type: 'p',
+        text: 'In Drupal 11, `setPublished()` takes no arguments. PHP doesn’t complain about the extra one. It just publishes the product and moves on with its day.',
+      },
+      {
+        type: 'p',
+        text: 'The other one was about names. I matched customers by the name they have in QuickBooks. Then a store got renamed, the sync decided the old customer was gone, blocked the account and created a new one. Every record in QuickBooks has a `ListID` that survives a rename. Match by that from the first day.',
+      },
+
+      { type: 'h2', id: 'not-a-bug', text: 'The fix nobody needed' },
+      {
+        type: 'p',
+        text: 'My favorite bug report: orders were reaching QuickBooks without SKUs. I checked the reply from QuickBooks, and sure enough, no SKUs. So I wrote a step that filled them in line by line, put it live and tried it on a real order.',
+      },
+      {
+        type: 'p',
+        text: 'It had nothing to do. QuickBooks had filled in the SKU on all 34 lines by itself. The reply left them out because I hadn’t asked for custom fields, and the office didn’t see them because that column is a setting in the order template. I removed my fix the same day. If a field is missing in QuickBooks, look at the template before you look at the code.',
+      },
+
+      { type: 'h2', id: 'faq', text: 'Common questions' },
+      { type: 'h3', text: 'Does QuickBooks have to be open for the Web Connector to work?' },
+      {
+        type: 'p',
+        text: 'Not necessarily. If your app has permission to run while QuickBooks is closed and the site returns the path to the company file, the Web Connector can open it in the background. The PC does have to be on, with the right Windows user signed in. In practice, leaving QuickBooks open is the safest setup.',
+      },
+      { type: 'h3', text: 'Does the Web Connector work with QuickBooks Online?' },
+      {
+        type: 'p',
+        text: 'No, it’s for QuickBooks Desktop. QuickBooks Online has its own API, which a website can call directly.',
+      },
+      { type: 'h3', text: 'Is QuickBooks Desktop still sold?' },
+      {
+        type: 'p',
+        text: 'In the US, Intuit [stopped selling new Desktop Pro and Premier subscriptions](https://quickbooks.intuit.com/learn-support/en-us/help-article/new-subscriptions/us-quickbooks-desktop-sold-july-2024/L5lkQNq7L_US_en_US) after September 30, 2024. Existing subscribers can keep renewing, and Enterprise is still on sale. If your business already runs on Desktop, you can connect it. If you’re choosing today, look at Online first.',
+      },
+      { type: 'h3', text: 'Does this only work with Drupal?' },
+      {
+        type: 'p',
+        text: 'No. The Web Connector doesn’t care what’s behind the URL, as long as it gets the right answers. The same approach works for WooCommerce or a custom site. I describe the options and prices on the [QuickBooks integration](/services/quickbooks-website-integration/) page. And if your store is moving to a new Drupal version, read how I [moved 19,000 orders from Drupal 7 to Drupal 11](/articles/drupal-commerce-order-migration/) first.',
+      },
+    ],
+    cta: {
+      title: 'Still retyping orders into QuickBooks?',
+      text: 'Tell me what your site runs on and which version of QuickBooks you use. I’ll reply within one business day with questions or a quote.',
+      label: 'Ask about your setup',
+    },
+  },
   {
     slug: 'drupal-commerce-order-migration',
     topic: 'Drupal',
@@ -11,6 +315,7 @@ export const articles = [
     published: '2026-12-28',
     updated: '2026-12-30',
     minutes: 10,
+    image: { src: '/articles/img/drupal-7-to-11-moving-day.png', alt: 'A moving truck full of boxes between an old house marked 7 and a new house marked 11' },
     metaTitle: 'Drupal Commerce Migration: 19,000 Orders, Drupal 7 to 11',
     metaDescription:
       'How I moved 19,000 orders from Drupal 7 and Commerce 1 to Drupal 11 and Commerce 3: order IDs, line totals, a one-way sync, and a check of every total.',
@@ -19,6 +324,15 @@ export const articles = [
     lead:
       'In November 2026, I moved a food distributor’s wholesale store from Drupal 7 and Commerce 1 to Drupal 11 and Commerce 3. About 19,000 orders came with it. Their totals were already in the client’s books, so “close enough” wasn’t going to work. Here’s how I moved them, including a one-cent product called “Order,” 48 cents that came out of nowhere, and a staging site that wouldn’t stop emailing me.',
     body: [
+      {
+        type: 'figure',
+        first: true,
+        src: '/articles/img/drupal-7-to-11-moving-day.svg',
+        width: 800,
+        height: 290,
+        alt: 'Cartoon: a moving truck packed with boxes drives from a crooked old house marked 7 to a new house marked 11. A box labeled “1¢” rides on the roof. A few boxes stay on the curb under a “FREE” sign.',
+        caption: 'Moving day: 19,000 orders on the truck, a one-cent product on the roof, 163,000 orphan line items on the curb.',
+      },
       { type: 'h2', id: 'short-version', text: 'The short version' },
       {
         type: 'list',

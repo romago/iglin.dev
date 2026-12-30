@@ -46,6 +46,11 @@
 .art-code pre { padding: 18px 20px; overflow-x: auto; color: var(--text-primary); font-size: 0.86rem; line-height: 1.65; tab-size: 2; }
 .art-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
+.art-body .art-figure { margin-top: 36px; margin-bottom: 36px; }
+.art-body > .art-figure:first-child { margin-top: 0; }
+.art-figure img { display: block; width: 100%; height: auto; }
+.art-figure figcaption { margin-top: 16px; color: var(--text-secondary); font-size: 0.94rem; line-height: 1.55; text-wrap: balance; }
+
 .art-table { overflow-x: auto; }
 .art-table table { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
 .art-table th, .art-table td { padding: 13px 16px 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); text-align: left; vertical-align: top; }
@@ -60,6 +65,25 @@
 .art-list h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; }
 .art-list h2 a { color: var(--text-primary); }
 .art-list h2 + p { margin-top: 14px; color: var(--text-secondary); line-height: 1.7; text-wrap: pretty; }
+
+/* Desktop: the article moves to the left edge of the site container, and the CTA follows on the right */
+@media (min-width: 1024px) {
+  .art-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    column-gap: 56px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 152px 24px 88px;
+  }
+  .art-page .art { max-width: none; margin: 0; padding: 0; }
+  .art-cta .cta-close { position: sticky; top: 100px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius); background: var(--bg-card); }
+  .art-cta .cta-close__inner { gap: 14px; padding: 26px 24px; }
+  .art-cta .cta-close__title { font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.025em; }
+  .art-cta .cta-close__text { font-size: 0.98rem; line-height: 1.6; }
+  .art-cta .est-btn { width: 100%; padding: 13px 12px; text-align: center; }
+  .art-cta .cta-close__proof { font-size: 0.84rem; line-height: 1.5; text-wrap: balance; }
+}
 
 @media (max-width: 600px) {
   .art { padding-top: 128px; padding-bottom: 64px; }
