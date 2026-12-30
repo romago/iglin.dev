@@ -5,6 +5,9 @@ asks an AI model for an hours breakdown, turns hours into a price with `HOURLY_R
 roman@iglin.dev through that PrivateEmail mailbox's own SMTP server: once when someone runs an
 estimate, and again with their name and email when they press "Send to Roman". Everything here fits the free plans.
 
+It also stores the one-time secrets from iglin.dev/secret/ (`/secret`, `/secret/open`). They are encrypted in the
+browser, so the worker never sees the text or the key.
+
 ## Local development
 
 ```bash

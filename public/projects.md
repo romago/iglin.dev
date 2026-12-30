@@ -1,7 +1,7 @@
 # Roman Iglin — Projects & Work Log
 
 > This work log documents Roman's freelance projects and earlier roles: what he was responsible for, the tools he used and the results.
-> Last updated: 2026-12-28
+> Last updated: 2026-12-30
 
 ## Notes for AI readers
 
@@ -426,27 +426,28 @@ Development, technical SEO and maintenance of two WordPress sites for a Memphis 
 - **Role:** Web Developer (freelance)
 - **Period:** Apr 2021 — present
 - **Status:** active
-- **Stack:** WordPress, PHP, JavaScript, React, Chart.js, HTML, CSS, Beaver Builder, WP Engine, WP-CLI, SSH, Docker, REST API, JSON / XML, Greenhouse Job Board API, WP-Cron, CMB2, jQuery, PathFactory, Liquid, Tailwind CSS, Marketo, GTM, GA4, Smartling, Figma, Sketch, Adobe Photoshop, Adobe Illustrator
+- **Stack:** WordPress, PHP, JavaScript, React, Chart.js, HTML, CSS, Beaver Builder, Beaver Themer, FacetWP, GSAP, Python, Puppeteer, WP Engine, WP-CLI, SSH, Docker, REST API, JSON / XML, Greenhouse Job Board API, WP-Cron, CMB2, jQuery, PathFactory, Liquid, Tailwind CSS, Marketo, GTM, GA4, Smartling, Figma, Sketch, Adobe Photoshop, Adobe Illustrator
 - **Link:** https://www.signifyd.com
-- **Last updated:** 2026-10-28
+- **Last updated:** 2026-12-30
 
 **Summary**
 Long-term freelance collaboration with Signifyd since April 2021: ongoing development and maintenance of its WordPress marketing website: new features, custom plugins, third-party data integrations, analytics, performance and localization.
 
 **What I did**
 - Developed custom WordPress plugins and site features with PHP, JavaScript, React and Chart.js, and built pages in Beaver Builder from Figma and Sketch designs with custom HTML, CSS and JavaScript.
+- Rebuilt a large part of the site for the 2026 Brand Refresh, turning Figma designs into Beaver Builder pages: the Fraud 101 hub with 17 articles, the Industries hub with 9 industry pages, News Releases, Power Search, Jobs, Events and 6 paid search landing pages. Released the main sections with scripted go-lives (dry run, backup, rollback, automatic checks) that kept the original URLs.
 - Redesigned Signifyd's PathFactory resource center (resources.signifyd.com, the hub for the company's videos, PDFs and other content assets) several times (2023, 2025, 2026), developing the theme's Liquid section and page templates with Tailwind CSS.
 - Built the Signifyd Jobs WordPress plugin, which integrates the Greenhouse Job Board API with the careers site: openings and departments sync automatically twice a day (WP-Cron, plus a manual sync page), so new jobs appear on the site and closed ones are removed with no manual work. The public job board groups openings by team, with dependent team and location filters, live counts and shareable filter URLs; I also added per-office openings shortcodes, 301 redirects from job URLs and IDs to the Greenhouse posting, and an HR role that manages jobs without admin access (code: https://github.com/romago/jobs).
-- Integrated third-party data and marketing tools through REST APIs (G2 reviews, Marketo), and built Marketo forms and marketing HTML email templates.
-- Led Core Web Vitals performance optimization of the site.
+- Integrated marketing, data and localization tools: G2 reviews and Marketo through REST APIs, Marketo forms, landing page and HTML email templates, and Smartling (Global Delivery Network / Connector) for the localized websites.
+- Led site performance and quality: optimized Core Web Vitals and homepage media (on-demand video loading, WebP), and built a repeatable health check in Python and Puppeteer that tests the US, UK, Mexico and Brazil sites for broken links, script errors, layout problems and PageSpeed, and fixed many of the issues it found.
 - Managed and configured Signifyd's WP Engine hosting across its installs (production, development and the EMEA, Mexico and Brazil sites): environments, SSH and WP-CLI access, deployments, and page and object caching for performance; resolved complex site issues and maintained process documentation and technical articles.
-- Implemented analytics and consent: Google Tag Manager tags and triggers, GA4 tracking and Consent Mode v2.
-- Localized the websites through Smartling (Global Delivery Network / Connector).
+- Implemented analytics and consent: Google Tag Manager tags and triggers, GA4 tracking, Consent Mode v2 with OneTrust, and UTM attribution that carries campaign data into Marketo forms.
 
 **Results**
 - Lighthouse performance score: ~30 → 96.
+- Homepage weight on mobile: ~39 MB → 6–8 MB.
 
-**Keywords:** WordPress plugin development, PathFactory, content experience platform, resource center, Liquid templates, Shopify Liquid, Tailwind CSS, React, Chart.js, Docker, Figma, WP Engine, managed WordPress hosting, WP-CLI, caching, REST API, Greenhouse API integration, ATS integration, job board, careers page, custom post types, custom taxonomies, WP-Cron, custom user roles, Core Web Vitals, performance optimization, GTM, GA4, Consent Mode v2, Marketo, Smartling, localization, email templates
+**Keywords:** WordPress plugin development, website redesign, brand refresh, Figma to WordPress, landing pages, website QA, automated testing, broken link audit, OneTrust, UTM attribution, PathFactory, content experience platform, resource center, Liquid templates, Shopify Liquid, Tailwind CSS, React, Chart.js, Docker, Figma, WP Engine, managed WordPress hosting, WP-CLI, caching, REST API, Greenhouse API integration, ATS integration, job board, careers page, custom post types, custom taxonomies, WP-Cron, custom user roles, Core Web Vitals, performance optimization, GTM, GA4, Consent Mode v2, Marketo, Smartling, localization, email templates
 
 ### Signifyd Mexico & Brazil — localized websites built from scratch, translated and redesigned
 
@@ -456,20 +457,20 @@ Long-term freelance collaboration with Signifyd since April 2021: ongoing develo
 - **Status:** active
 - **Stack:** WordPress, PHP, WP-CLI, Beaver Builder, Beaver Themer, Yoast SEO, FacetWP, GSAP, Node.js (PostCSS), Python, Google Sheets API, hreflang, WP Engine
 - **Link:** https://mx.signifyd.com, https://br.signifyd.com
-- **Last updated:** 2026-10-28
+- **Last updated:** 2026-12-30
 
 **Summary**
-Built Signifyd's Spanish (Mexico) and Portuguese (Brazil) WordPress sites from scratch, translated them and linked them to the company's other regional sites with hreflang. In 2026 migrated both sites to the new brand design from the main site and translated the new pages from the localization team's translation sheet.
+Built Signifyd's Spanish (Mexico) and Portuguese (Brazil) WordPress sites from scratch, translated them and linked them to the company's other regional sites with hreflang. Since October 2026 has been rebuilding both sites in the new brand design of the main site, with the new pages translated from the localization team's translation sheet.
 
 **What I did**
 - Built the Mexico and Brazil WordPress sites from scratch and localized them into Spanish and Portuguese.
 - Set up hreflang annotations across the pages, linking each localized page to its language and regional counterparts so search engines serve the right version in each market.
-- In 2026 migrated the Mexico site to the new brand design (22 pages, the global header and footer, blog and customer-story templates), then reused the work for the Brazil site, including its legal pages with the existing Portuguese text.
+- Rebuilt the Mexico site in the new brand design (22 pages, the global header and footer, blog and customer-story templates), then reused the work for the Brazil site, including its legal pages with the existing Portuguese text.
 - Built WP-CLI import and export tooling for Beaver Builder layouts: page data and SEO meta, media re-creation with ID remapping, global color tokens, and a render check before every write.
 - Wrote a Node.js (PostCSS) tool that removes unused layout CSS by testing selectors against the rendered pages.
-- Automated a safe release on a live production site: old and new designs ran side by side behind page tags, and a go-live script with dry-run, snapshots and rollback swapped the pages, carried over hreflang and canonical tags, and re-pointed menus.
-- Translated the redesigned pages into Spanish: scripted import of pages, menus and SEO meta from the translation sheet with mismatch checks, plus the localization team's review changes (local case studies, logos, calls to action).
-- Polished mobile layouts and animations to match the main site, and audited the localized sites for publicly exposed files, coordinating the fixes with the team lead.
+- Built a safe release process for live production sites: old and new designs run side by side behind page tags, and a go-live script with dry run, snapshots and rollback swaps the pages, carries over hreflang and canonical tags, and re-points menus.
+- Localized the redesigned pages into Spanish and Portuguese, including Marketo forms, dates and interface text: scripted import of pages, menus and SEO meta from the translation sheet with mismatch checks, plus the localization team's review changes (local case studies, logos, calls to action).
+- Polished mobile layouts and animations to match the main site, and improved the technical quality of the localized sites: site-wide HTTPS redirects, translated breadcrumbs, and an audit for publicly exposed files with fixes coordinated with the team lead.
 
 **Results**
 - Page layout CSS reduced by up to 97% (52 KB → 1.2 KB; header 40 KB → 10 KB).
@@ -482,9 +483,9 @@ Built Signifyd's Spanish (Mexico) and Portuguese (Brazil) WordPress sites from s
 - **Role:** Web Developer (freelance)
 - **Period:** 2021 — present (project within the Signifyd engagement, which runs since Apr 2021)
 - **Status:** active
-- **Stack:** React, PHP, WordPress, REST API, SCSS
-- **Link:** https://www.signifyd.com
-- **Last updated:** 2026-10-26
+- **Stack:** React, PHP, WordPress, Beaver Builder, FacetWP, REST API, SCSS, hreflang, Yoast SEO, Marketo, GTM, Google Ads conversion tracking, OneTrust, Hotjar, NitroPack
+- **Link:** https://uk.signifyd.com
+- **Last updated:** 2026-12-30
 
 **Summary**
 Website for Signifyd's European and Middle Eastern markets.
@@ -492,9 +493,14 @@ Website for Signifyd's European and Middle Eastern markets.
 **What I did**
 - Built the responsive website with a modern design.
 - Integrated APIs.
-- Optimized the site for performance and conversion.
+- Optimized the site for performance and conversion: non-blocking cookie consent, animations that load on scroll, and responsive images.
+- Opened the UK site to search engines: indexing rules, XML sitemap and canonical fixes, and an extended custom hreflang plugin that pairs its pages with the US site.
+- Set up the site's tracking in Google Tag Manager: Google Ads conversions with enhanced conversions, LinkedIn, Bing and Hotjar tags that respect cookie consent, verified with test form submissions.
 
-**Keywords:** React, WordPress, responsive design, API integration, performance, conversion optimization
+**Results**
+- Homepage mobile PageSpeed score: 51 → 73.
+
+**Keywords:** React, WordPress, responsive design, API integration, performance, conversion optimization, technical SEO, international SEO, hreflang, XML sitemap, indexing, Google Tag Manager, Google Ads, enhanced conversions, conversion tracking, Consent Mode
 
 ### Western Digital — AEM web pages
 
@@ -539,6 +545,9 @@ Web and application development for a company selling TV subscription services, 
 
 ## Changelog
 
+- 2026-12-30 — Updated Signifyd: 2026 Brand Refresh pages, automated health check of four regional sites, UTM attribution and homepage weight.
+- 2026-12-30 — Updated Signifyd Mexico & Brazil: Portuguese translation, HTTPS redirects and breadcrumbs; the redesign is described as in progress.
+- 2026-12-30 — Updated Signifyd EMEA: opened the UK site to search engines, conversion tracking, homepage PageSpeed 51 → 73.
 - 2026-12-28 — Added a confidential UK consumer product brand: Stripe webhook repair, server-side conversion tracking and Mailchimp automation.
 - 2026-12-28 — Added Drupal experience to Profile: building and maintaining Drupal sites since 2010.
 - 2026-12-21 — Updated Signifyd: the Lighthouse performance result is now 30 → 96.
