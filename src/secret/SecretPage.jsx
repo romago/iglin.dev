@@ -39,6 +39,18 @@ function CopyButton({ text, label }) {
   )
 }
 
+// The second line of every heading is dimmed.
+function Title({ first, second }) {
+  return (
+    <h1>
+      {first} <span>{second}</span>
+    </h1>
+  )
+}
+
+const STEPS = ['Encrypted in your browser before it is sent', 'The link shows the secret once', 'Deleted after viewing or when it expires']
+
+// Creating a link: text and steps on the left, the form or the finished link on the right.
 function Create() {
   const [text, setText] = useState('')
   const [ttl, setTtl] = useState(86400)
@@ -66,46 +78,60 @@ function Create() {
     }
   }
 
-  // The form stays mounted (hidden) so its security check survives for the next secret.
   return (
-    <>
-      {created && (
-        <div className="est-form secret-box">
-          <label className="est-field">
-            <span>Your one-time link</span>
-            <input readOnly value={created.url} onFocus={(e) => e.target.select()} />
-          </label>
-          <p className="secret-note">It opens once and expires in {created.lifetime}. You won’t see it again after you leave this page.</p>
-          <div className="secret-actions">
-            <CopyButton text={created.url} label="Copy link" />
-          </div>
-          <NewSecretLink label="Create another secret link" onClick={() => setCreated(null)} />
-        </div>
-      )}
-      <form className="est-form secret-box" onSubmit={submit} hidden={Boolean(created)} noValidate>
-        <label className="est-field">
-          <span>Your secret</span>
-          <textarea rows={4} maxLength={MAX} value={text} onChange={(e) => setText(e.target.value)}
-            placeholder="A password, a key or a private note" autoComplete="off" spellCheck="false" />
-          <small className="est-count">{text.length.toLocaleString('en-US')} / {MAX.toLocaleString('en-US')}</small>
-        </label>
-        <fieldset className="secret-ttl">
-          <legend>Link expires in</legend>
-          {LIFETIMES.map((l) => (
-            <label key={l.ttl}>
-              <input type="radio" name="ttl" checked={ttl === l.ttl} onChange={() => setTtl(l.ttl)} />
-              <span>{l.label}</span>
+    <div className="secret-split">
+      <div className="secret-intro">
+        {created ? <Title first="Your link" second="is ready." /> : <Title first="Share a secret." second="It opens once." />}
+        <p className="secret-lead">
+          {created
+            ? 'Copy it and send it to one person. You won’t see it again after you leave this page.'
+            : 'Send a password or a private note as a link instead of leaving it in email or chat.'}
+        </p>
+      </div>
+      <ol className="secret-steps">
+        {STEPS.map((step, i) => (
+          <li key={step}>
+            <b aria-hidden="true">{`0${i + 1}`}</b>
+            {step}
+          </li>
+        ))}
+      </ol>
+      <div className="secret-panel">
+        {created && (
+          <div className="secret-card">
+            <label className="est-field">
+              <span>One-time link</span>
+              <input readOnly value={created.url} onFocus={(e) => e.target.select()} />
             </label>
-          ))}
-        </fieldset>
-        <div ref={turnstile.ref} />
-        <BotCheckNote turnstile={turnstile} />
-        {error && <p className="est-error" role="alert">{error}</p>}
-        <div className="secret-actions">
-          <button type="submit" className="est-btn" disabled={busy || !apiEnabled}>{busy ? 'Encrypting…' : 'Create link'}</button>
-        </div>
-      </form>
-    </>
+            <p className="secret-note">Opens once. Expires in {created.lifetime}.</p>
+            <CopyButton text={created.url} label="Copy link" />
+            <NewSecretLink label="Create another secret link" onClick={() => setCreated(null)} />
+          </div>
+        )}
+        {/* The form stays mounted (hidden) so its security check survives for the next secret. */}
+        <form className="secret-card" onSubmit={submit} hidden={Boolean(created)} noValidate>
+          <label className="est-field">
+            <span>Your secret</span>
+            <textarea rows={7} maxLength={MAX} value={text} onChange={(e) => setText(e.target.value)}
+              placeholder="A password, a key or a private note" autoComplete="off" spellCheck="false" />
+            {text.length > 0 && <small className="est-count">{text.length.toLocaleString('en-US')} / {MAX.toLocaleString('en-US')}</small>}
+          </label>
+          <fieldset className="secret-ttl">
+            <legend>Link expires in</legend>
+            {LIFETIMES.map((l) => (
+              <label key={l.ttl}>
+                <input type="radio" name="ttl" checked={ttl === l.ttl} onChange={() => setTtl(l.ttl)} />
+                <span>{l.label}</span>
+              </label>
+            ))}
+          </fieldset>
+          <div ref={turnstile.ref} />
+          <BotCheckNote turnstile={turnstile} />
+          {error && <p className="est-error" role="alert">{error}</p>}
+          <button type="submit" className="est-btn" disabled={busy || !apiEnabled}>{busy ? 'Encrypting…' : 'Create link →'}</button>
+        </form>
+      </div>
+    </div>
   )
 }
 
@@ -118,8 +144,10 @@ function NewSecretLink({ onClick, label = 'Create your own secret link' }) {
   )
 }
 
-function Reveal({ link, onDone, onGone }) {
+// The recipient's side: the sealed card, then the secret itself, or a note that it is gone.
+function Receive({ link, onNew }) {
   const [secret, setSecret] = useState(null)
+  const [gone, setGone] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -133,7 +161,7 @@ function Reveal({ link, onDone, onGone }) {
       const { data } = await post('/secret/open', { id: link.id }, 'data')
       const text = await decrypt(data, link.key).catch(() => {
         // The server has already deleted it, so there is nothing to try again.
-        onGone('The link was incomplete or changed, so the secret couldn’t be decrypted.')
+        setGone('The link was incomplete or changed, so the secret couldn’t be decrypted.')
         return null
       })
       if (text === null) return
@@ -141,53 +169,59 @@ function Reveal({ link, onDone, onGone }) {
       window.history.replaceState(null, '', window.location.pathname)
     } catch (err) {
       // 404: already viewed or expired. Other errors (no connection, rate limit) can be retried.
-      if (err.status === 404) onGone('It was already viewed, it expired, or the link is wrong.')
+      if (err.status === 404) setGone('It was already viewed, it expired, or the link is wrong.')
       else setError(err.message)
     } finally {
       setBusy(false)
     }
   }
 
+  if (gone) {
+    return (
+      <div className="secret-center secret-center--gone">
+        <Title first="This secret" second="is gone." />
+        <p className="secret-lead">{gone} Ask the sender for a new link.</p>
+        <NewSecretLink onClick={onNew} />
+      </div>
+    )
+  }
+
   return (
-    <div className="est-form secret-box">
+    <div className="secret-center">
       {secret === null ? (
         <>
-          <p className="secret-note">Someone sent you a secret. You can view it only once, so have a place ready to save it.</p>
-          {error && <p className="est-error" role="alert">{error}</p>}
-          <div className="secret-actions">
+          <Title first="You have a secret." second="You can view it once." />
+          <div className="secret-card secret-card--sealed">
+            <div className="secret-mask" aria-hidden="true"><i /><i /><i /></div>
+            <p className="secret-note">Have a place ready to save it. After you open it, it is deleted from the server.</p>
+            {error && <p className="est-error" role="alert">{error}</p>}
             <button type="button" className="est-btn" onClick={reveal} disabled={busy}>{busy ? 'Decrypting…' : 'Show secret'}</button>
           </div>
-          <NewSecretLink onClick={onDone} />
         </>
       ) : (
         <>
-          <label className="est-field">
-            <span>The secret</span>
-            <textarea rows={8} readOnly value={secret} />
-          </label>
-          <p className="secret-note">It has been deleted from the server. Save it now: it’s gone when you close this page.</p>
-          <div className="secret-actions">
+          <Title first="Here is your secret." second="Save it now." />
+          <div className="secret-card secret-card--open">
+            <p className="secret-deleted">Deleted from the server</p>
+            <textarea className="secret-text" aria-label="The secret" rows={6} readOnly value={secret} />
             <CopyButton text={secret} label="Copy secret" />
+            <p className="secret-note">It’s gone when you close this page.</p>
           </div>
-          <NewSecretLink onClick={onDone} />
         </>
       )}
+      <NewSecretLink onClick={onNew} />
     </div>
   )
 }
 
 export default function SecretPage() {
   const [link, setLink] = useState(readLink)
-  // Why the current link can't be shown, once we know it can't.
-  const [gone, setGone] = useState('')
 
   useEffect(() => {
     // Another secret link pasted into the same tab. Other hash changes leave the page as it is.
     const onHash = () => {
       const next = readLink()
-      if (!next) return
-      setLink(next)
-      setGone('')
+      if (next) setLink(next)
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
@@ -196,18 +230,6 @@ export default function SecretPage() {
   const startOver = () => {
     window.history.replaceState(null, '', window.location.pathname)
     setLink(null)
-    setGone('')
-  }
-
-  let title = 'Share a secret once'
-  let lead = 'Send a password or a private note as a link that works only once. It’s encrypted in your browser, so the server never sees the text.'
-  if (link) {
-    title = 'You have a secret'
-    lead = 'It was encrypted in the sender’s browser and is decrypted in yours.'
-  }
-  if (gone) {
-    title = 'This secret is gone'
-    lead = `${gone} Ask the sender for a new link.`
   }
 
   return (
@@ -215,11 +237,7 @@ export default function SecretPage() {
       <Header home="/" />
       <main>
         <section className="secret">
-          <h1>{title}</h1>
-          <p className="secret-lead">{lead}</p>
-          {!link && <Create />}
-          {link && !gone && <Reveal key={link.id} link={link} onDone={startOver} onGone={setGone} />}
-          {gone && <NewSecretLink onClick={startOver} />}
+          {link ? <Receive key={link.id} link={link} onNew={startOver} /> : <Create />}
         </section>
       </main>
       <Footer />
