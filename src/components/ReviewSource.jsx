@@ -21,7 +21,7 @@ const icons = { LinkedIn: linkedinIcon, Upwork: upworkIcon, IONOS: partnerIcon }
 // Where a review was left, with the small logo of that site.
 export default function ReviewSource({ href, label }) {
   return (
-    <a className="rev__source" href={href} target="_blank" rel="noopener noreferrer">
+    <a className="rev__source" href={href} target="_blank" rel="nofollow noopener noreferrer">
       {icons[label]}
       <span>{label}</span>
     </a>

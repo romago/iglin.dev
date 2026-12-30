@@ -112,14 +112,14 @@ export function CaseStudy({ project, index, onOpen }) {
             ? (
                 <div className="pf-project__links">
                   {project.links.map((l) => (
-                    <a key={l.url} href={l.url} className="pf-project__link" target="_blank" rel="noopener noreferrer">
+                    <a key={l.url} href={l.url} className="pf-project__link" target="_blank" rel="nofollow noopener noreferrer">
                       {l.label} ↗
                     </a>
                   ))}
                 </div>
               )
             : project.url && (
-                <a href={project.url} className="pf-project__link" target="_blank" rel="noopener noreferrer">
+                <a href={project.url} className="pf-project__link" target="_blank" rel="nofollow noopener noreferrer">
                   Visit live site ↗
                 </a>
               )}

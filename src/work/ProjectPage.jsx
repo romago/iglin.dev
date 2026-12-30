@@ -43,7 +43,7 @@ export default function ProjectPage({ item }) {
                 {links.length > 0 && (
                   <p className="wk-visit">
                     {links.map((l) => (
-                      <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{l.label} <span aria-hidden="true">↗</span></a>
+                      <a key={l.url} href={l.url} target="_blank" rel="nofollow noopener noreferrer">{l.label} <span aria-hidden="true">↗</span></a>
                     ))}
                   </p>
                 )}

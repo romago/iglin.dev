@@ -250,7 +250,7 @@ export default function NichePage({ page }) {
             </ul>
           )}
           {page.caseStudy.link && (
-            <a className="np-case-link" href={page.caseStudy.link.url} target="_blank" rel="noopener noreferrer">
+            <a className="np-case-link" href={page.caseStudy.link.url} target="_blank" rel="nofollow noopener noreferrer">
               {page.caseStudy.link.label} ↗
             </a>
           )}
