@@ -2,15 +2,17 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 import { services } from './src/services/packages.js'
-import { homeGraph, servicesGraph, toJsonLd } from './src/seo/schema.js'
+import { homeGraph, secretGraph, servicesGraph, toJsonLd } from './src/seo/schema.js'
 
 // Inlines each page's schema.org JSON-LD into its HTML, so crawlers see it without running JavaScript.
 const jsonLd = {
   name: 'json-ld',
   transformIndexHtml(html, ctx) {
     // Niche pages, project pages and articles get their JSON-LD per page in scripts/prerender.mjs; /work/ renders its own in Work.jsx.
-    if (ctx.filename.endsWith('/page/index.html') || ctx.filename.endsWith('work/index.html') || ctx.filename.endsWith('secret/index.html')) return html
-    const data = ctx.filename.endsWith('services/index.html') ? servicesGraph(services) : homeGraph()
+    if (ctx.filename.endsWith('/page/index.html') || ctx.filename.endsWith('work/index.html')) return html
+    const data = ctx.filename.endsWith('services/index.html') ? servicesGraph(services)
+      : ctx.filename.endsWith('secret/index.html') ? secretGraph()
+        : homeGraph()
     return html.replace('</head>', `    <script type="application/ld+json">${toJsonLd(data)}</script>\n  </head>`)
   },
 }

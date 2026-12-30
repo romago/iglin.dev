@@ -1,12 +1,17 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import '../index.css'
 import '../lib/analytics'
 import SecretPage from './SecretPage.jsx'
 
-// Not prerendered: the page is noindex, and what it shows depends on the part of the address after #.
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
     <SecretPage />
-  </StrictMode>,
+  </StrictMode>
 )
+
+// Production HTML is prerendered with the "Share a secret" form, so hydrate it. The root is empty on the dev server
+// and when the address holds a secret link (see secret/index.html).
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

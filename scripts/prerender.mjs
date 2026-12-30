@@ -1,6 +1,6 @@
 // Prerenders the built pages to static HTML, so search engines and AI crawlers get the content
 // without running JavaScript; the browser then hydrates it.
-// Usage: node scripts/prerender.mjs site       (after `vite build`: home, /services/, /work/, every /services/<slug>/ and /work/<id>/, /articles/, sitemap, RSS)
+// Usage: node scripts/prerender.mjs site       (after `vite build`: home, /services/, /work/, /secret/, every /services/<slug>/ and /work/<id>/, /articles/, sitemap, RSS)
 //        node scripts/prerender.mjs portfolio  (after the portfolio build: dist-portfolio/index.html)
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -63,6 +63,7 @@ if (target === 'portfolio') {
   await prerender('dist/index.html', ssr.pages.home())
   await prerender('dist/services/index.html', ssr.pages.services())
   await prerender('dist/work/index.html', ssr.pages.work())
+  await prerender('dist/secret/index.html', ssr.pages.secret())
 
   // Niche pages: one built template, copied per page with its own head, JSON-LD and content.
   // Drafts are published with noindex and left out of the sitemap until Roman approves them.
@@ -203,6 +204,7 @@ ${drupal.map((a) => `    <item>
     ...ssr.nichePages.filter((p) => !p.draft).map((p) => `https://iglin.dev/services/${p.slug}/`),
     'https://iglin.dev/articles/',
     ...ssr.articles.map((a) => `https://iglin.dev/articles/${a.slug}/`),
+    'https://iglin.dev/secret/',
     // portfolio.iglin.dev is noindex (Upwork links only), so it has no sitemap.
   ]
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

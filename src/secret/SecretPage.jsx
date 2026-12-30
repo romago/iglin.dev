@@ -17,6 +17,7 @@ const LIFETIMES = [
 
 // A secret link ends in #<id>.<key>. Other hashes (#contact) are not links.
 const readLink = () => {
+  if (typeof window === 'undefined') return null
   const m = window.location.hash.match(/^#([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/)
   return m && { id: m[1], key: m[2] }
 }
@@ -214,6 +215,54 @@ function Receive({ link, onNew }) {
   )
 }
 
+const QUESTIONS = [
+  {
+    q: 'How does a one-time link work?',
+    a: 'Type the text and choose how long the link should last: an hour, a day or a week. The first person to open the link and click “Show secret” sees it. At that moment it is deleted from the server.',
+  },
+  {
+    q: 'Can you read what I send?',
+    a: 'No. Your browser encrypts the text with AES-256 before it leaves your device. The key is the part of the link after #, and browsers never send that part to a server. All I store is text I can’t read.',
+  },
+  {
+    q: 'What if nobody opens the link?',
+    a: 'It stops working when the time you chose runs out, and the encrypted text is deleted within a day.',
+  },
+  {
+    q: 'What if somebody else opens it first?',
+    a: 'Your recipient will see that the secret is gone, so you’ll know. Change the password and send a new link.',
+  },
+  {
+    q: 'What can I send?',
+    a: 'Any text up to 10,000 characters: passwords, API keys, Wi-Fi details or private notes. It’s free, and there is no account to create. Files are not supported.',
+  },
+  {
+    q: 'How do I make it even safer?',
+    a: 'Send the link and the username separately, for example the link by email and the username by text message. The link alone doesn’t say what the password is for.',
+  },
+]
+
+// For visitors who come from search and don't know the tool yet. Recipients of a secret never see it.
+function About() {
+  return (
+    <section className="secret-about">
+      <h2>How to send a password securely</h2>
+      <p className="secret-lead">
+        A password sent by email or chat stays there: in the sent folder, in the chat history, in the backups.
+        Anyone who gets into that account later can find it. A one-time link stops working after it is opened, so there is nothing left to find.
+      </p>
+      <div className="secret-questions">
+        {QUESTIONS.map(({ q, a }) => (
+          <div key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function SecretPage() {
   const [link, setLink] = useState(readLink)
 
@@ -239,6 +288,7 @@ export default function SecretPage() {
         <section className="secret">
           {link ? <Receive key={link.id} link={link} onNew={startOver} /> : <Create />}
         </section>
+        {!link && <About />}
       </main>
       <Footer />
     </>

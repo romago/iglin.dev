@@ -7,6 +7,10 @@
 - [Case studies](https://iglin.dev/work/): selected client projects with screenshots and results.
 - [Projects & work log](https://iglin.dev/projects.md): every project with role, period, stack, what was done and results.
 
+## Free tools
+
+- [One-time secret link](https://iglin.dev/secret/): share a password or a private note with a link that opens once; the text is encrypted in the browser.
+
 ## Contact
 
 - [Website and services](https://iglin.dev/)

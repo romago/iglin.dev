@@ -1,5 +1,5 @@
 // schema.org JSON-LD for iglin.dev, /services/ and /work/. portfolio.iglin.dev has none: it is noindex and must not link here.
-// The home and services graphs are inlined into the HTML at build time (vite.config.js);
+// The home, services and /secret/ graphs are inlined into the HTML at build time (vite.config.js);
 // the /work/ graph is rendered by Work.jsx because it needs the built image URLs.
 
 import { findPackage, findService } from '../services/packages.js'
@@ -76,6 +76,27 @@ export function homeGraph() {
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: personRef,
       about: personRef,
+      inLanguage: 'en',
+    },
+  ])
+}
+
+export function secretGraph() {
+  const url = `${SITE}secret/`
+  return graph([
+    person,
+    website,
+    {
+      '@type': 'WebApplication',
+      '@id': `${url}#app`,
+      url,
+      name: 'One-Time Secret Link',
+      description: 'Send a password or a private note with a free one-time secret link. It’s encrypted in your browser, opens once and is deleted right after.',
+      applicationCategory: 'SecurityApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      isPartOf: { '@id': WEBSITE_ID },
+      author: personRef,
       inLanguage: 'en',
     },
   ])
