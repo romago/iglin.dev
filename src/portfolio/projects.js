@@ -200,8 +200,8 @@ export const projects = [
       'Page-specific critical CSS, font loading for LCP and reserved space for late-loading forms.',
     ],
     metrics: [
-      // Lighthouse medians, measured 2026-12-18
-      { value: '99', label: 'Desktop performance score, memphislaw.com homepage' },
+      // PageSpeed Insights gave 100 on 2026-12-08; Lighthouse medians on 2026-12-18 and 2026-12-29: 99. The rest: medians, 2026-12-18
+      { value: '100', label: 'Best desktop PageSpeed score, memphislaw.com homepage' },
       { value: '1.0 s', label: 'Desktop LCP, memphislaw.com homepage' },
       { value: '0.00', label: 'Layout shift (CLS) on both homepages' },
       { value: '80 → 100', label: 'Accessibility score, filingbankruptcymemphis.com homepage' },
@@ -220,6 +220,7 @@ export const projects = [
     client: 'Job board for the Four Corners region (NM, CO, AZ, UT)',
     role: 'Design · Development · Payments',
     period: '2026',
+    url: 'https://4cornerswork.com',
     summary:
       'A local job board for oilfield, electrical, construction and other trades jobs in the Four Corners area of New Mexico, Colorado, Arizona and Utah. I audited the old site and rebuilt it from a stock job board theme into a custom job site on WP Job Manager: search, job pages, applying, the employer side and paid job posting.',
     bullets: [
@@ -264,8 +265,8 @@ export const projects = [
     stack: ['React', 'Vite', 'Tailwind CSS', 'TipTap / ProseMirror', 'Zustand', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT', 'Docker Compose', 'Nginx'],
     visual: {
       layout: 'browser',
-      browser: { src: tickdownDesktop, width: 1200, height: 750, alt: 'Tickdown on desktop: folders, note list and a checklist', domain: 'tickdown.iglin.dev' },
-      phone: { src: tickdownMobile, width: 600, height: 1299, alt: 'Tickdown note list on a phone' },
+      browser: { src: tickdownDesktop, width: 1800, height: 1125, alt: 'Tickdown on desktop: folders, note list and a checklist', domain: 'tickdown.iglin.dev' },
+      phone: { src: tickdownMobile, width: 780, height: 1688, alt: 'Tickdown note list on a phone' },
     },
   },
   {

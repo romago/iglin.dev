@@ -1,4 +1,5 @@
 import { useMotion } from './useMotion'
+import './SpeedGauges.css'
 
 const ARC = 'M47.8 158.2A88 88 0 1 1 172.2 158.2'
 
@@ -15,11 +16,11 @@ function Gauge({ label, score, color }) {
   )
 }
 
-export default function SpeedGauges() {
+export default function SpeedGauges({ beforeColor = '#8a8a8a' }) {
   const ref = useMotion('gauges')
   return (
     <div className="svc-gauges" ref={ref} role="img" aria-label="Lighthouse mobile score: 33 before, 98 after">
-      <Gauge label="Before" score={33} color="#8a8a8a" />
+      <Gauge label="Before" score={33} color={beforeColor} />
       <svg className="svc-gauges__arrow" viewBox="0 0 44 16" fill="none" stroke="#a3a3a3" strokeWidth="2" aria-hidden="true">
         <path d="M1 8h41M35 1l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
       </svg>

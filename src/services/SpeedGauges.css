@@ -1,0 +1,7 @@
+/* The before and after Lighthouse gauges on /services/ and /work/. */
+.svc-gauges { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: auto 0; padding: 36px 0 16px; }
+.svc-gauges__arrow { flex: 0 1 44px; min-width: 24px; }
+.svc-gauge { position: relative; flex: 0 1 200px; min-width: 0; text-align: center; container-type: inline-size; }
+.svc-gauge > svg { display: block; width: 100%; height: auto; }
+.svc-gauge__number { position: absolute; inset: 0 0 auto; padding-top: 32cqw; font-size: 32cqw; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.svc-gauge__label { color: #cdd0cb; font-size: 0.94rem; }

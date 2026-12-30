@@ -1,9 +1,9 @@
-// Case study presentation shared by portfolio.iglin.dev and the main site's Projects section.
+// The case study on the niche service pages, plus the screenshot and lightbox that /work/ uses too.
 import { useEffect, useRef } from 'react'
 import './CaseStudy.css'
 
 // A screenshot, in AVIF where there is one.
-function Shot({ shot, ...rest }) {
+export function Shot({ shot, ...rest }) {
   const img = <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} {...rest} />
   if (!shot.avif) return img
   return (
@@ -75,9 +75,7 @@ function Visual({ visual, onOpen }) {
   )
 }
 
-// The extra screenshots (project.gallery) show only with showGallery.
-// `services` and `articles` are links to pages of the main site; only /work/ passes them.
-export function CaseStudy({ project, index, onOpen, showGallery = false, services, articles }) {
+export function CaseStudy({ project, index, onOpen }) {
   const number = String(index + 1).padStart(2, '0')
 
   return (
@@ -106,33 +104,6 @@ export function CaseStudy({ project, index, onOpen, showGallery = false, service
         </ul>
       )}
 
-      {showGallery && project.gallery && (
-        <div className="pf-gallery">
-          <ul className="pf-gallery__list">
-            {project.gallery.map((shot) => (
-              <li key={shot.src} className="pf-gallery__item">
-                <button
-                  type="button"
-                  onClick={() => onOpen(shot)}
-                  aria-label={`Open screenshot: ${shot.alt}`}
-                >
-                  <img
-                    src={shot.src}
-                    alt={shot.alt}
-                    width={shot.width}
-                    height={shot.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </button>
-                <p>{shot.caption}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="pf-gallery__note">{project.galleryNote}</p>
-        </div>
-      )}
-
       <div className="pf-project__body">
         <div className="pf-project__text">
           <p className="pf-project__role">{project.role}</p>
@@ -152,26 +123,6 @@ export function CaseStudy({ project, index, onOpen, showGallery = false, service
                   Visit live site ↗
                 </a>
               )}
-          {articles && (
-            <div className="pf-project__services">
-              <p>More about this project</p>
-              <ul>
-                {articles.map((a) => (
-                  <li key={a.href}><a href={a.href}>{a.label}</a></li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {services && (
-            <div className="pf-project__services">
-              <p>Need something similar?</p>
-              <ul>
-                {services.map((s) => (
-                  <li key={s.href}><a href={s.href}>{s.label}</a></li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
         <div>
           <h4 className="pf-project__subtitle">What I did</h4>
