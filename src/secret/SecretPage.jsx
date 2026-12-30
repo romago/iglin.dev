@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Header from '../components/Header'
-import ContactDialog from '../components/ContactDialog'
+import Footer from '../components/Footer'
 import BotCheckNote from '../components/BotCheckNote'
 import { apiEnabled, post, useTurnstile } from '../lib/api'
 import { decrypt, encrypt } from './crypto'
@@ -211,7 +211,7 @@ export default function SecretPage() {
   }
 
   return (
-    <div className="secret-page">
+    <>
       <Header home="/" />
       <main>
         <section className="secret">
@@ -222,9 +222,7 @@ export default function SecretPage() {
           {gone && <NewSecretLink onClick={startOver} />}
         </section>
       </main>
-      {/* A one-line footer instead of the site's large one, so the page fits the screen. */}
-      <p className="secret-copyright">© {new Date().getFullYear()} Roman Iglin</p>
-      <ContactDialog />
-    </div>
+      <Footer />
+    </>
   )
 }
