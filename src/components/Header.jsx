@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { Fragment, useState, useEffect, useRef } from 'react'
 import './Header.css'
 
 const navLinks = [
@@ -59,9 +59,11 @@ export default function Header({ home = '' }) {
         <nav id="site-menu" ref={navRef} className={`header__nav${menuOpen ? ' header__nav--open' : ''}`}>
           <div className="header__links">
             {navLinks.map(({ href, label, page }) => (
-              <a key={href} href={page ? href : `${home}${href}`} className="header__link" onClick={handleNav}>
-                {label}
-              </a>
+              <Fragment key={href}>
+                <a href={page ? href : `${home}${href}`} className="header__link" onClick={handleNav}>
+                  {label}
+                </a>{' '}
+              </Fragment>
             ))}
           </div>
           <a href="#contact" className="header__btn" onClick={handleNav}>Contact</a>

@@ -57,7 +57,7 @@ const business = {
   founder: personRef,
   address: { '@type': 'PostalAddress', addressLocality: 'Woodstock', addressRegion: 'GA', addressCountry: 'US' },
   areaServed: [{ '@type': 'Country', name: 'United States' }, 'Worldwide (remote)'],
-  priceRange: '$0–$3,000',
+  priceRange: '$0–$6,000+',
   hasOfferCatalog: { '@id': `${SITE}services/#catalog` },
 }
 
@@ -155,7 +155,7 @@ export function servicesGraph(services) {
   ])
 }
 
-// Prices of a service page: all packages it shows, one package, or a custom quote.
+// Prices of a service page: all packages it shows, one package, or starting prices.
 function offersOf(offer) {
   if (offer.kind === 'packages') {
     return offer.groups.flatMap((g) => {
@@ -167,7 +167,17 @@ function offersOf(offer) {
     const { service, pkg } = findPackage(offer.service, offer.package)
     return packageOffer(service, pkg)
   }
-  return { '@type': 'Offer', description: 'Custom quote after reviewing the project', priceCurrency: 'USD', seller: { '@id': BUSINESS_ID } }
+  return offer.prices.map((p) => ({
+    '@type': 'Offer',
+    description: p.text,
+    priceSpecification: {
+      '@type': offer.monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+      [p.fixed ? 'price' : 'minPrice']: p.price,
+      priceCurrency: 'USD',
+      ...(offer.monthly && { unitCode: 'MON' }),
+    },
+    seller: { '@id': BUSINESS_ID },
+  }))
 }
 
 // A niche service page: the service with its prices, breadcrumbs and FAQ.

@@ -83,7 +83,7 @@ function FullRecommendation({ rec }) {
         <div className="rev__dialog-body">
           <button type="button" className="rev__dialog-close" onClick={close} aria-label="Close">✕</button>
           <p className="rev__dialog-author">
-            <strong>{rec.author}</strong>
+            <strong>{rec.author}</strong>{' '}
             <span>{rec.role} · {rec.relation} · {rec.date}</span>
           </p>
           <blockquote className="rev__dialog-text">
@@ -106,8 +106,8 @@ function Review({ text, author, role, source, stars, children }) {
       <blockquote className="rev__quote"><p>{text}</p></blockquote>
       {children}
       <figcaption className="rev__meta">
-        <strong>{author}</strong>
-        {source}
+        <strong>{author}</strong>{' '}
+        {source}{' '}
         <span className="rev__role">{role}</span>
       </figcaption>
     </figure>
@@ -128,9 +128,9 @@ export default function Reviews() {
         </p>
 
         <ul className="rev__stats">
-          <li><strong>5.0 ★</strong><span>on every rated Upwork job</span></li>
-          <li><strong>100%</strong><span>Upwork Job Success</span></li>
-          <li><strong>Top Rated</strong><span>Upwork badge</span></li>
+          <li><strong>5.0 ★</strong> <span>on every rated Upwork job</span></li>
+          <li><strong>100%</strong> <span>Upwork Job Success</span></li>
+          <li><strong>Top Rated</strong> <span>Upwork badge</span></li>
         </ul>
 
         <div className="rev__grid">

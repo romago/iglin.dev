@@ -10,7 +10,7 @@ function Gauge({ label, score, color }) {
         <path d={ARC} stroke="#343834" />
         <path className="svc-gauge__value" d={ARC} stroke={color} pathLength="100" strokeDasharray={`${score} 200`} />
       </svg>
-      <span className="svc-gauge__number">{score}</span>
+      <span className="svc-gauge__number">{score}</span>{' '}
       <span className="svc-gauge__label">{label}</span>
     </div>
   )

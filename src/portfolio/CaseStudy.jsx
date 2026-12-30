@@ -1,5 +1,5 @@
 // The case study on the niche service pages, plus the screenshot and lightbox that /work/ uses too.
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import './CaseStudy.css'
 
 // A screenshot, in AVIF where there is one.
@@ -97,7 +97,7 @@ export function CaseStudy({ project, index, onOpen }) {
         <ul className="pf-metrics">
           {project.metrics.map((m) => (
             <li key={m.label} className="pf-metric">
-              <span className="pf-metric__value">{m.value}</span>
+              <span className="pf-metric__value">{m.value}</span>{' '}
               <span className="pf-metric__label">{m.label}</span>
             </li>
           ))}
@@ -112,9 +112,11 @@ export function CaseStudy({ project, index, onOpen }) {
             ? (
                 <div className="pf-project__links">
                   {project.links.map((l) => (
-                    <a key={l.url} href={l.url} className="pf-project__link" target="_blank" rel="nofollow noopener noreferrer">
-                      {l.label} ↗
-                    </a>
+                    <Fragment key={l.url}>
+                      <a href={l.url} className="pf-project__link" target="_blank" rel="nofollow noopener noreferrer">
+                        {l.label} ↗
+                      </a>{' '}
+                    </Fragment>
                   ))}
                 </div>
               )
