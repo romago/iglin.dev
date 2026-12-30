@@ -6,6 +6,7 @@ import Services from './services/Services.jsx'
 import Portfolio from './portfolio/Portfolio.jsx'
 import Work from './work/Work.jsx'
 import ProjectPage from './work/ProjectPage.jsx'
+import SecretPage from './secret/SecretPage.jsx'
 import NichePage from './services/NichePage.jsx'
 import { ArticleList, ArticlePage } from './articles/ArticlePage.jsx'
 export { nichePages } from './services/pages.js'
@@ -21,6 +22,7 @@ export const pages = {
   services: () => render(<Services />),
   portfolio: () => render(<Portfolio />),
   work: () => render(<Work />),
+  secret: () => render(<SecretPage />),
   project: (item) => render(<ProjectPage item={item} />),
   niche: (page) => render(<NichePage page={page} />),
   article: (article) => render(<ArticlePage article={article} />),
