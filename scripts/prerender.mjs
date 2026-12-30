@@ -131,7 +131,7 @@ if (target === 'portfolio') {
   // Articles: one template for the list at /articles/ and every article, filled like the niche pages.
   const articleTemplate = await readFile(resolve(root, 'dist/articles/page/index.html'), 'utf8')
   const feedUrl = 'https://iglin.dev/articles/drupal.xml'
-  const writeArticle = async ({ path, title, description, type, graph, data, body, extra = [] }) => {
+  const writeArticle = async ({ path, title, description, type, graph, data, body, image, extra = [] }) => {
     const url = `https://iglin.dev/${path}`
     const head = [
       `<title>${esc(title)}</title>`,
@@ -149,6 +149,8 @@ if (target === 'portfolio') {
       .replace(/\s*<!-- Template[\s\S]*?-->/, '')
       .replace(/<meta name="description" content="" \/>\s*<meta property="og:title" content="" \/>\s*<meta property="og:description" content="" \/>/, '')
       .replace(/<title>.*?<\/title>/, () => head)
+      .replace(/(<meta property="og:image" content=")[^"]*/, (m, start) => (image ? `${start}https://iglin.dev${image.src}` : m))
+      .replace(/(<meta property="og:image:alt" content=")[^"]*/, (m, start) => (image ? start + esc(image.alt) : m))
     const file = `dist/${path}index.html`
     await mkdir(resolve(root, `dist/${path}`), { recursive: true })
     await writeFile(resolve(root, file), fill(html, body, file).replace('</body>', () => `  <script type="application/json" id="page-data">${ssr.toJsonLd(data)}</script>\n  </body>`))
@@ -160,6 +162,7 @@ if (target === 'portfolio') {
       title: article.metaTitle,
       description: article.metaDescription,
       type: 'article',
+      image: article.image,
       extra: [`<meta property="article:published_time" content="${article.published}" />`],
       graph: ssr.articleGraph(article),
       data: { article },

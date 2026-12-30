@@ -44,6 +44,13 @@ function Block({ block }) {
           <pre tabIndex={0} aria-label={block.label}><code>{block.code}</code></pre>
         </figure>
       )
+    case 'figure':
+      return (
+        <figure className="art-figure">
+          <img src={block.src} alt={block.alt} width={block.width} height={block.height} loading={block.first ? undefined : 'lazy'} />
+          <figcaption>{block.caption}</figcaption>
+        </figure>
+      )
     default:
       return <p>{rich(block.text)}</p>
   }
@@ -64,7 +71,7 @@ export function ArticlePage({ article }) {
   return (
     <>
       <Header home="/" />
-      <main>
+      <main className="art-page">
         <article className="art">
           <header className="art-head">
             <p className="hero__greeting"><a href="/articles/">Articles</a> &middot; {article.eyebrow}</p>
@@ -76,7 +83,10 @@ export function ArticlePage({ article }) {
             {article.body.map((block, i) => <Block key={i} block={block} />)}
           </div>
         </article>
-        <ClosingCta title={article.cta.title} text={article.cta.text} label={article.cta.label} href="#contact" />
+        {/* A closing section on phones and tablets, a sticky card beside the text on desktop. */}
+        <div className="art-cta">
+          <ClosingCta title={article.cta.title} text={article.cta.text} label={article.cta.label} href="#contact" />
+        </div>
       </main>
       <Footer />
     </>

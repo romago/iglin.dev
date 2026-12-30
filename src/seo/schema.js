@@ -236,7 +236,7 @@ export function articleGraph(article) {
       '@id': `${pageUrl}#article`,
       headline: article.h1,
       description: article.metaDescription,
-      image: `${SITE}og.png`,
+      image: article.image ? new URL(article.image.src, SITE).href : `${SITE}og.png`,
       url: pageUrl,
       mainEntityOfPage: pageUrl,
       datePublished: article.published,
