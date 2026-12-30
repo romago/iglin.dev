@@ -295,6 +295,8 @@ button.wk-browser, button.wk-phone { cursor: zoom-in; }
 .wk-quote--large + .wk-links { margin-top: 64px; }
 .wk-links > div { padding: 32px; border: 1px solid var(--wk-border); border-radius: 16px; background: var(--wk-card); }
 .wk-links > div:only-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+/* An odd last card (two articles, then the services) takes the whole row */
+.wk-links > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .wk-links p { margin-bottom: 10px; color: var(--wk-caption); }
 .wk-links h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.32; letter-spacing: -0.025em; }
 .wk-links h2 a { color: inherit; }
