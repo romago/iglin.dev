@@ -290,7 +290,7 @@ GROUP BY li.order_id`,
       },
       {
         type: 'p',
-        text: 'The plan said Sunday. I launched on Saturday afternoon, two days after Thanksgiving. I had two conditions: nobody on the site, and nothing waiting to go to QuickBooks.',
+        text: 'The plan said Sunday. I launched on Saturday afternoon instead, two days after Thanksgiving. That left all of Sunday to check everything before people came back to work on Monday. I had two conditions: nobody on the site, and nothing waiting to go to QuickBooks.',
       },
       {
         type: 'steps',
@@ -313,6 +313,20 @@ GROUP BY li.order_id`,
       {
         type: 'p',
         text: 'The first fixes went out within the hour: category pages, order lists on phones, the footer. None of them touched an order total.',
+      },
+      {
+        type: 'p',
+        text: 'As for the client’s reaction to the new site, it was “Okay, I’ll take a look.” Where I come from, that’s a standing ovation.',
+      },
+
+      { type: 'h2', id: 'what-annoyed-me', text: 'What annoyed me most' },
+      {
+        type: 'p',
+        text: 'Not the 48 cents. What annoyed me was having to rebuild a store that already worked.',
+      },
+      {
+        type: 'p',
+        text: 'A WordPress site can usually be updated in place, even after years. Drupal 7 had no such path. You could move the data, but the theme and every custom module had to be written again. I understand why: Drupal 8 was a different architecture. That doesn’t make it less annoying. A lot of human hours went into getting this store back to where it already was.',
       },
 
       { type: 'h2', id: 'faq', text: 'Common questions' },
