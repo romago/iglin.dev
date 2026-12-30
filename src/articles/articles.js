@@ -16,7 +16,7 @@ export const articles = [
     eyebrow: 'Drupal Commerce case study',
     h1: 'Drupal Commerce migration: moving 19,000 orders from Drupal 7 to Drupal 11',
     lead:
-      'In November 2026, I moved a food distributor’s wholesale store from Drupal 7 and Commerce 1 to Drupal 11 and Commerce 3. About 19,000 orders came with it, and their totals were already in the client’s accounting. Here’s how I moved them, what went wrong along the way, and how I checked every total before launch.',
+      'In November 2026, I moved a food distributor’s wholesale store from Drupal 7 and Commerce 1 to Drupal 11 and Commerce 3. About 19,000 orders came with it. Their totals were already in the client’s books, so “close enough” wasn’t going to work. Here’s how I moved them, including a one-cent product called “Order,” 48 cents that came out of nowhere, and a staging site that wouldn’t stop emailing me.',
     body: [
       { type: 'h2', id: 'short-version', text: 'The short version' },
       {
@@ -51,7 +51,11 @@ export const articles = [
       },
       {
         type: 'p',
-        text: 'The usual starting point for a job like this is the [Commerce Migrate](https://www.drupal.org/project/commerce_migrate) module. When I checked in December 2026, its latest release was 4.0.1 from April 2024, and it listed Drupal 9 and 10, not 11. Its [documentation](https://www.drupal.org/docs/8/modules/commerce-migrate/orders) also warns that migrated orders may not be exact copies. This store needed exact copies, so I used core’s Migrate API with four small source plugins of my own: products, billing profiles, line items and orders. They read straight from the Drupal 7 database.',
+        text: 'My favorite SKU was a product called “Order.” It cost one cent. Commerce 1 wouldn’t create an empty cart, and sales reps needed several carts open at once, so the old site dropped a one-cent “Order” into each new one. By number of orders, it was the best-selling product in the store’s history. The QuickBooks export knew to skip it, and I had to teach the new sales reports to do the same. Commerce 3 is fine with an empty cart, so “Order” has retired.',
+      },
+      {
+        type: 'p',
+        text: 'The usual starting point for a job like this is the [Commerce Migrate](https://www.drupal.org/project/commerce_migrate) module. When I checked in December 2026, its latest release was 4.0.1 from April 2024, and it listed Drupal 9 and 10, not 11. Its [documentation](https://www.drupal.org/docs/8/modules/commerce-migrate/orders) also warns that migrated orders may not be exact copies. Not what an accountant wants to hear. So I used core’s Migrate API with four small source plugins of my own: products, billing profiles, line items and orders. They read straight from the Drupal 7 database.',
       },
 
       { type: 'h2', id: 'order-ids', text: 'Keep the order IDs' },
@@ -84,7 +88,7 @@ destination:
       },
       {
         type: 'p',
-        text: 'There’s a catch. While both sites are running, a test order on the new site takes the next free ID, and the next real order on the old site gets the same one. I avoided that by starting the new site’s own IDs far above anything Drupal 7 would reach:',
+        text: 'That works until you place a test order. While both sites are running, a test order on the new site takes the next free ID, and the next real order on the old site gets the same one. I avoided that by starting the new site’s own IDs far above anything Drupal 7 would reach:',
       },
       {
         type: 'code',
@@ -94,7 +98,7 @@ ALTER TABLE commerce_order_item AUTO_INCREMENT = 90000000;`,
       },
       {
         type: 'p',
-        text: 'Users, profiles, products and variations got ranges of their own too. It also made test data easy to find. On launch day, I deleted every order above 90,000,000 and reset the counters, and the first new order got the number right after the last Drupal 7 one.',
+        text: 'Users, profiles, products and variations got ranges of their own too. It also made test orders easy to spot: a store with 19,000 orders doesn’t get to number 90,000,003 on its own. On launch day, I deleted every order above 90,000,000 and reset the counters, and the first new order got the number right after the last Drupal 7 one.',
       },
 
       { type: 'h2', id: 'order-states', text: 'Map the order states' },
@@ -104,13 +108,13 @@ ALTER TABLE commerce_order_item AUTO_INCREMENT = 90000000;`,
       },
       {
         type: 'p',
-        text: 'Check what your date fields mean, too. Here, a rule on the old site set the order’s created date to the moment checkout was completed. That made `created` the right source for Commerce 3’s `placed` field. On another store, it could be the day the cart was opened.',
+        text: 'The dates weren’t what they looked like either. A rule on the old site set the order’s created date to the moment checkout was completed. That made `created` the right source for Commerce 3’s `placed` field. On another store, it could be the day the cart was opened.',
       },
 
       { type: 'h2', id: 'orphan-line-items', text: 'Leave the orphan line items behind' },
       {
         type: 'p',
-        text: 'The old database had about 839,000 line items, but not all of them belonged to an order. Around 151,000 were left over from deleted carts. Another 12,000 had an order ID, but the order itself no longer listed them.',
+        text: 'The old database had about 839,000 line items, but not all of them belonged to an order. Around 151,000 were left over from deleted carts, a small monument to things nobody bought. Another 12,000 had an order ID, but the order itself no longer listed them.',
       },
       {
         type: 'p',
@@ -137,7 +141,7 @@ INNER JOIN field_data_commerce_line_items f
       { type: 'h2', id: 'line-totals', text: 'When price times quantity isn’t the total' },
       {
         type: 'p',
-        text: 'After the first import, some order totals were off. Stores can buy part of a case, such as an eighth. Drupal 7 worked out the total from the exact quantity, then stored the quantity with two decimals:',
+        text: 'After the first import, some order totals were off. The culprit was an eighth of a case. Yes, a store can order an eighth of a case. Drupal 7 worked out the total from the exact quantity, then stored the quantity with two decimals:',
       },
       {
         type: 'table',
@@ -150,7 +154,7 @@ INNER JOIN field_data_commerce_line_items f
       },
       {
         type: 'p',
-        text: 'Mapping the old `total_price` doesn’t help. In Commerce 3, `OrderItem::preSave()` multiplies the unit price by the quantity and overwrites whatever you imported. This affected 724 lines in 273 orders.',
+        text: 'So 0.125 became 0.13, and the customer owed another 48 cents. Mapping the old `total_price` doesn’t help. In Commerce 3, `OrderItem::preSave()` multiplies the unit price by the quantity and overwrites whatever you imported. This affected 724 lines in 273 orders.',
       },
       {
         type: 'p',
@@ -219,21 +223,21 @@ foreach ($store->getAll() as $id => $value) {
       },
       {
         type: 'p',
-        text: 'Be careful with deleted products. When you delete a product, Commerce 3 deletes its variations as well, and old orders may still point to them. I detached the variations first.',
+        text: 'Deleted products needed extra care. When you delete a product, Commerce 3 deletes its variations as well, and old orders may still point to them. I detached the variations first.',
       },
       {
         type: 'p',
-        text: 'The sync also checks for a marker file and refuses to run if it’s there. I created that file at launch, so nobody could overwrite live orders with old data by running the script again.',
+        text: 'The sync also checks for a marker file and refuses to run if it’s there. I created that file at launch, so nobody could overwrite live orders with old data by running the script again. By “nobody” I mostly mean me.',
       },
 
       { type: 'h2', id: 'staging-emails', text: 'The staging site sent emails about real orders' },
       {
         type: 'p',
-        text: 'Soon after I turned on email on staging, I started getting “New order” messages for orders placed on the live site. All staging mail was redirected to me, so nobody else saw them.',
+        text: 'Soon after I turned on email on staging, I started getting “New order” messages. Real customers, real orders, wrong site. All staging mail was redirected to me, so at least I was the only one confused.',
       },
       {
         type: 'p',
-        text: 'The cause was the sync. It would import a customer’s open cart as a draft. On a later run, the same order came in as pending. The State Machine module compares the old state with the new one, finds the matching transition and fires `commerce_order.place.post_transition`. It doesn’t matter that a migration made the change.',
+        text: 'The cause was the sync. It would import a customer’s open cart as a draft. On a later run, the same order came in as pending. The State Machine module compares the old state with the new one, finds the matching transition and fires `commerce_order.place.post_transition`. It doesn’t care that a migration made the change. In the end, I stopped sending mail from staging at all and had Drupal collect the messages instead.',
       },
       {
         type: 'p',
@@ -285,6 +289,10 @@ GROUP BY li.order_id`,
         text: 'Just before launch, the script flagged a leftover test profile and 11 orders. Each order had been synced as a cart and then placed on the old site. Drupal 7 kept bottle deposits as separate lines, while the new site stores them as adjustments, so the quantities differed. The totals matched to within a cent, so I went ahead.',
       },
       {
+        type: 'p',
+        text: 'The plan said Sunday. I launched on Saturday afternoon, two days after Thanksgiving. I had two conditions: nobody on the site, and nothing waiting to go to QuickBooks.',
+      },
+      {
         type: 'steps',
         items: [
           'Backed up both databases and put the old site in maintenance mode.',
@@ -297,6 +305,14 @@ GROUP BY li.order_id`,
       {
         type: 'p',
         text: 'The whole switch took about 15 minutes. The old site stayed in place in case I had to go back.',
+      },
+      {
+        type: 'p',
+        text: 'One thing the database checks couldn’t tell me: 899 product photos were listed in the new database but missing from its disk. I found that while preparing the launch and copied them over during the switch. Compare your files too, not just your tables.',
+      },
+      {
+        type: 'p',
+        text: 'The first fixes went out within the hour: category pages, order lists on phones, the footer. None of them touched an order total.',
       },
 
       { type: 'h2', id: 'faq', text: 'Common questions' },
