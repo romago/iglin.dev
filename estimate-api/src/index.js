@@ -4,6 +4,8 @@
 // POST /contact   Turnstile-checked contact form -> emails Roman the message.
 // POST /ads-plan  Turnstile-checked Google Ads form -> fixed package, AI-drafted ad groups + signed ticket.
 // POST /ads-order ticket + package + name and email -> emails Roman the request.
+// POST /secret      Turnstile-checked, browser-encrypted one-time secret -> its id.
+// POST /secret/open id -> the encrypted secret, deleted in the same statement.
 import Anthropic from '@anthropic-ai/sdk'
 import { WorkerMailer } from 'worker-mailer'
 // Shared with the /services page, so prices in order emails come from the same list.
@@ -68,6 +70,11 @@ Write every text field in the same language the client used; in English, write n
 If the text is not a genuine web project request, set is_project to false and leave items empty.`
 
 export default {
+  // Daily cron (wrangler.toml): removes secrets that expired unread.
+  async scheduled(event, env) {
+    await deleteExpiredSecrets(env)
+  },
+
   async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || ''
     const allowed = env.ALLOWED_ORIGINS.split(',').map((o) => o.trim())
@@ -88,7 +95,7 @@ export default {
         return json({ error: 'Unavailable' }, 503)
       }
     }
-    if (request.method !== 'POST' || !['/estimate', '/send', '/contact', '/order', '/ads-plan', '/ads-order'].includes(pathname)) return json({ error: 'Not found' }, 404)
+    if (request.method !== 'POST' || !['/estimate', '/send', '/contact', '/order', '/ads-plan', '/ads-order', '/secret', '/secret/open'].includes(pathname)) return json({ error: 'Not found' }, 404)
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown'
     const { success } = await env.LIMITER.limit({ key: `${pathname}:${ip}` })
@@ -109,6 +116,11 @@ export default {
       if (pathname === '/order') return json(await handleOrder(body, env, ctx, ip, request))
       if (pathname === '/ads-plan') return json(await handleAdsPlan(body, env, ctx, ip, request))
       if (pathname === '/ads-order') return json(await handleAdsOrder(body, env, ctx, request))
+      if (pathname === '/secret') return json(await handleSecretCreate(body, env, ctx, ip))
+      if (pathname === '/secret/open') {
+        const data = await takeSecret(body, env)
+        return data ? json({ data }) : json({ error: 'This secret is gone. It was already viewed, it expired, or the link is wrong.' }, 404)
+      }
       return json(await handleSend(body, env, ctx, request))
     } catch (err) {
       if (err instanceof UserError) return json({ error: err.message }, 400)
@@ -341,6 +353,38 @@ async function handleAdsOrder(body, env, ctx, request) {
   })
   return { ok: true }
 }
+
+// ── One-time secrets ──
+
+const SECRET_TTLS = [3600, 86400, 7 * 86400]
+// 10,000 characters of any script, encrypted and base64url-encoded, fit in this.
+const MAX_SECRET_DATA = 60_000
+
+async function handleSecretCreate(body, env, ctx, ip) {
+  const data = String(body.data || '')
+  if (data.length < 39 || !/^[A-Za-z0-9_-]+$/.test(data)) throw new UserError('Invalid request.')
+  if (data.length > MAX_SECRET_DATA) throw new UserError('This secret is too long.')
+  if (!SECRET_TTLS.includes(body.ttl)) throw new UserError('Please choose how long the link should work.')
+
+  const human = await verifyTurnstile(body.turnstileToken, ip, env, 'secret')
+  if (!human) throw new UserError('Bot check failed. Please reload the page and try again.')
+
+  const id = b64url(crypto.getRandomValues(new Uint8Array(16)))
+  await env.DB.prepare('INSERT INTO secrets (id, data, expires) VALUES (?, ?, ?)')
+    .bind(id, data, Math.floor(Date.now() / 1000) + body.ttl).run()
+  ctx.waitUntil(deleteExpiredSecrets(env))
+  return { id }
+}
+
+// One statement reads and deletes, so two people opening a link at once can't both get the secret.
+async function takeSecret(body, env) {
+  const row = await env.DB.prepare('DELETE FROM secrets WHERE id = ? AND expires > ? RETURNING data')
+    .bind(String(body.id || ''), Math.floor(Date.now() / 1000)).first()
+  return row?.data
+}
+
+const deleteExpiredSecrets = (env) =>
+  env.DB.prepare('DELETE FROM secrets WHERE expires <= ?').bind(Math.floor(Date.now() / 1000)).run()
 
 // ── Bot protection ──
 

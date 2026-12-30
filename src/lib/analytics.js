@@ -28,7 +28,9 @@ function optedOut() {
 const isOwnVisit = optedOut()
 // A real visitor's browser: also used by the footer visit counter.
 export const countable = typeof window !== 'undefined' && !isLocal && !isBot && !isOwnVisit
-const enabled = Boolean(GA_ID) && import.meta.env.PROD && countable
+// The secret page carries the decryption key after # in its address, so no analytics loads there.
+const isPrivatePage = typeof window !== 'undefined' && window.location.pathname.startsWith('/secret')
+const enabled = Boolean(GA_ID) && import.meta.env.PROD && countable && !isPrivatePage
 
 if (enabled) {
   window.dataLayer = window.dataLayer || []

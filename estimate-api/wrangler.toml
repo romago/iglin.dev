@@ -28,13 +28,17 @@ VISITS_TIMEZONE = "America/New_York"
 [ai]
 binding = "AI"
 
+# Deletes one-time secrets that expired without being opened.
+[triggers]
+crons = ["17 4 * * *"]
+
 # Per-IP limit on top of Turnstile: 3 requests a minute.
 [[ratelimits]]
 name = "LIMITER"
 namespace_id = "1001"
 simple = { limit = 3, period = 60 }
 
-# Visit counter for the iglin.dev footer (GET/POST /visits). Schema: migrations/.
+# Visit counter, leads and one-time secrets. Schema: migrations/.
 [[d1_databases]]
 binding = "DB"
 database_name = "iglin-visits"
